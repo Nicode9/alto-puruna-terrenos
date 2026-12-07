@@ -43,6 +43,19 @@ O download fica em cache em `terrenos/<pasta>/.cache/`, então rodar de novo nã
    da segunda, e receita sazonal das cabanas.
 10. **Página:** os dados entram em `motor/template/maquete.html` (no lugar de `__DATA__`), junto com os assets.
 
+## Análise de água (`motor/analise_agua.py`)
+
+Roda antes da maquete e serve para achar córregos pequenos que o mapa e o relevo de 30 m não mostram.
+
+- **Imagem:** Esri World Imagery (~0,5 m/pixel), só para uso interno e fora do git.
+- **Drenagens pelo relevo:** direção de escoamento D8 numa grade de 8 m, marcando as células com 1 ha ou mais
+  de área de contribuição. Mostra os fundos de vale.
+- **Traçado:** feito por quem confere a imagem (`--tracar`, coordenadas da grade). Vira `agua-estimada.kml`,
+  com a APP calculada por lote.
+- **Regime:** perene ou intermitente gera APP; efêmero (linha com nome `drenagem efêmera`) não gera.
+- **Validação:** no exemplo A3/A4, as drenagens calculadas pelo relevo acharam sozinhas o córrego que corta o
+  A4, depois confirmado na visita ao terreno, na imagem e no drone.
+
 ## Celular
 
 - A página detecta celular/tablet (ou `?q=leve`) e usa `assets/m/`, que tem texturas e céus com metade da

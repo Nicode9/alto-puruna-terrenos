@@ -28,6 +28,10 @@ entra com um valor padrão, avisado no relatório.
      **alfinete** com nome `nascente`. Salve num KML separado (ex.: `agua.kml`).
    - Isso define a **APP**: 30 m de cada lado do córrego e 50 m em volta da nascente. A casa e as cabanas
      ficam fora dela.
+   - Diga também se a água corre **o ano todo**, **só em parte do ano** ou **só quando chove**, e se tem
+     **área encharcada**. Córrego que só corre com chuva não gera APP.
+   - Mesmo sem nada a declarar, o Claude analisa a imagem de satélite e o relevo e mostra se há sinal de água
+     que passou despercebido. Córrego pequeno no meio do lote é comum e pode tirar metade da área útil.
 10. **Estrada de acesso:** se não aparecer no mapa (estrada interna nova, por exemplo), desenhe como
     **caminho** com nome `estrada` no mesmo KML do item 9.
 11. **Regras do loteamento:** recuo mínimo, área máxima construída, padrão mínimo, e se **permite aluguel

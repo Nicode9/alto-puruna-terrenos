@@ -85,6 +85,7 @@ th { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .06em; color: 
   <li>Abra o Claude Code na pasta <code>alto-puruna-terrenos</code>.</li>
   <li>Digite <code>/novo-terreno</code> e, na mesma mensagem, escreva o que você já sabe. Arraste os arquivos KML para a conversa.</li>
   <li>O Claude pergunta o que faltar, poucas perguntas por vez. Se você não souber alguma coisa, diga "não sei": ele usa um padrão e avisa no final.</li>
+  <li><b>Análise de água:</b> ele abre uma imagem de satélite de alta resolução do lote, cruza com o relevo e mostra se há <b>córrego, nascente ou área encharcada</b>, mesmo que não esteja no mapa. Aí pergunta se a água corre o ano todo, só em parte do ano ou só com chuva. Isso decide a faixa de preservação (APP), que pode tirar boa parte da área útil.</li>
   <li>Ele gera a maquete, confere e te devolve o <b>link</b>, junto com um resumo (casa, custos, o que foi presumido).</li>
 </ol>
 <div class="box prompt"><div class="t">Exemplo de mensagem</div><pre>/novo-terreno Loteamento Vale Verde, Urubici/SC, lotes 12 e 13 (KML anexo).
@@ -98,7 +99,7 @@ estilo chalé, spa e lareira, 2 cabanas pra alugar, solar ligada na rede.</pre><
 <table>
   <tr><th style="width:26%">Bloco</th><th>Itens</th></tr>
   <tr><td><b>Terreno</b> (obrigatório)</td><td><b>KML de cada lote</b> (polígono), loteamento, cidade/UF, código do lote, área total, área útil (parte aberta) e preço</td></tr>
-  <tr><td><b>Infraestrutura</b></td><td>Água (poço, nascente ou rede) · energia (tem rede?) · acesso (asfalto ou terra) · cerca · <b>rio, córrego ou nascente</b> · regras do loteamento (recuo, área máxima, <b>permite aluguel por temporada?</b>)</td></tr>
+  <tr><td><b>Infraestrutura</b></td><td>Água (poço, nascente ou rede) · energia (tem rede?) · acesso (asfalto ou terra) · cerca · <b>rio, córrego ou nascente</b> (corre o ano todo? tem área encharcada?) · regras do loteamento (recuo, área máxima, <b>permite aluguel por temporada?</b>)</td></tr>
   <tr><td><b>Cliente</b> (perfil, sem nome)</td><td>Quem usa (casal, família, investidor) · uso (fim de semana, moradia, aluguel) · tamanho ou nº de suítes · estilo · spa, sauna, varanda gourmet, lareira, garagem solar, horta, pomar, galinheiro · <b>quantas cabanas de aluguel</b> · energia preferida · orçamento (opcional, não aparece na página)</td></tr>
   <tr><td><b>Opcional</b></td><td>Fotos e vídeos de drone (servem para o Claude conferir mata e relevo)</td></tr>
 </table>
@@ -156,6 +157,7 @@ estilo chalé, spa e lareira, 2 cabanas pra alugar, solar ligada na rede.</pre><
   <tr><td>Maquete sem estradas e rios</td><td>O servidor do mapa estava fora do ar. Peça "gere de novo" mais tarde</td></tr>
   <tr><td>Casa num lugar estranho</td><td>Marque no Google Earth onde ela deve ficar e diga para onde a frente olha</td></tr>
   <tr><td>Mata diferente da realidade</td><td>Confira a <b>área útil</b> informada. O satélite também pode estar desatualizado (desmatamento ou plantio recente)</td></tr>
+  <tr><td>Claude achou um córrego que você não conhecia</td><td>Confira no terreno ou com o loteador. Se só corre com chuva, avise: aí não há APP e a área útil volta</td></tr>
   <tr><td>Cliente vê "acesso negado"</td><td>Falta liberar o compartilhamento por link (passo 4)</td></tr>
   <tr><td>Celular lento</td><td>Normal na 1ª carga. A página reduz a qualidade sozinha em aparelhos mais fracos</td></tr>
 </table>

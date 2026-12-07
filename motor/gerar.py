@@ -106,6 +106,8 @@ def main(pasta):
         k = ler_kml(os.path.join(pasta, ex))
         for nome, P in k['linhas']:
             n = nome.lower()
+            if any(t in n for t in ('efêmer', 'efemer', 'drenagem')):
+                continue     # só corre com chuva: não é APP e não é estrada
             alvo = rios_x if any(t in n for t in ('rio', 'córrego', 'corrego', 'riacho', 'ribeirão', 'ribeirao', 'arroio', 'sanga', 'água', 'agua')) else estradas_x
             alvo.append([pj.xy(*p) for p in P])
         for nome, p in k['pontos']:

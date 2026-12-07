@@ -28,9 +28,10 @@ Quando o corretor pedir uma maquete nova, ou mandar KML/fotos de um terreno, rod
 
 1. **Entrada:** pedir o checklist (`docs/checklist-corretor.md`), em blocos curtos, sem despejar as 25 perguntas de uma vez.
 2. **Ficha:** criar `terrenos/<pasta>/ficha.json` a partir de `terrenos/_modelo/ficha.json` e copiar os KML para a pasta.
-3. **Gerar:** `python3 motor/gerar.py terrenos/<pasta>`.
-4. **Conferir:** ler `dist/<pasta>/relatorio.md`, resolver os avisos e abrir a página (ver "Conferência visual").
-5. **Publicar:** como artefato do Claude (ver "Publicar") e entregar o link ao corretor.
+3. **Análise de água (obrigatória):** `python3 motor/analise_agua.py terrenos/<pasta>`. Ver a seção "Análise de água".
+4. **Gerar:** `python3 motor/gerar.py terrenos/<pasta>`.
+5. **Conferir:** ler `dist/<pasta>/relatorio.md`, resolver os avisos e abrir a página (ver "Conferência visual").
+6. **Publicar:** como artefato do Claude (ver "Publicar") e entregar o link ao corretor.
 
 Mudou só o cliente (outro perfil no mesmo terreno)? Copie a pasta do terreno com outro nome
 (ex.: `slp-a4-familia` → `slp-a4-investidor`), troque o bloco `cliente` e gere de novo.
@@ -56,6 +57,44 @@ Mudou só o cliente (outro perfil no mesmo terreno)? Copie a pasta do terreno co
   comercial) e gere de novo, ou troque `SATELITE_PADRAO` em `motor/fontes.py`. O relatório lembra disso a
   cada geração. Não troque por conta própria; avise o corretor.
 - **Não remova os créditos da legenda** da maquete (OpenStreetMap, EOX, Poly Haven): são exigência das licenças.
+
+## Análise de água (obrigatória, antes de gerar)
+
+O relevo usado na maquete (~30 m) **não enxerga córrego pequeno**, e o OpenStreetMap quase nunca tem os
+fios d'água de dentro de um lote. Mesmo assim, um córrego pequeno no meio do lote pode tirar **metade da área
+útil** em APP e muda toda a implantação. Isso aconteceu no lote A4 do exemplo: um córrego vindo do A3 corta o
+miolo do lote, e só foi visto na visita ao terreno. A análise abaixo o encontra pela imagem e pelo relevo.
+
+1. Rode `python3 motor/analise_agua.py terrenos/<pasta>`. A análise gera em `terrenos/<pasta>/analise/`:
+   - `agua.jpg`: satélite de alta resolução (~0,5 m) com divisas, água conhecida e APP, **drenagens pelo
+     relevo** em roxo e grade de coordenadas;
+   - `agua_limpa.jpg`: a mesma imagem sem desenhos;
+   - `resumo.md`: APP e drenagens por lote.
+2. **Olhe as duas imagens** (e as fotos/vídeos de drone, se houver). Sinais de água:
+   - faixa estreita de arbustos ou árvores cortando pasto aberto;
+   - linha de capim mais escuro;
+   - palmeiras ou taboas em linha;
+   - brejo.
+   
+   Quando um sinal cai sobre uma drenagem roxa, a chance de ser córrego é alta.
+3. Achou algo? **Mostre a imagem ao corretor e pergunte:**
+   - existe água ali?
+   - corre **o ano todo**, **só em parte do ano** ou **só quando chove**?
+   - de onde vem (nascente no lote ou no vizinho)?
+   - tem área encharcada?
+4. Trace a linha lida na grade: `python3 motor/analise_agua.py terrenos/<pasta> --tracar "x,y x,y …"`. Isso
+   gera `agua-estimada.kml` e mostra a APP resultante por lote. Repita até a linha bater com a imagem.
+5. **O regime decide a APP** (Código Florestal, art. 4º):
+   - **perene ou intermitente** → APP de 30 m: inclua `agua-estimada.kml` em `extras_kml`;
+   - **efêmero** (só com chuva) → sem APP: renomeie a linha para `drenagem efêmera`, e o gerador a ignora;
+   - **ninguém sabe** → trate como intermitente (lado seguro) e diga isso ao corretor.
+   
+   Nascente no lote: ponto `nascente` (APP de 50 m).
+6. Sempre diga ao corretor quanto a APP tira de cada lote e que a confirmação final é da prefeitura ou do órgão
+   ambiental estadual.
+
+A imagem de alta resolução é da **Esri World Imagery** e serve **só para análise interna**: nunca publique,
+nunca mande ao cliente, nunca ponha na maquete. Por isso a pasta `analise/` fica fora do git.
 
 ## Como rodar
 
@@ -131,6 +170,7 @@ A maquete é publicada como **artefato** na conta claude.ai do corretor, um arte
 | `terrenos/_modelo/ficha.json` | Modelo da ficha, com explicação de cada campo |
 | `terrenos/exemplo-slp-a3-a4/` | Exemplo completo: 2 lotes, casa fixada num deles, estudo anexo |
 | `motor/gerar.py` | Ponto de entrada |
+| `motor/analise_agua.py` | Análise de água: imagem de alta resolução + drenagens pelo relevo + APP por lote |
 | `motor/casa.py` | Perfil do cliente → geometria da casa, por estilo |
 | `motor/implantacao.py` | Onde ficam casa, garagem, caminho, pomar, cabanas |
 | `motor/custos.py` + `custos/custos.json` | Custos médios e receita das cabanas |

@@ -40,7 +40,19 @@ Regras da conversa:
 - Fotos e vídeos: guarde em `terrenos/<pasta>/privado/` (fora do git). Use para conferir e descreva ao
   corretor o que viu.
 
-## 3. Gerar
+## 3. Análise de água — obrigatória
+
+Siga a seção "Análise de água" do `CLAUDE.md`:
+
+1. rode `python3 motor/analise_agua.py terrenos/<pasta>`;
+2. olhe `analise/agua.jpg` e `analise/agua_limpa.jpg` (e o drone);
+3. mostre ao corretor o que encontrou e pergunte o regime da água;
+4. trace com `--tracar` e ponha o KML em `extras_kml` conforme a resposta.
+
+Não gere a maquete antes de fechar este passo. Se o corretor não souber o regime, siga como intermitente e
+liste como **presumido**.
+
+## 4. Gerar
 
 ```bash
 python3 motor/gerar.py terrenos/<pasta>
@@ -48,14 +60,14 @@ python3 motor/gerar.py terrenos/<pasta>
 
 Erro de KML ("não tem polígono")? Explique ao corretor como redesenhar como polígono.
 
-## 4. Conferir
+## 5. Conferir
 
 - Leia `dist/<pasta>/relatorio.md`. Cada aviso tem que ser resolvido ou explicado ao corretor.
 - Faça a conferência visual de `CLAUDE.md`: desktop (`?q=alta`) e celular (`?q=leve`), vista aérea e "Do deck".
 - Casa mal posicionada? Pergunte ao corretor o ponto e a direção, grave em `lotes[].casa_local` e gere de novo.
 - Custos: confira se o total faz sentido para o padrão do cliente. Se ele deu orçamento, compare e avise se passou.
 
-## 5. Publicar e entregar
+## 6. Publicar e entregar
 
 - Publique `dist/<pasta>/` como artefato (instruções em `CLAUDE.md`, seção "Publicar"). Já existe
   `terrenos/<pasta>/publicado.json`? Republique no mesmo slug.
@@ -63,6 +75,6 @@ Erro de KML ("não tem polígono")? Explique ao corretor como redesenhar como po
 - **Não faça commit nem push.** Tudo fica só na máquina do corretor.
 - Responda ao corretor em poucas linhas:
   1. o **link**, com o lembrete de liberar o compartilhamento por link antes de mandar ao cliente;
-  2. o resumo de cada lote: casa, frente para onde, total de custo (faixa) e cabanas, se houver;
+  2. o resumo de cada lote: casa, frente para onde, **água encontrada e quanto de APP**, total de custo (faixa) e cabanas, se houver;
   3. a lista do que foi **presumido**, para ele confirmar;
   4. dica de uso: no celular, **▶ Tour** faz o passeio sozinho, e "Projeto e custos" abre a ficha com os números.

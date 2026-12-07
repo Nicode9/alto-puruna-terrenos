@@ -11,5 +11,7 @@ terrenos/*
 !terrenos/_modelo/
 !terrenos/exemplo-slp-a3-a4/
 terrenos/exemplo-slp-a3-a4/.cache/
+# análise de água usa imagem Esri: só uso interno, nunca versionar/publicar
+terrenos/*/analise/
 *.mp4
 *.mov
