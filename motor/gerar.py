@@ -22,7 +22,7 @@ sys.path.insert(0, AQUI)
 import casa as casa_mod            # noqa: E402
 import custos as custos_mod        # noqa: E402
 import fontes                      # noqa: E402
-from geo import (Proj, area, centroide, densificar, ler_kml, perimetro, recortar_linha, r2)   # noqa: E402
+from geo import (Proj, area, centroide, densificar, dist_linha, ler_kml, perimetro, recortar_linha, r2)   # noqa: E402
 from implantacao import Ctx, implantar   # noqa: E402
 
 RAIZ = os.path.normpath(os.path.join(AQUI, '..'))
@@ -101,13 +101,16 @@ def main(pasta):
         erro('dois lotes com o mesmo "id" na ficha.')
 
     # linhas e pontos extras (estrada / rio / nascente desenhados no Google Earth)
-    rios_x, estradas_x, nascentes = [], [], []
+    rios_x, estradas_x, nascentes, umidos = [], [], [], []
     for ex in ficha.get('extras_kml', []):
         k = ler_kml(os.path.join(pasta, ex))
         for nome, P in k['linhas']:
             n = nome.lower()
             if any(t in n for t in ('efêmer', 'efemer', 'drenagem')):
                 continue     # só corre com chuva: não é APP e não é estrada
+            if any(t in n for t in ('encharc', 'brejo', 'úmid', 'umid', 'alagad')):
+                umidos.append([pj.xy(*p) for p in P])     # faixa encharcada sem APP: só folga técnica
+                continue
             alvo = rios_x if any(t in n for t in ('rio', 'córrego', 'corrego', 'riacho', 'ribeirão', 'ribeirao', 'arroio', 'sanga', 'água', 'agua')) else estradas_x
             alvo.append([pj.xy(*p) for p in P])
         for nome, p in k['pontos']:
@@ -207,7 +210,7 @@ def main(pasta):
         avisos_gerais.append('Nenhum rio/córrego no OpenStreetMap nem na ficha. Se houver água no lote, desenhe no Google Earth (APP de 30 m depende disso).')
 
     app_m = float(ficha.get('app_m', 30))
-    ctx = Ctx(h, mata, rios, estradas, app_m, nascentes)
+    ctx = Ctx(h, mata, rios, estradas, app_m, nascentes, umidos=umidos, folga_umido=float(ficha.get('folga_umido_m', 10)))
 
     # ---------------------------------------------------------------- implantação por lote
     nascer, por = sol_nascer_por(lat0)
@@ -277,7 +280,12 @@ def main(pasta):
     # ---------------------------------------------------------------- grade, anel distante, satélite distante
     print('· montando a grade do relevo…')
     gh = [round(h(X0 + i * step, Y0 + j * step) - base, 2) for j in range(ny) for i in range(nx)]
-    gf = [round(mata(X0 + i * step, Y0 + j * step), 2) for j in range(ny) for i in range(nx)]
+    def mata_grade(x, y):
+        m = mata(x, y)
+        if umidos and min(dist_linha((x, y), U) for U in umidos) < 3.5:
+            m = max(m, .55)      # faixa encharcada: linha de arbustos (pré-calculada aqui para a página ficar leve)
+        return round(m, 2)
+    gf = [mata_grade(X0 + i * step, Y0 + j * step) for j in range(ny) for i in range(nx)]
     RR = [r0 + 20, 350, 500, 700, 900, 1200, 1600, 2100, 2800, 3600]
     RR = sorted(set([RR[0]] + [r for r in RR[1:] if r > RR[0] + 40]))
     E = []
@@ -299,7 +307,7 @@ def main(pasta):
     D = dict(meta=meta, base=base, grid=dict(x0=round(X0, 2), y0=round(Y0, 2), step=step, nx=nx, ny=ny, h=gh, forest=gf),
              ring=dict(c=[0, 0], R=RR, AZ=10, E=E, r0=round(r0)), sat=dict(lon0=lon0, lat0=lat0, k=pj.k, far=far_meta),
              lots={i: [r2(p) for p in P] for i, P in zip(ids, lotes)}, lotIds=ids,
-             streams=[[r2(p) for p in densificar(S, 6)] for S in rios], roads=[[r2(p) for p in S] for S in estradas],
+             streams=[[r2(p) for p in densificar(S, 6)] for S in rios], wet=[[r2(p) for p in densificar(U, 6)] for U in umidos], roads=[[r2(p) for p in S] for S in estradas],
              lots_key=lots_key)
 
     # ---------------------------------------------------------------- saída

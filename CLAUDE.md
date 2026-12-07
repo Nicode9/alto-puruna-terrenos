@@ -88,6 +88,10 @@ miolo do lote, e só foi visto na visita ao terreno. A análise abaixo o encontr
    - **perene ou intermitente** → APP de 30 m: inclua `agua-estimada.kml` em `extras_kml`;
    - **efêmero** (só com chuva) → sem APP: renomeie a linha para `drenagem efêmera`, e o gerador a ignora;
    - **ninguém sabe** → trate como intermitente (lado seguro) e diga isso ao corretor.
+   - **o corretor confirma que não há restrição ambiental** (comum em faixa encharcada) → nomeie a linha
+     `faixa encharcada` (ou `brejo`): o gerador não cria APP, só mantém uma folga técnica de 10 m
+     (`folga_umido_m` na ficha) para casa, cabanas e esgoto, e desenha uma linha de arbustos. Anote no
+     relatório que a ausência de restrição é informação do corretor.
    - **faixa encharcada sem leito aberto** (a água só aparece ao pisar; é comum, e a vegetação marca a linha) →
      zona cinzenta na lei: pode ser curso intermitente, área úmida (art. 3º, XXV, sem APP automática) ou
      olho d'água difuso (APP de 50 m em volta do afloramento). Planeje com a APP de 30 m (lado seguro), nunca

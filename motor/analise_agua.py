@@ -42,6 +42,7 @@ from geo import Proj, area, dentro, dist_linha, ler_kml   # noqa: E402
 
 ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
 NOMES_RIO = ('rio', 'córrego', 'corrego', 'riacho', 'ribeirão', 'ribeirao', 'arroio', 'sanga', 'água', 'agua')
+# linhas "faixa encharcada"/"brejo" sem APP (ver CLAUDE.md) não entram na conta de APP
 
 
 def fonte(tam):
@@ -77,7 +78,7 @@ def main():
         if ex == 'agua-estimada.kml':
             continue
         for nome, P in ler_kml(os.path.join(pasta, ex))['linhas']:
-            if any(t in nome.lower() for t in NOMES_RIO):
+            if any(t in nome.lower() for t in NOMES_RIO) and not any(t in nome.lower() for t in ('encharc', 'brejo', 'efêmer', 'efemer')):
                 rios.append(P)
     todos = [p for _, P in lotes for p in P]
     clon = (min(p[0] for p in todos) + max(p[0] for p in todos)) / 2

@@ -18,15 +18,18 @@ from geo import (dentro, dist_borda, dist_linha, ponto_mais_proximo, rumo, vec, 
 class Ctx:
     """o que a implantação precisa saber do terreno."""
 
-    def __init__(self, h, mata, rios, estradas, app_m=30.0, nascentes=(), app_nascente=50.0):
+    def __init__(self, h, mata, rios, estradas, app_m=30.0, nascentes=(), app_nascente=50.0, umidos=(), folga_umido=10.0):
         self.h, self.mata, self.rios, self.estradas, self.app_m = h, mata, rios, estradas, app_m
         self.nascentes, self.app_nascente = list(nascentes), app_nascente
+        # faixas encharcadas sem APP: não há proteção legal, mas não se constrói em cima (folga técnica)
+        self.umidos, self.folga_umido = list(umidos), folga_umido
 
     def dist_rio(self, p):
         return min((dist_linha(p, R) for R in self.rios), default=1e9)
 
     def em_app(self, p):
-        return self.dist_rio(p) < self.app_m or any(math.dist(p, n) < self.app_nascente for n in self.nascentes)
+        return (self.dist_rio(p) < self.app_m or any(math.dist(p, n) < self.app_nascente for n in self.nascentes)
+                or any(dist_linha(p, U) < self.folga_umido for U in self.umidos))
 
     def declive(self, p, d=12.0):
         gx = (self.h(p[0] + d, p[1]) - self.h(p[0] - d, p[1])) / (2 * d)
@@ -158,11 +161,17 @@ def implantar(ctx, lote, casa, cli, infra, fixo=None, outros=()):
             site[k] = None
             continue
         achou = None
-        for du in (0, -8, 8, -16, 16, -24, 24, -(rc[0] + rc[2]) / 2 + L / 2):
-            for dw in (0, -6, 6):
-                t = (rc[0] + du, rc[1] + dw, rc[2] + du, rc[3] + dw)
-                if rect_ok(t):
-                    achou = t; break
+        alt = [rc]
+        if rc[1] < 0:      # também tenta atrás da casa (lado alto), além da frente
+            alt.append((rc[0], D + 20, rc[2], D + 20 + (rc[3] - rc[1])))
+        for base in alt:
+            for du in (0, -8, 8, -16, 16, -24, 24, -(base[0] + base[2]) / 2 + L / 2):
+                for dw in (0, -6, 6, 12):
+                    t = (base[0] + du, base[1] + dw, base[2] + du, base[3] + dw)
+                    if rect_ok(t) and not (site.get('horta') and _sobrepoe(t, site['horta'], 3)):
+                        achou = t; break
+                if achou:
+                    break
             if achou:
                 break
         site[k] = achou
@@ -285,6 +294,10 @@ def implantar(ctx, lote, casa, cli, infra, fixo=None, outros=()):
         path=[[round(p[0], 2), round(p[1], 2)] for p in path], spots=spots, house_center=[round(c[0], 2), round(c[1], 2)],
         path_len=round(path_len), perimetro=round(perimetro(lote)), area_lote=round(area(lote)),
     ), avisos
+
+
+def _sobrepoe(a, b, folga=0):
+    return not (a[2] + folga < b[0] or b[2] + folga < a[0] or a[3] + folga < b[1] or b[3] + folga < a[1])
 
 
 def _perto_lote(lote, p, d=60):

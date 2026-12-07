@@ -5,7 +5,7 @@
   "observacoes_cliente": "Exemplo de referência: estudo feito para os lotes A3 e A4, com casas para família de fim de semana, sítio e três cabanas de aluguel por lote.",
   "araucarias": true,
   "fuso_utc": -3,
-  "extras_kml": ["estrada-e-corrego.kml"],
+  "extras_kml": ["estrada-e-corrego.kml", "faixa-encharcada-a4.kml"],
   "estudo_html": "estudo.html",
   "lotes": [
     {
@@ -20,7 +20,7 @@
       "kml": "A4.kml",
       "area_util_m2": 15114,
       "preco_brl": 549000,
-      "casa_local": { "lat": -25.4188967, "lon": -49.7124279, "frente_graus": 40 },
+      "casa_local": { "lat": -25.4190981, "lon": -49.7124964, "frente_graus": 30 },
       "cliente": { "nome_casa": "Casa Longa do Alto", "estilo": "celeiro", "area_casa_m2": 245 }
     }
   ],
