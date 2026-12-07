@@ -6,5 +6,10 @@ __pycache__/
 .DS_Store
 # material bruto do corretor que não deve ir para um repositório público
 terrenos/*/privado/
+# terrenos do corretor ficam só na máquina dele (o exemplo e o modelo continuam no repositório)
+terrenos/*
+!terrenos/_modelo/
+!terrenos/exemplo-slp-a3-a4/
+terrenos/exemplo-slp-a3-a4/.cache/
 *.mp4
 *.mov

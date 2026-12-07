@@ -2,8 +2,10 @@
 
 - Relevo: AWS Terrain Tiles (formato Terrarium). Base SRTM/ASTER ~30 m no Brasil.
   Gratuito, sem chave e sem limite diário.
-- Satélite: Sentinel-2 cloudless **2016** (EOX), licença CC BY 4.0, que **permite uso comercial**.
-  As versões 2018+ são CC BY-NC-SA (proibido uso comercial) e por isso NÃO são usadas aqui.
+- Satélite: Sentinel-2 cloudless (EOX). Duas versões (campo "satelite" da ficha):
+    "2023" (padrão, FASE DE TESTES): imagem mais recente, licença CC BY-NC-SA 4.0 — NÃO permite uso comercial.
+    "2016": imagem mais antiga, licença CC BY 4.0 — permite uso comercial. Usar esta quando a maquete
+            passar a ser usada para vender (ver CLAUDE.md, "Licença do satélite").
 - Estradas e rios: OpenStreetMap via Overpass API (ODbL), com espelhos e novas tentativas.
 """
 import io
@@ -18,7 +20,13 @@ from PIL import Image
 
 UA = 'gerador-maquete-terreno/1.0 (+https://github.com)'
 TERRARIUM = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'
-SATELITE = 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'
+SATELITES = {
+    '2023': dict(url='https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2023_3857/default/g/{z}/{y}/{x}.jpg',
+                 credito='satélite Sentinel-2 cloudless 2023 (EOX, CC BY-NC-SA 4.0)', limiar=41),
+    '2016': dict(url='https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',
+                 credito='satélite Sentinel-2 cloudless 2016 (EOX, CC BY 4.0)', limiar=67),
+}
+SATELITE_PADRAO = '2023'
 OVERPASS = ['https://overpass-api.de/api/interpreter',
             'https://overpass.kumi.systems/api/interpreter',
             'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
@@ -94,7 +102,7 @@ class Relevo:
                 + h[(j + 1) * W + i] * (1 - a) * b + h[(j + 1) * W + i + 1] * a * b)
 
 
-def satelite(cache, z, lon0, lat0, lon1, lat1):
+def satelite(cache, z, lon0, lat0, lon1, lat1, versao=SATELITE_PADRAO):
     """mosaico de satélite cobrindo a caixa. Devolve (Image RGB, meta) — meta no formato que a maquete usa."""
     x0, y1 = lonlat_px(min(lon0, lon1), min(lat0, lat1), z)
     x1, y0 = lonlat_px(max(lon0, lon1), max(lat0, lat1), z)
@@ -103,7 +111,7 @@ def satelite(cache, z, lon0, lat0, lon1, lat1):
     im = Image.new('RGB', (W, H))
     for ty in range(ty0, ty1 + 1):
         for tx in range(tx0, tx1 + 1):
-            b = _cache(os.path.join(cache, 'satelite'), f'{z}_{tx}_{ty}.jpg', SATELITE.format(z=z, x=tx, y=ty))
+            b = _cache(os.path.join(cache, 'satelite-' + versao), f'{z}_{tx}_{ty}.jpg', SATELITES[versao]['url'].format(z=z, x=tx, y=ty))
             im.paste(Image.open(io.BytesIO(b)).convert('RGB'), ((tx - tx0) * 256, (ty - ty0) * 256))
     return im, dict(z=z, tx0=tx0, ty0=ty0, W=W, H=H)
 

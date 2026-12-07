@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Contorno dos lotes | KML/KMZ do corretor | o do arquivo | do corretor |
 | Relevo | AWS Terrain Tiles (Terrarium; SRTM/ASTER no Brasil) | ~30 m de origem; zoom 14 perto, 12 no entorno de 3,6 km | uso livre com atribuição |
-| Satélite (mata e entorno) | Sentinel‑2 cloudless **2016** (EOX) | 10 m de origem; zoom 15 perto, 14 no entorno | **CC BY 4.0** (permite uso comercial) |
+| Satélite (mata e entorno) | Sentinel‑2 cloudless **2023** (EOX), ou **2016** com `"satelite": "2016"` | 10 m de origem; zoom 15 perto, 14 no entorno | 2023: **CC BY‑NC‑SA 4.0, sem uso comercial** (fase de testes) · 2016: CC BY 4.0 |
 | Estradas e cursos d'água | OpenStreetMap via Overpass API | variável | ODbL (atribuição na legenda) |
 | Céus HDR, texturas, árvores | Poly Haven / ambientCG | — | CC0 |
 | Biblioteca 3D | three.js 0.170 (CDN jsDelivr) | — | MIT |
@@ -57,7 +57,7 @@ O download fica em cache em `terrenos/<pasta>/.cache/`, então rodar de novo nã
 
 - **O relevo de ~30 m não enxerga detalhe fino:** grota estreita, barranco, platô pequeno. A implantação é
   um estudo, não substitui topografia.
-- **O satélite de 2016 pode estar desatualizado:** mata derrubada ou plantada depois disso não aparece. A
+- **O satélite (2023, ou 2016 se escolhido) pode estar desatualizado:** mata derrubada ou plantada depois disso não aparece. A
   calibração pela área útil compensa em parte. Fotos de drone servem para conferir.
 - **Rios fora do OpenStreetMap não aparecem** se não forem desenhados no KML extra, e aí a APP fica de fora.
 - **Lagos e açudes** ainda não são desenhados como água (o terreno aparece seco).

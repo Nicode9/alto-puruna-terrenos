@@ -9,6 +9,8 @@ Maquetes **3D interativas** de terrenos de campo para mostrar a clientes no celu
 
 ## Como usar (corretor)
 
+O passo a passo completo, com instalação, está em [`docs/passo-a-passo-corretor.pdf`](docs/passo-a-passo-corretor.pdf).
+
 1. Abra esta pasta no **Claude Code**.
 2. Digite `/novo-terreno` e mande o que tiver: KML do lote, área, preço e o perfil do cliente. O Claude pede
    o que faltar. A lista completa está em [`docs/checklist-corretor.md`](docs/checklist-corretor.md).
@@ -36,6 +38,7 @@ cd dist && python3 -m http.server 8765     # abrir http://localhost:8765/exemplo
 
 ## Créditos e licenças
 
-Relevo: AWS Terrain Tiles (SRTM/ASTER) · Satélite: Sentinel‑2 cloudless 2016 by EOX IT Services GmbH
-(contém dados modificados do Copernicus Sentinel 2016), CC BY 4.0 · Mapas: © colaboradores do OpenStreetMap,
+Relevo: AWS Terrain Tiles (SRTM/ASTER) · Satélite: Sentinel‑2 cloudless by EOX IT Services GmbH (contém
+dados modificados do Copernicus Sentinel): versão 2023 (padrão, fase de testes) CC BY‑NC‑SA 4.0, **sem uso
+comercial**; versão 2016 CC BY 4.0, para uso comercial (`"satelite": "2016"` na ficha) · Mapas: © colaboradores do OpenStreetMap,
 ODbL · Céus HDR, texturas e modelos de árvores: Poly Haven e ambientCG, CC0 · 3D: three.js (MIT).

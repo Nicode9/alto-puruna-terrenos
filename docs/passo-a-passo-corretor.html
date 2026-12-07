@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Maquetes 3D de terrenos — passo a passo do corretor</title>
+<style>
+@page { size: A4; margin: 16mm 16mm 18mm; }
+:root { --ink: #1D231F; --muted: #5C655E; --line: #D5D9D2; --wood: #A8703F; --moss: #3F5E45; --paper: #F4F3EE; --warn: #9A3B26; }
+* { box-sizing: border-box; }
+html { font: 10.5pt/1.5 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+body { margin: 0; }
+h1 { font-size: 26pt; line-height: 1.05; margin: 0 0 6pt; letter-spacing: -.01em; }
+h2 { font-size: 15pt; margin: 20pt 0 6pt; padding-top: 8pt; border-top: 2px solid var(--ink); break-after: avoid; }
+h2 .n { display: inline-block; min-width: 22pt; color: var(--wood); }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+p, li { margin: 0 0 5pt; }
+ol, ul { padding-left: 18pt; margin: 0 0 8pt; }
+.lead { font-size: 12pt; color: var(--muted); margin-bottom: 14pt; }
+.eyebrow { font: 600 8.5pt/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--wood); margin-bottom: 8pt; }
+.box { border: 1px solid var(--line); background: var(--paper); border-radius: 6pt; padding: 9pt 11pt; margin: 8pt 0 10pt; break-inside: avoid; }
+.box.prompt { background: #1D231F; color: #EDEBE3; border: 0; }
+.box.prompt .t { font: 600 8pt/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; color: #D39A62; margin-bottom: 6pt; }
+.box.prompt pre { margin: 0; white-space: pre-wrap; font: 9.5pt/1.45 ui-monospace, Menlo, Consolas, monospace; }
+.box.warn { border-color: #E2B7A8; background: #FBF0EB; }
+.box.warn b { color: var(--warn); }
+code { font: 9.5pt ui-monospace, Menlo, Consolas, monospace; background: #ECEAE3; padding: 0 3pt; border-radius: 3pt; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.8pt; break-inside: avoid; }
+th, td { text-align: left; vertical-align: top; padding: 5pt 6pt; border-bottom: 1px solid var(--line); }
+th { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.cover { padding: 24pt 0 4pt; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.small { font-size: 9pt; color: var(--muted); }
+.pb { break-before: page; }
+.claude { border: 2px dashed var(--moss); background: #EEF3EC; }
+.claude h3 { margin-top: 0; color: var(--moss); }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="eyebrow">Alto Purunã · Terrenos — fase de testes</div>
+  <h1>Maquetes 3D de terrenos:<br>passo a passo</h1>
+  <p class="lead">Você manda o KML do lote e o perfil do cliente. O Claude devolve um link com a maquete 3D do terreno: relevo real, mata, sol em cada hora do dia, uma casa desenhada para aquele cliente e os custos médios da obra.</p>
+  <div class="grid2">
+    <div class="box"><b>O que você precisa</b>
+      <ul style="margin:4pt 0 0">
+        <li>Computador <b>Mac ou Windows</b> com internet</li>
+        <li>Conta no Claude (plano <b>Pro</b> ou <b>Max</b>)</li>
+        <li><b>Claude Code</b> instalado (passo 1)</li>
+        <li>Google Earth no computador (para desenhar lotes)</li>
+      </ul>
+    </div>
+    <div class="box"><b>Tempo</b>
+      <ul style="margin:4pt 0 0">
+        <li>Instalação: <b>15–20 min</b>, uma vez só</li>
+        <li>Cada maquete: <b>5–10 min</b> de conversa + 2 min para gerar</li>
+        <li>Tudo fica <b>no seu computador</b>. Nada é salvo no GitHub</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small">Não funciona só pelo chat do Claude no celular ou no navegador: o gerador é um programa que roda no seu computador, e quem o roda é o <b>Claude Code</b>.</p>
+</div>
+
+<div class="box warn"><b>Fase de testes — não usar para vender por enquanto.</b> As imagens de satélite usadas hoje (Sentinel‑2 2023, EOX) têm licença que <b>não permite uso comercial</b>. Antes de usar as maquetes com clientes reais, peça ao Claude: <i>"passe todas as maquetes para o satélite de 2016"</i>. A versão de 2016 é liberada para uso comercial. <br><br><b>Custos são estimativa</b> de ordem de grandeza (base Curitiba, nov/2026), não orçamento. A implantação é um estudo automático e não substitui arquiteto, engenheiro, topógrafo e a consulta à prefeitura.</div>
+
+<h2><span class="n">1</span>Instalar o Claude Code <span class="small">(uma vez)</span></h2>
+<ol>
+  <li>Acesse <b>claude.com/download</b> e instale o app do Claude para computador (Mac ou Windows). Entre com a sua conta.</li>
+  <li>No app, abra a área <b>Code</b> (Claude Code). Se ela não aparecer, siga as instruções de instalação do Claude Code em <b>claude.com/claude-code</b>.</li>
+  <li>No Windows, quando o Claude Code pedir, instale também o <b>Git for Windows</b> (git-scm.com). É o programa que baixa o gerador.</li>
+</ol>
+
+<h2><span class="n">2</span>Baixar e instalar o gerador <span class="small">(uma vez)</span></h2>
+<ol>
+  <li>Crie uma pasta <b>Maquetes</b> em <i>Documentos</i>.</li>
+  <li>Abra o Claude Code <b>nessa pasta</b> (no app: escolha a pasta ao iniciar a sessão).</li>
+  <li>Arraste <b>este PDF</b> para o Claude e mande a mensagem abaixo. Ele instala tudo e te avisa a cada passo. Quando pedir permissão para rodar um comando, aprove.</li>
+</ol>
+<div class="box prompt"><div class="t">Cole no Claude Code</div><pre>Leia o bloco "Para o Claude" no fim deste PDF e faça a instalação do gerador de maquetes nesta pasta. Me explique cada passo em linguagem simples e me avise quando terminar.</pre></div>
+<p>No fim, o Claude abre no navegador o <b>exemplo pronto</b> (lotes A3 e A4 de São Luiz do Purunã). Gire com o mouse, teste os botões de horário e clique em <b>Projeto e custos</b>.</p>
+<div class="box"><b>Importante:</b> depois da instalação, <b>feche a sessão e abra o Claude Code de novo, agora na pasta <code>Maquetes/alto-puruna-terrenos</code></b>. É ali dentro que o Claude encontra as instruções do projeto e o comando <code>/novo-terreno</code>. Daqui para frente, sempre abra nessa pasta.</div>
+
+<h2><span class="n">3</span>Fazer uma maquete</h2>
+<ol>
+  <li>Abra o Claude Code na pasta <code>alto-puruna-terrenos</code>.</li>
+  <li>Digite <code>/novo-terreno</code> e, na mesma mensagem, escreva o que você já sabe. Arraste os arquivos KML para a conversa.</li>
+  <li>O Claude pergunta o que faltar, poucas perguntas por vez. Se você não souber alguma coisa, diga "não sei": ele usa um padrão e avisa no final.</li>
+  <li>Ele gera a maquete, confere e te devolve o <b>link</b>, junto com um resumo (casa, custos, o que foi presumido).</li>
+</ol>
+<div class="box prompt"><div class="t">Exemplo de mensagem</div><pre>/novo-terreno Loteamento Vale Verde, Urubici/SC, lotes 12 e 13 (KML anexo).
+Lote 12: 18.400 m², útil uns 12 mil, R$ 420 mil. Lote 13: 21 mil m², útil 15 mil,
+R$ 480 mil. Poço, luz na estrada, estrada de terra boa, sem cerca. Córrego no
+fundo do 13 (desenhei, KML anexo). Loteamento permite aluguel por temporada.
+Cliente: casal com 2 filhos, fins de semana, casa de uns 180 m², 3 suítes,
+estilo chalé, spa e lareira, 2 cabanas pra alugar, solar ligada na rede.</pre></div>
+
+<h3>O que mandar (checklist resumido)</h3>
+<table>
+  <tr><th style="width:26%">Bloco</th><th>Itens</th></tr>
+  <tr><td><b>Terreno</b> (obrigatório)</td><td><b>KML de cada lote</b> (polígono), loteamento, cidade/UF, código do lote, área total, área útil (parte aberta) e preço</td></tr>
+  <tr><td><b>Infraestrutura</b></td><td>Água (poço, nascente ou rede) · energia (tem rede?) · acesso (asfalto ou terra) · cerca · <b>rio, córrego ou nascente</b> · regras do loteamento (recuo, área máxima, <b>permite aluguel por temporada?</b>)</td></tr>
+  <tr><td><b>Cliente</b> (perfil, sem nome)</td><td>Quem usa (casal, família, investidor) · uso (fim de semana, moradia, aluguel) · tamanho ou nº de suítes · estilo · spa, sauna, varanda gourmet, lareira, garagem solar, horta, pomar, galinheiro · <b>quantas cabanas de aluguel</b> · energia preferida · orçamento (opcional, não aparece na página)</td></tr>
+  <tr><td><b>Opcional</b></td><td>Fotos e vídeos de drone (servem para o Claude conferir mata e relevo)</td></tr>
+</table>
+
+<h3>Estilos de casa para oferecer ao cliente</h3>
+<table>
+  <tr><th style="width:22%">Estilo</th><th>Como é</th><th style="width:26%">Combina com</th></tr>
+  <tr><td><b>Celeiro</b></td><td>Madeira, duas águas, empena de vidro na sala, varanda coberta</td><td>Família, serra e campo</td></tr>
+  <tr><td><b>Contemporânea</b></td><td>Suítes em duas águas, hall de vidro, sala com empena de vidro</td><td>Quem quer casa mais arquitetônica</td></tr>
+  <tr><td><b>Moderna</b></td><td>Lajes planas e panos de vidro inteiros</td><td>Cliente urbano, minimalista</td></tr>
+  <tr><td><b>Chalé</b></td><td>Telhado bem inclinado, ar de casa de montanha</td><td>Serra, clima frio</td></tr>
+  <tr><td><b>Cabana</b></td><td>A‑frame compacta, frente toda de vidro (até ~140 m²)</td><td>Casal, refúgio, investidor</td></tr>
+</table>
+
+<h2><span class="n">4</span>Mandar para o cliente</h2>
+<ol>
+  <li>Abra o link que o Claude te passou.</li>
+  <li>Toque em <b>Compartilhar</b> e libere o acesso <b>por link</b>. Sem isso, o cliente vê "acesso negado".</li>
+  <li>Mande o link pelo WhatsApp. Ele abre direto no navegador do celular, sem instalar nada.</li>
+</ol>
+<div class="box"><b>Dicas para a apresentação</b>
+  <ul style="margin:4pt 0 0">
+    <li><b>▶ Tour</b> faz o passeio sozinho: amanhecer no deck, chegada, spa, pomar, cabanas e a casa acesa à noite.</li>
+    <li><b>Momento do dia</b> e <b>Época</b> mostram onde o sol bate no verão e no inverno, inclusive quando o morro esconde o pôr do sol.</li>
+    <li><b>Projeto e custos</b> abre a ficha: área, itens, custo da obra (padrão bom e alto), terreno com taxas e a receita estimada das cabanas.</li>
+    <li>No celular: um dedo gira, pinça aproxima, dois dedos movem. Na 1ª vez carrega em 10–30 s no 4G.</li>
+  </ul>
+</div>
+<p>Se o Claude disser que não conseguiu publicar o link (a ferramenta de publicação não está disponível na sua conta), ele te entrega a maquete numa pasta do computador. Peça "abra a maquete no navegador" para mostrar na sua tela.</p>
+
+<h2><span class="n">5</span>Desenhar o lote no Google Earth</h2>
+<ol>
+  <li>Abra o <b>Google Earth Pro</b> (computador) e ache o lote.</li>
+  <li>Menu <b>Adicionar → Polígono</b>. Clique em cada canto do lote, dê o nome (ex.: <code>Lote 12</code>) e clique em <b>OK</b>.</li>
+  <li>Na lista à esquerda, clique com o <b>botão direito</b> no polígono → <b>Salvar lugar como…</b> → formato <b>KML</b>.</li>
+  <li><b>Córrego ou rio:</b> <i>Adicionar → Caminho</i>, com nome <code>córrego</code>. <b>Nascente:</b> <i>Adicionar → Marcador</i>, com nome <code>nascente</code>. <b>Estrada que não aparece no mapa:</b> caminho com nome <code>estrada</code>. Salve num KML separado.</li>
+</ol>
+<p class="small">Se o loteador já tiver o arquivo do georreferenciamento (KML ou KMZ do SIGEF), use ele. É mais preciso que o desenho à mão.</p>
+
+<h2><span class="n">6</span>Pedidos que você pode fazer ao Claude</h2>
+<table>
+  <tr><th style="width:45%">Você escreve</th><th>O que acontece</th></tr>
+  <tr><td>"Troque a casa do lote 12 por um chalé de 160 m²"</td><td>Refaz a casa e os custos e publica no mesmo link</td></tr>
+  <tr><td>"Coloque a casa mais para o alto, perto da araucária grande" (com um ponto marcado no Google Earth)</td><td>Fixa a casa onde você quiser, virada para onde disser</td></tr>
+  <tr><td>"Mesmo terreno, outro cliente: investidor, só cabanas"</td><td>Cria uma maquete nova, com outro link</td></tr>
+  <tr><td>"Tire as cabanas" / "sem galinheiro" / "com 4 suítes"</td><td>Ajusta e gera de novo</td></tr>
+  <tr><td>"Atualize o gerador"</td><td>Baixa a versão nova do programa. Seus terrenos não são afetados</td></tr>
+  <tr><td>"Liste as maquetes que já fiz"</td><td>Mostra os terrenos e os links</td></tr>
+</table>
+
+<h2><span class="n">7</span>Se algo der errado</h2>
+<table>
+  <tr><th style="width:38%">Problema</th><th>O que fazer</th></tr>
+  <tr><td>"O KML não tem polígono"</td><td>O lote foi desenhado como caminho ou marcador. Redesenhe com <b>Adicionar → Polígono</b></td></tr>
+  <tr><td>Maquete sem estradas e rios</td><td>O servidor do mapa estava fora do ar. Peça "gere de novo" mais tarde</td></tr>
+  <tr><td>Casa num lugar estranho</td><td>Marque no Google Earth onde ela deve ficar e diga para onde a frente olha</td></tr>
+  <tr><td>Mata diferente da realidade</td><td>Confira a <b>área útil</b> informada. O satélite também pode estar desatualizado (desmatamento ou plantio recente)</td></tr>
+  <tr><td>Cliente vê "acesso negado"</td><td>Falta liberar o compartilhamento por link (passo 4)</td></tr>
+  <tr><td>Celular lento</td><td>Normal na 1ª carga. A página reduz a qualidade sozinha em aparelhos mais fracos</td></tr>
+</table>
+
+
+
+<div class="box claude pb">
+<h3>Para o Claude — instalação do gerador</h3>
+<p>Você recebeu este PDF de um corretor de imóveis que <b>não é técnico</b>. Explique cada passo em português simples, peça permissão antes de instalar programas e não use jargão sem explicar.</p>
+<ol>
+  <li><b>Confira a pasta:</b> você deve estar na pasta <code>Maquetes</code> do usuário. Se não estiver, pergunte onde instalar.</li>
+  <li><b>Pré‑requisitos.</b> Verifique <code>git --version</code> e o Python 3.10+ (<code>python3 --version</code> no Mac; <code>python --version</code> ou <code>py --version</code> no Windows).
+    <ul>
+      <li><b>Mac sem Python 3:</b> ofereça instalar pelo instalador oficial de python.org (ou Homebrew, se já existir). Sem git: <code>xcode-select --install</code>.</li>
+      <li><b>Windows:</b> Python de python.org, marcando <b>"Add python.exe to PATH"</b>, ou <code>winget install Python.Python.3.12</code>. Git: <code>winget install Git.Git</code>.</li>
+    </ul></li>
+  <li><b>Baixar:</b> <code>git clone https://github.com/Nicode9/alto-puruna-terrenos.git</code> (repositório público, não precisa de conta no GitHub).</li>
+  <li><b>Dependência:</b> dentro de <code>alto-puruna-terrenos</code>, rode <code>pip3 install -r requirements.txt</code> (no Windows, <code>py -m pip install -r requirements.txt</code>). Só instala o Pillow. Se o pip recusar por "externally managed environment" (Mac com Homebrew), crie um ambiente virtual <code>.venv</code> na pasta, instale nele e use o Python do <code>.venv</code> daqui para frente.</li>
+  <li><b>Teste:</b> <code>python3 motor/gerar.py terrenos/exemplo-slp-a3-a4</code>. Leva 1–2 min e baixa relevo e satélite. Deve terminar com <code>OK → dist/exemplo-slp-a3-a4/index.html</code>.</li>
+  <li><b>Mostrar:</b> em segundo plano, <code>python3 -m http.server 8765</code> dentro de <code>dist/</code>, e abra <code>http://localhost:8765/exemplo-slp-a3-a4/</code> no navegador. Por <code>file://</code> não funciona.</li>
+  <li><b>Encerrar:</b> diga ao usuário para <b>abrir uma nova sessão do Claude Code na pasta <code>alto-puruna-terrenos</code></b>. Lá o <code>CLAUDE.md</code> e o comando <code>/novo-terreno</code> passam a valer. Não faça commit nem push: tudo fica local.</li>
+</ol>
+<p class="small">Depois da instalação, as regras e o fluxo completo estão em <code>CLAUDE.md</code> e em <code>.claude/commands/novo-terreno.md</code>, que prevalecem sobre este PDF. Para atualizar o gerador: <code>git pull</code> dentro de <code>alto-puruna-terrenos</code>.</p>
+</div>
+
+</body>
+</html>

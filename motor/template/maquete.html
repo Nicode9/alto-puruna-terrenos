@@ -129,7 +129,7 @@ table.cost tr.tot th { color: var(--wood); font-size: 13.5px; border-bottom: 0; 
 
   <div class="cta"><button class="tour" id="tour">▶ Tour</button><button id="hide">Esconder painel</button></div>
   <div class="cta one"><button id="openSheet">Projeto e custos</button></div>
-  <div class="legend"><span id="hint">Arraste para girar · role para aproximar · botão direito para mover.</span><br>Relevo SRTM (AWS Terrain Tiles) · satélite Sentinel-2 cloudless 2016 (EOX, CC BY 4.0) · estradas e rios © OpenStreetMap (ODbL) · céus Poly Haven e texturas ambientCG (CC0) · sol calculado para o local.</div>
+  <div class="legend"><span id="hint">Arraste para girar · role para aproximar · botão direito para mover.</span><br>Relevo SRTM (AWS Terrain Tiles) · <span id="satcred"></span> · estradas e rios © OpenStreetMap (ODbL) · céus Poly Haven e texturas ambientCG (CC0) · sol calculado para o local.</div>
 </div>
 <button id="show">Mostrar painel</button>
 <div class="badge"><span class="pill" id="sunpill">sol 12°</span><span class="pill warn" id="serrapill" style="display:none">sol atrás do morro</span></div>
@@ -162,6 +162,7 @@ const QS = new URLSearchParams(location.search);
 const LITE = QS.get('q') === 'leve' ? true : QS.get('q') === 'alta' ? false : isMobile;
 // arquivos que têm versão leve em assets/m/ (geradas por motor/otimizar_assets.py)
 const asset = f => (LITE && !f.startsWith('sat_') ? 'm/' : '') + f;
+document.getElementById('satcred').textContent = D.meta.credito_sat;
 if (isMobile) document.getElementById('hint').textContent = 'Arraste com um dedo para girar · pinça para aproximar · dois dedos para mover.';
 
 // ------------------------------------------------------------------ utilidades

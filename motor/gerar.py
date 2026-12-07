@@ -140,8 +140,13 @@ def main(pasta):
     base = round(h(0, 0))
 
     # ---------------------------------------------------------------- satélite (máscara de mata)
-    print('· baixando satélite…')
-    sat_img, sat_meta = fontes.satelite(cache, 15, llA[0], llA[1], llB[0], llB[1])
+    sat_v = str(ficha.get('satelite', fontes.SATELITE_PADRAO))
+    if sat_v not in fontes.SATELITES:
+        erro(f'"satelite" deve ser um de: {", ".join(fontes.SATELITES)}')
+    if sat_v == '2023':
+        avisos_gerais.append('Satélite 2023 (CC BY-NC-SA): só para testes, sem uso comercial. Para usar em venda, ponha "satelite": "2016" na ficha e gere de novo.')
+    print(f'· baixando satélite {sat_v}…')
+    sat_img, sat_meta = fontes.satelite(cache, 15, llA[0], llA[1], llB[0], llB[1], sat_v)
     sat_img = sat_img.filter(ImageFilter.GaussianBlur(1.0))
     sat_px = sat_img.load()
 
@@ -155,7 +160,7 @@ def main(pasta):
         return (r + g + b) / 3
 
     # calibração: o limiar de "mata" é ajustado para bater com a área útil informada pelo corretor
-    limiar = float(ficha.get('mata_limiar', 67))
+    limiar = float(ficha.get('mata_limiar', fontes.SATELITES[sat_v]['limiar']))
     amostras, alvo_aberto = [], 0.0
     for P, lt in zip(lotes, ficha['lotes']):
         if lt.get('area_util_m2'):
@@ -175,8 +180,9 @@ def main(pasta):
         frac_mata = max(0.0, min(1.0, 1 - alvo_aberto / area_amostrada))
         s = sorted(amostras)
         t = s[min(len(s) - 1, int(frac_mata * len(s)))] if frac_mata > 0 else s[0] - 6
-        if t < 50 or t > 95:
-            avisos_gerais.append(f'A área útil informada não bate bem com o satélite (limiar calculado {t:.0f}, fora de 50–95). Usei o padrão; confira a mata na maquete.')
+        lp = fontes.SATELITES[sat_v]['limiar']
+        if abs(t - lp) > 25:
+            avisos_gerais.append(f'A área útil informada não bate bem com o satélite (limiar calculado {t:.0f}, padrão {lp}). Usei o padrão; confira a mata na maquete.')
         else:
             limiar = t
     print(f'· limiar de mata no satélite: {limiar:.0f}')
@@ -279,13 +285,14 @@ def main(pasta):
             vals = [h(r * math.sin(az + d), r * math.cos(az + d)) for d in (-.03, 0, .03)]
             E.append(round(sum(vals) / 3 - base, 1))
     print('· baixando satélite do entorno…')
-    far_img, far_meta = fontes.satelite(cache, 14, llC[0], llC[1], llD[0], llD[1])
+    far_img, far_meta = fontes.satelite(cache, 14, llC[0], llC[1], llD[0], llD[1], sat_v)
 
     # ---------------------------------------------------------------- dados da maquete
     lat_c, lon_c = lat0, lon0
     meta = dict(lat=round(lat_c, 6), lon=round(lon_c, 6), placa=ficha.get('placa', ficha.get('titulo', 'BEM-VINDOS')).upper(),
                 regiao=ficha.get('regiao', ''), app=app_m, mata_limiar=round(limiar, 1), araucaria=bool(ficha.get('araucarias', True)),
                 utc=float(ficha.get('fuso_utc', -3)), obs=ficha.get('observacoes_cliente', ''), mostrarLote=len(ids) > 1,
+                credito_sat=fontes.SATELITES[sat_v]['credito'],
                 estudo=os.path.basename(ficha['estudo_html']) if ficha.get('estudo_html') else None)
     D = dict(meta=meta, base=base, grid=dict(x0=round(X0, 2), y0=round(Y0, 2), step=step, nx=nx, ny=ny, h=gh, forest=gf),
              ring=dict(c=[0, 0], R=RR, AZ=10, E=E, r0=round(r0)), sat=dict(lon0=lon0, lat0=lat0, k=pj.k, far=far_meta),

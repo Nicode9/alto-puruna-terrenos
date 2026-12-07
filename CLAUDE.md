@@ -15,6 +15,12 @@ publica. O cliente abre um link no celular.
 Este repositório é **autocontido**: tudo de que você precisa está aqui. Não dependa de nenhum arquivo, conversa
 ou memória de fora dele.
 
+**Trabalho local.** O corretor baixa (clona) este repositório público e trabalha **só na máquina dele**:
+as fichas, os KML e as maquetes ficam no computador dele. **Não faça commit nem push** e não crie
+repositório. Para atualizar o gerador quando houver versão nova: `git pull` (as pastas de terreno do
+corretor não são afetadas, porque não fazem parte do repositório; se o `git pull` reclamar de conflito,
+pare e explique ao corretor antes de mexer).
+
 ## Fluxo de trabalho (sempre este)
 
 Quando o corretor pedir uma maquete nova, ou mandar KML/fotos de um terreno, rode o comando
@@ -33,9 +39,9 @@ Mudou só o cliente (outro perfil no mesmo terreno)? Copie a pasta do terreno co
 
 - **Nunca inventar dado do terreno.** Área, preço, água, luz, APP e restrições do loteamento vêm do corretor.
   O que faltar fica fora da ficha (o gerador usa o padrão) e você **avisa** o que ficou presumido.
-- **Dados pessoais do cliente não entram no repositório.** O repositório é **público**. A ficha guarda o
-  *perfil* ("casal com 2 filhos, fins de semana"), nunca nome, telefone, CPF ou e-mail. O nome da casa é
-  livre ("Casa do Ipê"). Isso também vale para a mensagem de commit.
+- **Dados pessoais do cliente:** a ficha guarda o *perfil* ("casal com 2 filhos, fins de semana"), não
+  nome, telefone, CPF ou e-mail. Isso porque a maquete publicada mostra o que está na ficha, e o link é
+  repassado. O nome da casa é livre ("Casa do Ipê").
 - **Custos são estimativa de ordem de grandeza**, e a página diz isso. Não chame de orçamento. Quando o
   terreno for de região com custo de obra muito diferente da base (Curitiba/Campos Gerais), ajuste
   `ajuste_custo` na ficha (ver checklist, bloco D) e diga ao corretor de onde veio o número.
@@ -43,9 +49,12 @@ Mudou só o cliente (outro perfil no mesmo terreno)? Copie a pasta do terreno co
   `cabanas_airbnb: 0`.
 - **Não alterar `custos/custos.json` sem o corretor pedir.** É a tabela de todas as maquetes. Se ele quiser
   atualizar preço, mostre o antes e o depois e só então grave.
-- **Licença das imagens de satélite:** use só o Sentinel‑2 cloudless **2016** (CC BY 4.0, que permite uso
-  comercial), que é o padrão de `motor/fontes.py`. As versões 2018+ da EOX são CC BY‑NC‑SA e **proíbem uso
-  comercial**. Venda de terreno é uso comercial.
+- **Licença do satélite — fase de testes.** O padrão é o Sentinel‑2 cloudless **2023** (imagem mais recente),
+  licença CC BY‑NC‑SA 4.0, que **não permite uso comercial**. Hoje o projeto está em **fase de testes, sem uso
+  comercial**: essa é uma decisão do dono do projeto, tomada por conta e risco dele. Quando as maquetes
+  passarem a ser usadas para vender, ponha `"satelite": "2016"` na ficha (CC BY 4.0, que permite uso
+  comercial) e gere de novo, ou troque `SATELITE_PADRAO` em `motor/fontes.py`. O relatório lembra disso a
+  cada geração. Não troque por conta própria; avise o corretor.
 - **Não remova os créditos da legenda** da maquete (OpenStreetMap, EOX, Poly Haven): são exigência das licenças.
 
 ## Como rodar
@@ -55,6 +64,7 @@ pip3 install -r requirements.txt          # só Pillow
 python3 motor/gerar.py terrenos/exemplo-slp-a3-a4
 ```
 
+- **Windows:** use `python` (ou `py`) no lugar de `python3`, e `pip` no lugar de `pip3`.
 - Precisa de internet na primeira vez para cada terreno: relevo, satélite e OpenStreetMap ficam em cache em
   `terrenos/<pasta>/.cache/`, que fica fora do git.
 - Leva de 1 a 2 minutos por terreno.

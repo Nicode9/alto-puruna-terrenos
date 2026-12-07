@@ -7,6 +7,8 @@
   "observacoes_cliente": "Texto curto que aparece no fim do painel 'Projeto e custos' (opcional)",
 
   "_ajuda_regiao": "araucarias: true no PR/SC e serras do Sul/Sudeste. fuso_utc: -3 (Brasília), -4 (AM, MT, MS, RO, RR), -5 (AC). ajuste_custo: multiplicador do custo de obra em relação a Curitiba (1.0).",
+  "_ajuda_satelite": "satelite: 2023 (padrão, imagem recente, licença SEM uso comercial — fase de testes) ou 2016 (licença com uso comercial).",
+  "satelite": "2023",
   "araucarias": true,
   "fuso_utc": -3,
   "ajuste_custo": 1.0,
