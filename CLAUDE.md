@@ -88,6 +88,11 @@ miolo do lote, e só foi visto na visita ao terreno. A análise abaixo o encontr
    - **perene ou intermitente** → APP de 30 m: inclua `agua-estimada.kml` em `extras_kml`;
    - **efêmero** (só com chuva) → sem APP: renomeie a linha para `drenagem efêmera`, e o gerador a ignora;
    - **ninguém sabe** → trate como intermitente (lado seguro) e diga isso ao corretor.
+   - **faixa encharcada sem leito aberto** (a água só aparece ao pisar; é comum, e a vegetação marca a linha) →
+     zona cinzenta na lei: pode ser curso intermitente, área úmida (art. 3º, XXV, sem APP automática) ou
+     olho d'água difuso (APP de 50 m em volta do afloramento). Planeje com a APP de 30 m (lado seguro), nunca
+     ponha casa, fossa ou sumidouro sobre ela, e recomende laudo técnico ou consulta ao órgão ambiental antes
+     da compra.
    
    Nascente no lote: ponto `nascente` (APP de 50 m).
 6. Sempre diga ao corretor quanto a APP tira de cada lote e que a confirmação final é da prefeitura ou do órgão
