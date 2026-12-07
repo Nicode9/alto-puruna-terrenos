@@ -1,0 +1,138 @@
+# Alto Purunã · Terrenos — maquetes 3D de terrenos para clientes
+
+## O que é
+
+Gerador de **maquetes 3D interativas** de terrenos rurais e de campo. Cada maquete mostra:
+
+- o lote no **relevo real**, com a mata vista do satélite;
+- uma **casa desenhada para o perfil do cliente** (tamanho, estilo, suítes, spa, cabanas de aluguel…);
+- o **sol de verdade** em cada hora e época do ano, com a sombra do relevo em volta;
+- os **custos médios** de construção e, quando há cabanas, a receita estimada de aluguel por temporada.
+
+O corretor manda os dados do terreno e do cliente. Você (Claude) monta a ficha, gera a página, confere e
+publica. O cliente abre um link no celular.
+
+Este repositório é **autocontido**: tudo de que você precisa está aqui. Não dependa de nenhum arquivo, conversa
+ou memória de fora dele.
+
+## Fluxo de trabalho (sempre este)
+
+Quando o corretor pedir uma maquete nova, ou mandar KML/fotos de um terreno, rode o comando
+**`/novo-terreno`** (`.claude/commands/novo-terreno.md`). Ele tem o roteiro completo, que você segue em ordem:
+
+1. **Entrada:** pedir o checklist (`docs/checklist-corretor.md`), em blocos curtos, sem despejar as 25 perguntas de uma vez.
+2. **Ficha:** criar `terrenos/<pasta>/ficha.json` a partir de `terrenos/_modelo/ficha.json` e copiar os KML para a pasta.
+3. **Gerar:** `python3 motor/gerar.py terrenos/<pasta>`.
+4. **Conferir:** ler `dist/<pasta>/relatorio.md`, resolver os avisos e abrir a página (ver "Conferência visual").
+5. **Publicar:** como artefato do Claude (ver "Publicar") e entregar o link ao corretor.
+
+Mudou só o cliente (outro perfil no mesmo terreno)? Copie a pasta do terreno com outro nome
+(ex.: `slp-a4-familia` → `slp-a4-investidor`), troque o bloco `cliente` e gere de novo.
+
+## Regras
+
+- **Nunca inventar dado do terreno.** Área, preço, água, luz, APP e restrições do loteamento vêm do corretor.
+  O que faltar fica fora da ficha (o gerador usa o padrão) e você **avisa** o que ficou presumido.
+- **Dados pessoais do cliente não entram no repositório.** O repositório é **público**. A ficha guarda o
+  *perfil* ("casal com 2 filhos, fins de semana"), nunca nome, telefone, CPF ou e-mail. O nome da casa é
+  livre ("Casa do Ipê"). Isso também vale para a mensagem de commit.
+- **Custos são estimativa de ordem de grandeza**, e a página diz isso. Não chame de orçamento. Quando o
+  terreno for de região com custo de obra muito diferente da base (Curitiba/Campos Gerais), ajuste
+  `ajuste_custo` na ficha (ver checklist, bloco D) e diga ao corretor de onde veio o número.
+- **Cabanas de aluguel:** pergunte sempre se o loteamento **permite** aluguel por temporada. Se não permitir,
+  `cabanas_airbnb: 0`.
+- **Não alterar `custos/custos.json` sem o corretor pedir.** É a tabela de todas as maquetes. Se ele quiser
+  atualizar preço, mostre o antes e o depois e só então grave.
+- **Licença das imagens de satélite:** use só o Sentinel‑2 cloudless **2016** (CC BY 4.0, que permite uso
+  comercial), que é o padrão de `motor/fontes.py`. As versões 2018+ da EOX são CC BY‑NC‑SA e **proíbem uso
+  comercial**. Venda de terreno é uso comercial.
+- **Não remova os créditos da legenda** da maquete (OpenStreetMap, EOX, Poly Haven): são exigência das licenças.
+
+## Como rodar
+
+```bash
+pip3 install -r requirements.txt          # só Pillow
+python3 motor/gerar.py terrenos/exemplo-slp-a3-a4
+```
+
+- Precisa de internet na primeira vez para cada terreno: relevo, satélite e OpenStreetMap ficam em cache em
+  `terrenos/<pasta>/.cache/`, que fica fora do git.
+- Leva de 1 a 2 minutos por terreno.
+- Saída em `dist/<pasta>/`: `index.html` + `assets/` + `relatorio.md`. A pasta `dist/` fica fora do git
+  porque é sempre regenerável.
+- Se o OpenStreetMap estiver fora do ar, a maquete sai sem estradas e rios, com aviso no relatório. É só
+  rodar de novo mais tarde.
+
+## Conferência visual (obrigatória antes de publicar)
+
+Sirva a pasta e abra no navegador, nas duas qualidades:
+
+```bash
+cd dist && python3 -m http.server 8765
+# desktop:  http://localhost:8765/<pasta>/index.html?q=alta
+# celular:  http://localhost:8765/<pasta>/index.html?q=leve
+```
+
+Abrindo direto o arquivo (`file://`), a página **não funciona**: ela carrega texturas via `fetch`.
+
+O que conferir:
+- a casa está **dentro do lote**, sobre terreno aberto e fora da faixa do córrego;
+- a frente olha para a vista;
+- garagem, caminho, pomar e cabanas fazem sentido;
+- o painel "Projeto e custos" abre e os números batem com o relatório;
+- o canto inferior direito não mostra erro em vermelho. Para ver mais detalhe, abra com `?debug`.
+
+Sem navegador disponível, um print em modo headless serve:
+`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --window-size=1440,900 --virtual-time-budget=90000 --screenshot=/tmp/m.png "http://localhost:8765/<pasta>/index.html"`
+
+Se a implantação automática ficou ruim (casa no lugar errado, de costas para a vista), pergunte ao corretor
+onde ele quer a casa: um ponto no Google Earth (lat/lon) e para onde a frente deve olhar. Grave em
+`lotes[].casa_local` e gere de novo.
+
+## Publicar (artefato do Claude)
+
+A maquete é publicada como **artefato** na conta claude.ai do corretor, um artefato por pasta de terreno:
+
+- Use a ferramenta de publicar arquivos do servidor de artefatos (`publish_files`), enviando **todos** os
+  arquivos de `dist/<pasta>/`, com o caminho relativo de cada um como `as`:
+  - `index.html`
+  - `assets/*.webp` (desktop)
+  - `assets/m/*.webp` (celular)
+  - `assets/sat_far.webp`
+  - o `estudo.html`, se existir
+  
+  São ~75 arquivos e ~20 MB, dentro do limite (256 arquivos e 64 MB por envio). Não envie `relatorio.md`.
+- Título do artefato: o mesmo `<title>` da página (`<titulo> · Maquete 3D`).
+- Para **atualizar** uma maquete já publicada, republique no mesmo artefato (mesmo slug), não crie outro.
+  Guarde o slug e o link em `terrenos/<pasta>/publicado.json` (`{"slug": "...", "url": "..."}`).
+- O artefato nasce **privado**. Diga ao corretor para abrir o link, tocar em **Compartilhar** e liberar o
+  acesso por link antes de mandar ao cliente. Você não consegue mudar o compartilhamento.
+- Sem ferramenta de artefatos nesta sessão: diga isso ao corretor e entregue o caminho de `dist/<pasta>/`.
+  Não invente outra hospedagem sem ele pedir.
+
+## Mapa do repositório
+
+| Caminho | O que é |
+|---|---|
+| `.claude/commands/novo-terreno.md` | Roteiro do atendimento (entrada → ficha → gerar → conferir → publicar) |
+| `docs/checklist-corretor.md` | O que pedir ao corretor, bloco a bloco (também serve para ele imprimir) |
+| `docs/estilos.md` | Os 5 estilos de casa, para mostrar ao cliente |
+| `docs/como-funciona.md` | Como o gerador decide implantação, mata, horizonte e custos; limitações |
+| `terrenos/_modelo/ficha.json` | Modelo da ficha, com explicação de cada campo |
+| `terrenos/exemplo-slp-a3-a4/` | Exemplo completo: 2 lotes, casa fixada num deles, estudo anexo |
+| `motor/gerar.py` | Ponto de entrada |
+| `motor/casa.py` | Perfil do cliente → geometria da casa, por estilo |
+| `motor/implantacao.py` | Onde ficam casa, garagem, caminho, pomar, cabanas |
+| `motor/custos.py` + `custos/custos.json` | Custos médios e receita das cabanas |
+| `motor/fontes.py` | Download de relevo, satélite e OpenStreetMap (com cache) |
+| `motor/template/maquete.html` | A página 3D (three.js), que recebe os dados em `__DATA__` |
+| `motor/otimizar_assets.py` | Gera `assets/m/` (versão leve para celular). Rodar só se trocar um asset |
+| `assets/` | Texturas, árvores e céus compartilhados por todas as maquetes |
+
+## Ao mexer no código
+
+- A maquete é testada em celular: mantenha `LITE` (menos árvores, sombra menor, sem AO, `assets/m/`) e a
+  qualidade adaptativa (`adapt()`), que reduz a resolução se o aparelho não sustenta ~30 fps.
+- Depois de mudar `motor/` ou o template, gere de novo o `exemplo-slp-a3-a4` e confira nas duas qualidades.
+- Coordenadas: no Python, `x` = leste, `y` = norte, em metros. No three.js, `V(x, y, h)` = `(x, h, -y)`.
+  No frame da casa, `w < 0` é a frente (deck e vista).

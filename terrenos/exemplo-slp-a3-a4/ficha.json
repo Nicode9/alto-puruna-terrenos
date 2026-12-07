@@ -1,0 +1,49 @@
+{
+  "titulo": "Lotes A3 e A4",
+  "regiao": "São Luiz do Purunã · Balsa Nova/PR",
+  "placa": "Alto Purunã",
+  "observacoes_cliente": "Exemplo de referência: estudo feito para os lotes A3 e A4, com casas para família de fim de semana, sítio e três cabanas de aluguel por lote.",
+  "araucarias": true,
+  "fuso_utc": -3,
+  "extras_kml": ["estrada-e-corrego.kml"],
+  "estudo_html": "estudo.html",
+  "lotes": [
+    {
+      "id": "A3",
+      "kml": "A3.kml",
+      "area_util_m2": 10404,
+      "preco_brl": 549000,
+      "cliente": { "nome_casa": "Casa da Nascente", "estilo": "contemporanea", "area_casa_m2": 230 }
+    },
+    {
+      "id": "A4",
+      "kml": "A4.kml",
+      "area_util_m2": 15114,
+      "preco_brl": 549000,
+      "casa_local": { "lat": -25.4188967, "lon": -49.7124279, "frente_graus": 40 },
+      "cliente": { "nome_casa": "Casa Longa do Alto", "estilo": "celeiro", "area_casa_m2": 245 }
+    }
+  ],
+  "cliente": {
+    "perfil": "casal com filhos pequenos, fins de semana e feriados; quer renda extra com aluguel por temporada",
+    "estilo": "celeiro",
+    "area_casa_m2": 240,
+    "suites": 3,
+    "spa": true,
+    "sauna": true,
+    "gourmet": true,
+    "lareira": true,
+    "garagem_solar": true,
+    "horta": true,
+    "pomar": true,
+    "galinheiro": true,
+    "fogueira": true,
+    "cabanas_airbnb": 3,
+    "airbnb_diaria_media": null
+  },
+  "infra": {
+    "agua": "poco",
+    "energia": "solar_offgrid",
+    "cerca": "sim"
+  }
+}

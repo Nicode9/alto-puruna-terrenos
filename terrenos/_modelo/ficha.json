@@ -1,0 +1,65 @@
+{
+  "_ajuda": "Modelo da ficha. Copie para terrenos/<pasta>/ficha.json, preencha e apague as chaves _ajuda. Campos ausentes usam o padrão indicado.",
+
+  "titulo": "Loteamento Exemplo — lotes 12 e 13",
+  "regiao": "Cidade/UF",
+  "placa": "Nome que aparece na placa da porteira (padrão: o título)",
+  "observacoes_cliente": "Texto curto que aparece no fim do painel 'Projeto e custos' (opcional)",
+
+  "_ajuda_regiao": "araucarias: true no PR/SC e serras do Sul/Sudeste. fuso_utc: -3 (Brasília), -4 (AM, MT, MS, RO, RR), -5 (AC). ajuste_custo: multiplicador do custo de obra em relação a Curitiba (1.0).",
+  "araucarias": true,
+  "fuso_utc": -3,
+  "ajuste_custo": 1.0,
+
+  "_ajuda_extras": "KML com linhas e pontos: rio/córrego (nome com 'córrego', 'rio', 'riacho'…), estrada (qualquer outro nome de linha) e nascente (ponto com 'nascente'). app_m: faixa de APP do curso d'água, padrão 30 m.",
+  "extras_kml": [],
+  "app_m": 30,
+
+  "_ajuda_estudo": "estudo_html: página HTML extra (ex.: estudo com plantas) copiada junto e ligada no painel. Opcional.",
+  "estudo_html": null,
+
+  "_ajuda_lotes": "Um item por lote. kml: arquivo do contorno (polígono). area_util_m2 calibra a mata do satélite. casa_local (opcional) fixa a casa: lat, lon do centro e frente_graus (0 = norte, 90 = leste). cliente/infra (opcionais) sobrescrevem os blocos gerais só neste lote.",
+  "lotes": [
+    {
+      "id": "12",
+      "kml": "lote-12.kml",
+      "area_util_m2": 12000,
+      "preco_brl": 420000
+    },
+    {
+      "id": "13",
+      "kml": "lote-13.kml",
+      "area_util_m2": 15000,
+      "preco_brl": 480000,
+      "casa_local": null,
+      "cliente": { "estilo": "cabana", "area_casa_m2": 90, "suites": 1 }
+    }
+  ],
+
+  "_ajuda_cliente": "Perfil — NUNCA nome/contato do cliente (repositório público). estilo: celeiro | contemporanea | moderna | chale | cabana (ver docs/estilos.md). cabanas_airbnb: 0–4. airbnb_diaria_media: R$ (null = modelo da região base).",
+  "cliente": {
+    "perfil": "casal com 2 filhos, fins de semana e feriados",
+    "nome_casa": null,
+    "estilo": "celeiro",
+    "area_casa_m2": 220,
+    "suites": 3,
+    "spa": true,
+    "sauna": true,
+    "gourmet": true,
+    "lareira": true,
+    "garagem_solar": true,
+    "horta": true,
+    "pomar": true,
+    "galinheiro": true,
+    "fogueira": true,
+    "cabanas_airbnb": 2,
+    "airbnb_diaria_media": null
+  },
+
+  "_ajuda_infra": "agua: poco | captacao | rede. energia: solar_offgrid | solar_rede | rede. cerca: sim (precisa cercar, entra no custo) | nao.",
+  "infra": {
+    "agua": "poco",
+    "energia": "solar_rede",
+    "cerca": "sim"
+  }
+}

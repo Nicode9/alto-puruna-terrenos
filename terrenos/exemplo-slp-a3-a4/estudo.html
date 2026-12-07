@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa de campo em Purunã</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* prancheta de arquiteto: papel pedra, tinta verde-escura, madeira como acento; desenhos em escala real */
+  --paper: #EEEFEA; --sheet: #F8F8F5; --ink: #1D231F; --muted: #5C655E; --line: #C9CEC6;
+  --wood: #A8703F; --moss: #4B6A50; --water: #2F78A6; --warn: #A8432F;
+  --app: #6E9B5E; --glass: #5FA3C7; --ground: #E7E9E1; --ct: #B7BDB1;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121614; --sheet: #191E1B; --ink: #E6E9E3; --muted: #9BA59D; --line: #313A34;
+    --wood: #CF9563; --moss: #8FB894; --water: #6DB4DE; --warn: #E0826B;
+    --app: #86B676; --glass: #7EC0E2; --ground: #1C221F; --ct: #3E4842; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121614; --sheet: #191E1B; --ink: #E6E9E3; --muted: #9BA59D; --line: #313A34;
+  --wood: #CF9563; --moss: #8FB894; --water: #6DB4DE; --warn: #E0826B;
+  --app: #86B676; --glass: #7EC0E2; --ground: #1C221F; --ct: #3E4842; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16.5px/1.6 var(--body); }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--wood); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+nav.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+nav.top .wrap { display: flex; gap: 22px; align-items: center; height: 48px; overflow-x: auto; white-space: nowrap;
+  font: 500 13px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+nav.top a { text-decoration: none; color: var(--muted); }
+nav.top a:hover { color: var(--ink); }
+nav.top .brand { color: var(--ink); margin-right: auto; }
+header.hero { padding: 56px 0 28px; border-bottom: 1px solid var(--line); }
+.eyebrow { font: 500 12.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 760 clamp(38px, 6vw, 68px)/1.0 var(--display); font-stretch: 112%; letter-spacing: -.02em; margin: 14px 0 18px; text-wrap: balance; }
+h2 { font: 720 clamp(28px, 3.6vw, 40px)/1.1 var(--display); font-stretch: 108%; letter-spacing: -.01em; margin: 0 0 14px; text-wrap: balance; }
+h3 { font: 680 20px/1.25 var(--display); font-stretch: 104%; margin: 28px 0 10px; text-wrap: balance; }
+p { max-width: 68ch; margin: 0 0 14px; }
+.lede { font-size: 19px; max-width: 62ch; color: var(--ink); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 20px; font: 400 13.5px/1.5 var(--mono); color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 500; }
+section { padding: 52px 0; border-bottom: 1px solid var(--line); }
+.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 22px 0 8px; }
+.card { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 16px 16px 14px; }
+.card .k { font: 500 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.card .v { font: 700 22px/1.2 var(--display); margin: 6px 0 6px; }
+.card p { font-size: 14.5px; margin: 0; color: var(--muted); }
+.card.alert { border-left: 4px solid var(--warn); }
+.card.good { border-left: 4px solid var(--moss); }
+.card.water { border-left: 4px solid var(--water); }
+.card.wood { border-left: 4px solid var(--wood); }
+figure { margin: 22px 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; max-width: 90ch; }
+figcaption b { color: var(--ink); font-weight: 600; }
+.note { border-left: 3px solid var(--wood); padding: 4px 0 4px 16px; margin: 18px 0; max-width: 72ch; }
+.note p { margin: 0; }
+.proj-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: start; }
+@media (max-width: 820px) { .proj-head { grid-template-columns: 1fr; } }
+.code { font: 500 13px/1 var(--mono); letter-spacing: .06em; color: var(--wood); text-transform: uppercase; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.facts div { background: var(--sheet); padding: 12px 14px; }
+.facts .k { font: 500 11.5px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.facts .v { font: 650 19px/1.25 var(--display); font-variant-numeric: tabular-nums; margin-top: 3px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.two figure { margin: 0; }
+@media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+.split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 22px; align-items: start; }
+.split figure { margin-top: 0; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+ul.ticks { list-style: none; padding: 0; margin: 0 0 14px; max-width: 72ch; }
+ul.ticks li { padding: 7px 0 7px 22px; border-top: 1px solid var(--line); position: relative; }
+ul.ticks li::before { content: ""; position: absolute; left: 2px; top: 16px; width: 9px; height: 2px; background: var(--wood); }
+ul.ticks li b { font-weight: 600; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.tw { overflow-x: auto; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 500 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sub { display: block; font-size: 12.5px; color: var(--muted); }
+table.cost tfoot th, table.cost tfoot td { border-bottom: 1px solid var(--line); }
+table.cost tr.total th { font: 700 17px/1.3 var(--display); border-top: 2px solid var(--ink); }
+.cmp td:first-child { color: var(--muted); width: 26%; }
+.win { color: var(--moss); font-weight: 600; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+.sw { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--sheet); }
+.sw i { display: block; height: 64px; }
+.sw span { display: block; padding: 8px 10px; font-size: 13px; }
+.sw span b { display: block; font-weight: 600; }
+footer { padding: 36px 0 60px; font-size: 13px; color: var(--muted); }
+footer p { max-width: 90ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 400 12.5px/1.4 var(--mono); color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 18px; height: 10px; margin-right: 6px; vertical-align: -1px; border-radius: 2px; }
+
+/* ---------- desenhos ---------- */
+svg text { font-family: var(--mono); fill: var(--ink); }
+.ground { fill: var(--ground); }
+.ct { fill: none; stroke: var(--ct); stroke-width: .8px; vector-effect: non-scaling-stroke; }
+.ct-major { fill: none; stroke: var(--muted); stroke-width: 1.1px; opacity: .55; vector-effect: non-scaling-stroke; }
+.ctl { fill: var(--muted); }
+.hatch { stroke: var(--app); stroke-width: .9; opacity: .9; }
+.appband { fill: none; stroke-width: 60; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.stream { fill: none; stroke: var(--water); stroke-width: 2.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.road { fill: none; stroke: #C9B79A; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.lbl-road { fill: var(--muted); }
+.lot { fill: none; stroke: var(--ink); stroke-width: 2.2px; stroke-dasharray: 10 3 2 3; vector-effect: non-scaling-stroke; }
+.lot-other { fill: none; stroke: var(--muted); stroke-width: 1.2px; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.lbl-muted { fill: var(--muted); }
+.access { fill: none; stroke: var(--wood); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+.culvert { fill: var(--sheet); stroke: var(--water); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.tree { fill: var(--moss); opacity: .55; }
+.garden { fill: var(--moss); opacity: .32; stroke: var(--moss); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.coop { fill: #B8860B; opacity: .95; stroke: #8E7418; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.wet { fill: var(--water); opacity: .22; stroke: var(--water); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.shed { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.vol-future { fill: none; stroke: var(--wood); stroke-width: 1.4px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.vol { fill: var(--wood); stroke: var(--ink); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+.deckline { stroke: var(--wood); stroke-width: .12; }
+.deck-site { stroke: var(--wood); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.gourmet-site { fill: var(--wood); opacity: .45; stroke: var(--ink); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.spa { fill: var(--glass); stroke: var(--water); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.fire { fill: var(--warn); opacity: .8; }
+.pipe { stroke: var(--water); stroke-width: 1.4px; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+.tank { fill: var(--water); }
+.spring { fill: var(--sheet); stroke: var(--water); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.well { fill: var(--water); stroke: var(--sheet); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.lbl-water { fill: var(--water); }
+.pv { fill: #1F3A5A; opacity: .55; stroke: var(--ink); stroke-width: 1.3px; vector-effect: non-scaling-stroke; }
+.pvrow { stroke: #9CC3E6; stroke-width: .8px; vector-effect: non-scaling-stroke; }
+.lbl-sol { fill: var(--water); }
+.coop-run { fill: #E0B43A; fill-opacity: .35; stroke: #A07C12; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.lbl-coop { fill: #8A6A0C; font-weight: 500; }
+:root[data-theme="dark"] .lbl-coop { fill: #E5C25A; }
+.lbl-path { fill: var(--wood); font-weight: 500; }
+.aframe { fill: #6B4A8A; fill-opacity: .55; stroke: #4A2F66; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+.ridge { stroke: #4A2F66; stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+.spur { stroke: var(--wood); stroke-width: 1.6px; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
+.lbl-air { fill: #5B3D7A; font-weight: 500; }
+:root[data-theme="dark"] .aframe { fill: #B79AD6; stroke: #D9C6EE; }
+:root[data-theme="dark"] .lbl-air { fill: #CDB6E8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .aframe { fill: #B79AD6; stroke: #D9C6EE; } :root:not([data-theme="light"]) .lbl-air { fill: #CDB6E8; } }
+.tt { fill: #C46A3A; opacity: .75; } .tc { fill: #D9A21B; opacity: .85; } .tn { fill: var(--moss); opacity: .8; }
+.flow rect { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.4px; }
+.flow .hot { stroke: var(--water); stroke-width: 2px; }
+.flow line, .flow path { stroke: var(--ink); stroke-width: 1.6px; fill: none; }
+.flow .dash { stroke-dasharray: 6 4; stroke: var(--muted); }
+.flow text { font-size: 13px; }
+.flow .t { font-family: var(--body); font-weight: 600; font-size: 14px; }
+.flow .s { fill: var(--muted); font-size: 11.5px; }
+.lbl-house { font-weight: 500; letter-spacing: .1em; }
+.lbl-small { fill: var(--ink); }
+.sunrise { stroke: #D9A21B; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.sunset { stroke: var(--warn); stroke-width: 1.6px; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.lbl-sun { fill: var(--muted); }
+.north { stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.arrowhead { fill: var(--ink); }
+.lbl-n { font-weight: 500; }
+.scale { stroke: var(--ink); stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+/* planta */
+.floor text { font-size: .46px; }
+.floor .rn { font-family: var(--body); font-weight: 600; font-size: .52px; }
+.floor .rn-s { font-family: var(--body); font-weight: 600; font-size: .4px; }
+.floor .ra { fill: var(--muted); font-size: .38px; }
+.floor .view { fill: var(--wood); font-size: .5px; letter-spacing: .08em; }
+.room { fill: var(--sheet); stroke: var(--muted); stroke-width: .8px; vector-effect: non-scaling-stroke; }
+.wall { fill: none; stroke: var(--ink); stroke-width: 3.2px; vector-effect: non-scaling-stroke; }
+.glassline { stroke: var(--glass); stroke-width: 4px; vector-effect: non-scaling-stroke; }
+.deck { stroke: var(--wood); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.gourmet { fill: color-mix(in srgb, var(--wood) 22%, var(--sheet)); stroke: var(--wood); stroke-width: 1px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.beiral { stroke: var(--muted); stroke-width: 1px; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.furn { fill: none; stroke: var(--muted); stroke-width: .9px; vector-effect: non-scaling-stroke; }
+.furn2 { fill: var(--line); stroke: none; }
+.tubin { fill: var(--glass); opacity: .7; stroke: var(--water); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.firein { fill: var(--warn); opacity: .75; }
+.sauna { fill: color-mix(in srgb, var(--wood) 55%, var(--sheet)); stroke: var(--ink); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.entry { stroke: var(--ink); stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+/* fachada */
+.elev .sky { fill: var(--sheet); }
+.earth { fill: var(--ground); }
+.groundline { stroke: var(--ink); stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+.trunk { stroke: var(--muted); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.crown { fill: var(--moss); opacity: .5; }
+.pilot { fill: var(--ink); opacity: .75; }
+.deckedge { fill: var(--wood); }
+.cable { stroke: var(--muted); stroke-width: .6px; vector-effect: non-scaling-stroke; }
+.post { stroke: var(--ink); stroke-width: 1.1px; vector-effect: non-scaling-stroke; }
+.clad { fill: var(--wood); opacity: .9; }
+.glz { fill: var(--glass); opacity: .55; stroke: var(--ink); stroke-width: 1.3px; vector-effect: non-scaling-stroke; }
+.mull { stroke: var(--ink); stroke-width: .9px; vector-effect: non-scaling-stroke; }
+.roof, .roofflat, .fascia { fill: #2A2D2B; }
+.roofedge { fill: none; stroke: #2A2D2B; stroke-width: 5px; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+.chim { fill: #2A2D2B; }
+.sauna-e { fill: var(--wood); opacity: .65; }
+.slat { stroke: var(--ink); stroke-width: .7px; opacity: .6; vector-effect: non-scaling-stroke; }
+.spa-e { fill: var(--glass); stroke: var(--water); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.pergola { fill: var(--ink); }
+.elev .ea { font-size: .5px; fill: var(--muted); text-anchor: middle; }
+/* corte */
+.terrain { fill: var(--ground); }
+.terrain-line { fill: none; stroke: var(--ink); stroke-width: 1.8px; vector-effect: non-scaling-stroke; }
+.sunray-ok { stroke: #D9A21B; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.sunray-bad { stroke: var(--warn); stroke-width: 2px; stroke-dasharray: 7 5; vector-effect: non-scaling-stroke; }
+.house-mark { fill: var(--wood); }
+.sl { fill: var(--ink); }
+.sl-muted { fill: var(--muted); }
+.sl-ok { fill: #B5850F; }
+.sl-bad { fill: var(--warn); }
+:root[data-theme="dark"] .sl-ok { fill: #E5B84A; }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Seções"><div class="wrap">
+  <span class="brand">Alto Purunã</span>
+  <a href="#terreno">Terreno</a><a href="#comum">As duas casas</a><a href="#a3">A3</a><a href="#a4">A4</a><a href="#energia">Energia</a><a href="#pomar">Pomar e galinheiro</a><a href="#airbnb">Airbnb</a>
+  <a href="#comparativo">Comparativo</a><a href="#confirmar">A confirmar</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Estudo preliminar de arquitetura · São Luiz do Purunã · 22 nov 2026</div>
+  <h1>Casa de campo em Purunã</h1>
+  <p class="lede">Uma casa-celeiro de madeira e vidro para cada lote em estudo, no ponto mais alto possível, com deck, hidromassagem e sauna.
+  As duas falam a mesma língua: estrutura de madeira, empenas de vidro e telhado alto de duas águas. A forma de cada uma vem do terreno onde ela pisa.</p>
+  <div class="meta">
+    <span>Lotes <b>03-A-03 (A3)</b> e <b>03-A-04 (A4)</b></span>
+    <span>Programa <b>~235–245 m²</b> fechados · 3 suítes</span>
+    <span>Para <b>família de fim de semana, com renda de aluguel</b></span>
+    <span><a href="index.html"><b>Ver a maquete 3D →</b></a></span>
+  </div>
+</div></header>
+
+<main>
+<section id="terreno"><div class="wrap">
+  <div class="eyebrow">01 · Antes do desenho</div>
+  <h2>O que o terreno decide</h2>
+  <p>Os dois lotes ficam lado a lado na mesma encosta, logo abaixo da Escarpa Devoniana. Quatro fatos do lugar
+  definem o projeto antes de qualquer gosto pessoal.</p>
+  <div class="grid4">
+    <div class="card good"><div class="k">A encosta</div><div class="v">Olha para o vale</div>
+      <p>O chão desce para nordeste e leste. A vista e o nascer do sol ficam do lado de baixo, e é para lá que a casa abre.</p></div>
+    <div class="card alert"><div class="k">A serra</div><div class="v">Esconde o pôr do sol</div>
+      <p>A oeste, o morro sobe até ~1.080 m. O sol some atrás dele cerca de 1h30 a 2h antes do pôr oficial.</p></div>
+    <div class="card water"><div class="k">O córrego</div><div class="v">30 m de APP de cada lado</div>
+      <p>Corre paralelo à estrada e, no A3, desce também pela lateral oeste. Nessa faixa não se constrói.</p></div>
+    <div class="card wood"><div class="k">O declive</div><div class="v">20–30% no alto</div>
+      <p>Casa sobre pilares, com o deck em balanço sobre a encosta. Dispensa muro de arrimo e deixa a vista mais alta.</p></div>
+  </div>
+  <figure>
+    <svg viewBox="-1200 -1110 2200 280" preserveAspectRatio="xMidYMid meet" role="img" class="section" aria-label="Corte do terreno: a serra a oeste fica 190 m acima da casa e esconde o sol no fim da tarde">
+<polygon class="terrain" points="-1200,-830 -1500,-1084 -1000,-1082 -800,-1076 -600,-1077 -400,-1068 -300,-1038 -200,-985 -150,-955 -100,-927 -50,-908 0,-892 50,-877 100,-873 150,-872 200,-873 300,-867 400,-866 600,-862 800,-874 1000,-911 1000,-830"/>
+<polyline class="terrain-line" points="-1500,-1084 -1000,-1082 -800,-1076 -600,-1077 -400,-1068 -300,-1038 -200,-985 -150,-955 -100,-927 -50,-908 0,-892 50,-877 100,-873 150,-872 200,-873 300,-867 400,-866 600,-862 800,-874 1000,-911"/>
+<line class="sunray-ok" x1="0" y1="-892" x2="-612.23" y2="-1231.37"/>
+<line class="sunray-bad" x1="0" y1="-892" x2="-644.35" y2="-1165.51"/>
+<rect class="house-mark" x="-14" y="-901" width="28" height="9"/>
+<polygon class="house-mark" points="-16,-901 0,-913 16,-901"/>
+<text class="sl" x="0" y="-922" text-anchor="middle" font-size="18" >casa · ~890 m</text>
+<text class="sl" x="-560" y="-1082" text-anchor="middle" font-size="18" >serra (Escarpa Devoniana) · ~1.080 m</text>
+<text class="sl" x="560" y="-935" text-anchor="middle" font-size="18" >vale · nascer do sol</text>
+<text class="sl-muted" x="-950" y="-1004" text-anchor="middle" font-size="16" >oeste · pôr do sol</text>
+<text class="sl-ok" x="-330" y="-1010" text-anchor="end" font-size="15" >16h30 · sol a 29° · ainda bate</text>
+<text class="sl-bad" x="-330" y="-975" text-anchor="end" font-size="15" >17h · sol a 23° · já atrás da serra</text>
+<line class="scale" x1="-1160" y1="-848" x2="-660" y2="-848"/>
+<text class="sl-muted" x="-910" y="-856" text-anchor="middle" font-size="14" >500 m · sem exagero vertical</text>
+</svg>
+    <figcaption><b>Corte do terreno pela casa, de oeste (esquerda) para leste (direita), em escala real.</b> A serra fica
+    ~190 m acima da casa. Em 22 de novembro, às 16h30, o sol ainda bate na casa; às 17h ele já passou para trás do morro.
+    Relevo SRTM de 30 m, sem exagero vertical.</figcaption>
+  </figure>
+  <div class="note"><p><b>O fim de tarde nesses lotes é outro.</b> Corrigindo uma frase minha anterior: como o sol se põe
+  atrás da serra, quem fica dourado no fim do dia é o vale à frente da casa, enquanto a casa já está na sombra. O lado bom
+  é que a fachada oeste, a que mais esquenta no Brasil, fica protegida pelo próprio morro. Por isso as duas casas abrem
+  o vidro grande para o vale e o nascer do sol, e não para o oeste.</p></div>
+</div></section>
+
+<section id="comum"><div class="wrap">
+  <div class="eyebrow">02 · O que as duas casas têm em comum</div>
+  <h2>Celeiro por fora, casa de verdade por dentro</h2>
+  <p><b>Nada de alvenaria na casa.</b> A estrutura é de madeira (wood frame ou pilares e vigas de madeira laminada), com
+  revestimento vertical de madeira por fora, telhado metálico preto de duas águas bem inclinado e as empenas fechadas em vidro.
+  Só a base dos pilares, os banheiros molhados e a lareira levam concreto ou pedra. A linguagem: vidro grande enquadrando a paisagem, forro de madeira acompanhando o telhado,
+  deck como cômodo, fogo e água quente com vista. O luxo está no projeto, nos materiais e no conforto térmico,
+  não no ornamento.</p>
+  <div class="split">
+    <div>
+      <h3>Programa (as duas)</h3>
+      <ul class="ticks">
+        <li><b>Suíte master na ponta da casa</b>, de frente para o nascer do sol, com banheira solta junto ao vidro e closet de passagem até o banho</li>
+        <li><b>Duas suítes</b> (filhos ou hóspedes), cada uma com banho e janela grande para o vale</li>
+        <li><b>Estar com lareira, jantar e cozinha com ilha</b> num só volume, sob uma empena de vidro com pé-direito de até ~7 m</li>
+        <li><b>Estúdio</b> voltado para a mata, de luz controlada e tratamento acústico, para os dois canais</li>
+        <li><b>Deck elevado</b> correndo pela frente da casa, com guarda-corpo de cabo de aço que não bloqueia a vista</li>
+        <li><b>Spa:</b> hidromassagem embutida no deck e sauna a lenha com janela para o vale</li>
+        <li><b>Varanda gourmet coberta</b> colada na cozinha, com churrasqueira e forno a lenha</li>
+        <li><b>Fogueira de pedra</b> no gramado, abaixo do deck</li>
+        <li><b>Garagem para 2 carros + galpão</b> num bloco só, com o telhado inteiro coberto de placas solares e a sala das baterias</li>
+        <li><b>Galinheiro para 15–20 galinhas</b> um <b>pomar pequeno</b> de 13 pés e uma <b>horta de ~50 m²</b> colada na cozinha</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Materiais</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:#B98A5E"></i><span><b>Freijó</b>forro e revestimento interno</span></div>
+        <div class="sw"><i style="background:#7E4E31"></i><span><b>Cumaru</b>deck e pisos externos</span></div>
+        <div class="sw"><i style="background:#262827"></i><span><b>Preto fosco</b>telhado, esquadrias, lareira</span></div>
+        <div class="sw"><i style="background:#C8B391"></i><span><b>Arenito da região</b>lareira, fogueira, muretas</span></div>
+        <div class="sw"><i style="background:#E9E5DD"></i><span><b>Paredes claras</b>linho, cal, microcimento</span></div>
+        <div class="sw"><i style="background:#5F7A5C"></i><span><b>Mata e campo</b>paisagismo só com nativas</span></div>
+      </div>
+      <h3>O luxo que funciona no frio de Purunã</h3>
+      <ul class="ticks">
+        <li><b>Vidro duplo low-e</b> em todas as grandes aberturas. Sem ele, a empena vira geladeira em julho</li>
+        <li><b>Telhado isolado</b> (lã de rocha ou PIR) por trás do forro de madeira</li>
+        <li><b>Piso aquecido</b> nos banhos e <b>lareira de alto rendimento</b> no estar</li>
+        <li><b>Hidromassagem com bomba de calor</b> e cobertura térmica. É a maior carga elétrica da casa, e o sistema solar é dimensionado com ela. A <b>sauna é a lenha</b>: a elétrica puxa 6–9 kW e inviabilizaria o modo off-grid</li>
+        <li><b>Luz quente, baixa e embutida</b>: rasgos no forro, arandelas e balizadores no deck</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="a3"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="code">Lote 03-A-03 · A3 · matrícula 64.815</div>
+      <h2>Casa da Nascente</h2>
+      <p class="lede">Duas cabanas ligadas por um vidro, encaixadas na clareira mais alta do lote.</p>
+      <p>O pasto do A3 é recortado por capões de mata, e uma casa comprida não caberia sem derrubar árvore. Por isso a casa
+      se divide em dois volumes: as suítes num telhado de duas águas paralelo à encosta, e a sala sob uma empena de vidro
+      que avança 1,5 m sobre o vale. Entre os dois, um hall todo de vidro: quem entra pela porta enxerga o vale através da casa.</p>
+      <p>É o mais reservado dos dois. Fica na ponta da rua, com vizinho só de um lado, mata em volta e a nascente no próprio lote.
+      A água desce por gravidade da captação até a casa, sem bomba.</p>
+    </div>
+    <div class="facts">
+      <div><div class="k">Área fechada</div><div class="v">234,5 m²</div></div>
+      <div><div class="k">Deck + spa</div><div class="v">~134 m²</div></div>
+      <div><div class="k">Cota da casa</div><div class="v">~896 m</div></div>
+      <div><div class="k">Declive no ponto</div><div class="v">~29%</div></div>
+      <div><div class="k">Fachada principal</div><div class="v">Leste-nordeste</div></div>
+      <div><div class="k">Água</div><div class="v">Gravidade</div></div>
+      <div><div class="k">Lote</div><div class="v">20.055 m²</div></div>
+      <div><div class="k">Preço (tabela out/25)</div><div class="v">R$ 549 mil</div></div>
+    </div>
+  </div>
+  <div class="split">
+    <figure>
+      <svg viewBox="-114.63 -257.15 137.57 288.3" role="img" class="plan" aria-label="Implantação do A3: lote, curvas de nível, córrego com APP e a casa no alto">
+<defs><clipPath id="a3-lots"><polygon class="" points="0,0 -4.63,-5.54 -10.74,-6.66 -15.63,-5.6 -27.29,-0.68 -32.54,-0.16 -37.43,0.87 -42.46,1.16 -46.7,1.03 -56.95,-0.37 -72.79,-2.46 -82.91,-3.44 -91.13,-3.26 -92.63,-235.15 0.94,-203.29" /><polygon class="" points="-91.13,-3.26 -100.37,-2.97 -113.54,-2.62 -115.89,-2.54 -123.22,-2.54 -129.92,-2.87 -137.5,-3.61 -155.74,-6.13 -160.38,-7.13 -167.94,-9.43 -185.04,-13.7 -162.78,-263.86 -152.41,-255.5 -92.63,-235.15" /></clipPath><clipPath id="a3-win"><rect x="-114.63" y="-257.15" width="137.57" height="288.3"/></clipPath><pattern id="a3-hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" class="hatch"/></pattern><pattern id="a3-deck" width="0.6" height="0.6" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0.6" y2="0" class="deckline"/></pattern></defs>
+<defs><marker id="a3-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+<rect x="-114.63" y="-257.15" width="137.57" height="288.3" class="ground"/>
+<g clip-path="url(#a3-win)">
+<path class="ct-major" d="M-113.74 25.16L-114.63 26.37M-113.74 25.16L-111.63 22.37M-111.46 22.16L-111.63 22.37M-111.46 22.16L-109.14 19.16M-109.14 19.16L-108.63 18.51M-106.76 16.16L-108.63 18.51M-106.76 16.16L-105.63 14.71M-104.4 13.16L-105.63 14.71M-104.4 13.16L-102.63 10.83M-102.11 10.16L-102.63 10.83M-102.11 10.16L-99.87 7.16M-99.87 7.16L-99.63 6.82M-97.69 4.16L-99.63 6.82M-97.69 4.16L-96.63 2.65M-95.57 1.16L-96.63 2.65M-95.57 1.16L-93.63 -1.68M-93.51 -1.84L-93.63 -1.68M-93.51 -1.84L-91.51 -4.84M-91.51 -4.84L-90.63 -6.21M-89.57 -7.84L-90.63 -6.21M-89.57 -7.84L-87.7 -10.84M-87.7 -10.84L-87.63 -10.96M-86.16 -13.84L-87.63 -10.96M-86.16 -13.84L-85.2 -16.84M-85.2 -16.84L-84.63 -19.25M-84.49 -19.84L-84.63 -19.25M-84.49 -19.84L-83.81 -22.84M-83.81 -22.84L-83.18 -25.84M-83.18 -25.84L-82.59 -28.84M-82.59 -28.84L-82.03 -31.84M-82.03 -31.84L-81.63 -34.22M-81.52 -34.84L-81.63 -34.22M-81.52 -34.84L-81.04 -37.84M-81.04 -37.84L-80.6 -40.84M-80.6 -40.84L-80.41 -43.84M-80.41 -43.84L-81.06 -46.84M-81.63 -49.1L-81.82 -49.84M-81.06 -46.84L-81.63 -49.1M-81.82 -49.84L-82.55 -52.84M-82.55 -52.84L-83.26 -55.84M-83.26 -55.84L-83.93 -58.84M-83.93 -58.84L-84.56 -61.84M-84.63 -62.17L-85.17 -64.84M-84.56 -61.84L-84.63 -62.17M-85.17 -64.84L-85.75 -67.84M-85.75 -67.84L-86.28 -70.84M-86.28 -70.84L-86.79 -73.84M-86.79 -73.84L-87.25 -76.84M-87.63 -79.54L-87.67 -79.84M-87.25 -76.84L-87.63 -79.54M-87.67 -79.84L-88.29 -82.84M-90.63 -85.05L-91.72 -85.84M-88.29 -82.84L-90.63 -85.05M-93.63 -87.23L-95.77 -88.84M-91.72 -85.84L-93.63 -87.23M-99.63 -91.82L-99.66 -91.84M-96.63 -89.49L-99.63 -91.82M-95.77 -88.84L-96.63 -89.49M-102.63 -94.21L-103.39 -94.84M-99.66 -91.84L-102.63 -94.21M-105.63 -96.68L-107 -97.84M-103.39 -94.84L-105.63 -96.68M-108.63 -99.21L-110.51 -100.84M-107 -97.84L-108.63 -99.21M-111.63 -101.81L-113.91 -103.84M-110.51 -100.84L-111.63 -101.81M-113.91 -103.84L-114.63 -104.48"/>
+<path class="ct" d="M-86.49 31.16L-85.02 28.16M-85.02 28.16L-84.63 27.43M-83.41 25.16L-84.63 27.43M-83.41 25.16L-81.64 22.16M-81.64 22.16L-81.63 22.14M-79.74 19.16L-81.63 22.14M-79.74 19.16L-78.63 17.55M-77.68 16.16L-78.63 17.55M-77.68 16.16L-75.63 13.39M-75.46 13.16L-75.63 13.39M-75.46 13.16L-73.12 10.16M-73.12 10.16L-72.63 9.56M-70.73 7.16L-72.63 9.56M-70.73 7.16L-69.63 5.7M-68.45 4.16L-69.63 5.7M-68.45 4.16L-66.63 1.69M-66.23 1.16L-66.63 1.69M-66.23 1.16L-64.09 -1.84M-64.09 -1.84L-63.63 -2.51M-62.01 -4.84L-63.63 -2.51M-62.01 -4.84L-60.63 -6.92M-60.01 -7.84L-60.63 -6.92M-60.01 -7.84L-58.08 -10.84M-58.08 -10.84L-57.63 -11.78M-56.46 -13.84L-57.63 -11.78M-56.46 -13.84L-55.61 -16.84M-55.61 -16.84L-55.01 -19.84M-55.01 -19.84L-54.63 -21.89M-54.45 -22.84L-54.63 -21.89M-54.45 -22.84L-54.04 -25.84M-54.04 -25.84L-53.87 -28.84M-53.87 -28.84L-53.88 -31.84M-53.88 -31.84L-53.88 -34.84M-53.88 -34.84L-53.89 -37.84M-53.89 -37.84L-53.9 -40.84M-53.9 -40.84L-53.9 -43.84M-53.9 -43.84L-53.91 -46.84M-53.91 -46.84L-53.91 -49.84M-53.91 -49.84L-53.92 -52.84M-53.92 -52.84L-53.93 -55.84M-53.93 -55.84L-53.93 -58.84M-53.93 -58.84L-54.54 -61.84M-54.63 -62.19L-55.31 -64.84M-54.54 -61.84L-54.63 -62.19M-55.31 -64.84L-56.07 -67.84M-56.07 -67.84L-56.84 -70.84M-56.84 -70.84L-57.61 -73.84M-57.63 -73.92L-58.38 -76.84M-57.61 -73.84L-57.63 -73.92M-58.38 -76.84L-59.14 -79.84M-59.14 -79.84L-59.91 -82.84M-60.63 -85.64L-60.68 -85.84M-59.91 -82.84L-60.63 -85.64M-60.68 -85.84L-61.45 -88.84M-61.45 -88.84L-62.21 -91.84M-62.21 -91.84L-62.98 -94.84M-63.63 -97.37L-63.85 -97.84M-62.98 -94.84L-63.63 -97.37M-66.63 -99.28L-69.57 -100.84M-63.85 -97.84L-66.63 -99.28M-72.63 -102.57L-74.7 -103.84M-69.63 -100.88L-72.63 -102.57M-69.57 -100.84L-69.63 -100.88M-78.63 -106.35L-79.33 -106.84M-75.63 -104.4L-78.63 -106.35M-74.7 -103.84L-75.63 -104.4M-81.63 -108.42L-83.57 -109.84M-79.33 -106.84L-81.63 -108.42M-84.63 -110.61L-87.53 -112.84M-83.57 -109.84L-84.63 -110.61M-90.63 -115.33L-91.23 -115.84M-87.63 -112.92L-90.63 -115.33M-87.53 -112.84L-87.63 -112.92M-93.63 -117.86L-94.74 -118.84M-91.23 -115.84L-93.63 -117.86M-96.63 -120.49L-98.24 -121.84M-94.74 -118.84L-96.63 -120.49M-102.63 -124.82L-102.67 -124.84M-99.63 -122.83L-102.63 -124.82M-98.24 -121.84L-99.63 -122.83M-105.63 -126.78L-107.28 -127.84M-102.67 -124.84L-105.63 -126.78M-111.63 -130.61L-112.01 -130.84M-108.63 -128.71L-111.63 -130.61M-107.28 -127.84L-108.63 -128.71M-112.01 -130.84L-114.63 -132.47"/>
+<path class="ct" d="M-65.47 31.16L-63.98 28.16M-63.98 28.16L-63.63 27.51M-62.08 25.16L-63.63 27.51M-62.08 25.16L-60.63 23.47M-59.37 22.16L-60.63 23.47M-59.37 22.16L-57.63 20.27M-56.58 19.16L-57.63 20.27M-56.58 19.16L-54.63 16.99M-53.87 16.16L-54.63 16.99M-53.87 16.16L-51.63 13.6M-51.23 13.16L-51.63 13.6M-51.23 13.16L-48.67 10.16M-48.67 10.16L-48.63 10.1M-46.18 7.16L-48.63 10.1M-46.18 7.16L-45.63 6.46M-43.77 4.16L-45.63 6.46M-43.77 4.16L-42.63 2.68M-41.44 1.16L-42.63 2.68M-41.44 1.16L-39.63 -1.27M-39.28 -1.84L-39.63 -1.27M-39.28 -1.84L-37.88 -4.84M-37.88 -4.84L-36.64 -7.84M-36.64 -7.84L-36.63 -7.88M-35.46 -10.84L-36.63 -7.88M-35.46 -10.84L-34.34 -13.84M-34.34 -13.84L-33.63 -15.91M-33.3 -16.84L-33.63 -15.91M-33.3 -16.84L-32.31 -19.84M-32.31 -19.84L-31.39 -22.84M-31.39 -22.84L-30.63 -25.55M-30.54 -25.84L-30.63 -25.55M-30.54 -25.84L-29.74 -28.84M-29.74 -28.84L-29.5 -31.84M-29.5 -31.84L-29.51 -34.84M-29.51 -34.84L-29.51 -37.84M-29.51 -37.84L-29.52 -40.84M-29.52 -40.84L-29.53 -43.84M-29.53 -43.84L-29.53 -46.84M-29.53 -46.84L-29.59 -49.84M-29.59 -49.84L-29.73 -52.84M-29.73 -52.84L-30.01 -55.84M-30.01 -55.84L-30.37 -58.84M-30.63 -61.02L-30.73 -61.84M-30.37 -58.84L-30.63 -61.02M-30.73 -61.84L-31.09 -64.84M-31.09 -64.84L-31.45 -67.84M-31.45 -67.84L-31.81 -70.84M-31.81 -70.84L-32.49 -73.84M-33.63 -76.67L-33.69 -76.84M-32.49 -73.84L-33.63 -76.67M-33.69 -76.84L-34.91 -79.84M-34.91 -79.84L-36.16 -82.84M-36.63 -83.95L-37.42 -85.84M-36.16 -82.84L-36.63 -83.95M-37.42 -85.84L-38.7 -88.84M-39.63 -90.97L-40 -91.84M-38.7 -88.84L-39.63 -90.97M-40 -91.84L-41.31 -94.84M-42.63 -97.79L-42.65 -97.84M-41.31 -94.84L-42.63 -97.79M-42.65 -97.84L-44 -100.84M-44 -100.84L-45.36 -103.84M-45.63 -104.41L-46.74 -106.84M-45.36 -103.84L-45.63 -104.41M-48.63 -108.75L-50.24 -109.84M-46.74 -106.84L-48.63 -108.75M-54.63 -112.78L-54.72 -112.84M-51.63 -110.76L-54.63 -112.78M-50.24 -109.84L-51.63 -110.76M-57.63 -114.82L-59.11 -115.84M-54.72 -112.84L-57.63 -114.82M-60.63 -116.89L-63.41 -118.84M-59.11 -115.84L-60.63 -116.89M-66.63 -121.12L-67.63 -121.84M-63.63 -119L-66.63 -121.12M-63.41 -118.84L-63.63 -119M-69.63 -123.28L-71.78 -124.84M-67.63 -121.84L-69.63 -123.28M-75.63 -127.53L-76.13 -127.84M-72.63 -125.46L-75.63 -127.53M-71.78 -124.84L-72.63 -125.46M-78.63 -129.4L-80.81 -130.84M-76.13 -127.84L-78.63 -129.4M-84.63 -133.6L-84.96 -133.84M-81.63 -131.41L-84.63 -133.6M-80.81 -130.84L-81.63 -131.41M-87.63 -135.79L-89.09 -136.84M-84.96 -133.84L-87.63 -135.79M-90.63 -137.95L-93.31 -139.84M-89.09 -136.84L-90.63 -137.95M-96.63 -142.16L-97.63 -142.84M-93.63 -140.07L-96.63 -142.16M-93.31 -139.84L-93.63 -140.07M-99.63 -144.21L-102.06 -145.84M-97.63 -142.84L-99.63 -144.21M-105.63 -148.21L-106.6 -148.84M-102.63 -146.23L-105.63 -148.21M-102.06 -145.84L-102.63 -146.23M-108.63 -150.17L-111.26 -151.84M-106.6 -148.84L-108.63 -150.17M-111.63 -152.08L-114.63 -153.96M-111.26 -151.84L-111.63 -152.08"/>
+<path class="ct" d="M-39 31.16L-36.69 28.16M-36.69 28.16L-36.63 28.08M-34.24 25.16L-36.63 28.08M-34.24 25.16L-33.63 24.46M-31.63 22.16L-33.63 24.46M-31.63 22.16L-30.63 21.08M-28.87 19.16L-30.63 21.08M-28.87 19.16L-27.63 17.81M-26.34 16.16L-27.63 17.81M-26.34 16.16L-24.63 13.72M-24.23 13.16L-24.63 13.72M-24.23 13.16L-22.23 10.16M-22.23 10.16L-21.63 9.03M-20.58 7.16L-21.63 9.03M-20.58 7.16L-19.09 4.16M-19.09 4.16L-18.63 3.18M-17.66 1.16L-18.63 3.18M-17.66 1.16L-16.32 -1.84M-16.32 -1.84L-15.63 -3.49M-15.05 -4.84L-15.63 -3.49M-15.05 -4.84L-13.86 -7.84M-13.86 -7.84L-12.75 -10.84M-12.75 -10.84L-12.63 -11.2M-11.7 -13.84L-12.63 -11.2M-11.7 -13.84L-10.74 -16.84M-10.74 -16.84L-9.95 -19.84M-9.95 -19.84L-9.63 -21.96M-9.51 -22.84L-9.63 -21.96M-9.51 -22.84L-9.19 -25.84M-9.19 -25.84L-8.95 -28.84M-8.95 -28.84L-8.79 -31.84M-8.79 -31.84L-8.7 -34.84M-8.7 -34.84L-8.69 -37.84M-8.69 -37.84L-8.75 -40.84M-8.75 -40.84L-8.99 -43.84M-8.99 -43.84L-9.35 -46.84M-9.63 -49.14L-9.71 -49.84M-9.35 -46.84L-9.63 -49.14M-9.71 -49.84L-10.07 -52.84M-10.07 -52.84L-10.43 -55.84M-10.43 -55.84L-10.79 -58.84M-10.79 -58.84L-11.15 -61.84M-11.15 -61.84L-11.51 -64.84M-11.51 -64.84L-11.87 -67.84M-11.87 -67.84L-12.23 -70.84M-12.23 -70.84L-12.59 -73.84M-12.63 -74.15L-12.95 -76.84M-12.59 -73.84L-12.63 -74.15M-12.95 -76.84L-13.31 -79.84M-13.31 -79.84L-13.71 -82.84M-13.71 -82.84L-15.01 -85.84M-15.63 -86.91L-16.71 -88.84M-15.01 -85.84L-15.63 -86.91M-16.71 -88.84L-18.41 -91.84M-18.63 -92.21L-20.11 -94.84M-18.41 -91.84L-18.63 -92.21M-21.63 -97.49L-21.83 -97.84M-20.11 -94.84L-21.63 -97.49M-21.83 -97.84L-23.54 -100.84M-24.63 -102.73L-25.25 -103.84M-23.54 -100.84L-24.63 -102.73M-25.25 -103.84L-26.97 -106.84M-27.63 -107.97L-28.69 -109.84M-26.97 -106.84L-27.63 -107.97M-28.69 -109.84L-30.42 -112.84M-30.63 -113.19L-32.15 -115.84M-30.42 -112.84L-30.63 -113.19M-33.63 -117.2L-36.25 -118.84M-32.15 -115.84L-33.63 -117.2M-39.63 -120.94L-41.07 -121.84M-36.63 -119.08L-39.63 -120.94M-36.25 -118.84L-36.63 -119.08M-45.63 -124.74L-45.78 -124.84M-42.63 -122.83L-45.63 -124.74M-41.07 -121.84L-42.63 -122.83M-48.63 -126.69L-50.39 -127.84M-45.78 -124.84L-48.63 -126.69M-54.63 -130.66L-54.91 -130.84M-51.63 -128.66L-54.63 -130.66M-50.39 -127.84L-51.63 -128.66M-57.63 -132.68L-59.33 -133.84M-54.91 -130.84L-57.63 -132.68M-63.63 -136.81L-63.67 -136.84M-60.63 -134.73L-63.63 -136.81M-59.33 -133.84L-60.63 -134.73M-66.63 -138.92L-67.82 -139.84M-63.67 -136.84L-66.63 -138.92M-69.63 -141.6L-70.89 -142.84M-67.82 -139.84L-69.63 -141.6M-72.63 -144.58L-73.95 -145.84M-70.89 -142.84L-72.63 -144.58M-75.63 -147.47L-77.12 -148.84M-73.95 -145.84L-75.63 -147.47M-78.63 -150.26L-80.39 -151.84M-77.12 -148.84L-78.63 -150.26M-81.63 -152.97L-83.8 -154.84M-80.39 -151.84L-81.63 -152.97M-84.63 -155.57L-87.36 -157.84M-83.8 -154.84L-84.63 -155.57M-90.63 -160.48L-91.11 -160.84M-87.63 -158.07L-90.63 -160.48M-87.36 -157.84L-87.63 -158.07M-93.63 -162.79L-95.09 -163.84M-91.11 -160.84L-93.63 -162.79M-96.63 -164.98L-99.32 -166.84M-95.09 -163.84L-96.63 -164.98M-102.63 -169.04L-103.94 -169.84M-99.63 -167.06L-102.63 -169.04M-99.32 -166.84L-99.63 -167.06M-108.63 -172.65L-109 -172.84M-105.63 -170.9L-108.63 -172.65M-103.94 -169.84L-105.63 -170.9M-111.63 -174.29L-114.63 -175.81M-109 -172.84L-111.63 -174.29"/>
+<path class="ct" d="M-15.19 31.16L-12.63 28.16M-12.63 28.16L-12.63 28.15M-10.13 25.16L-12.63 28.15M-10.13 25.16L-9.63 24.53M-7.7 22.16L-9.63 24.53M-7.7 22.16L-6.63 20.78M-5.35 19.16L-6.63 20.78M-5.35 19.16L-3.63 16.88M-3.07 16.16L-3.63 16.88M-3.07 16.16L-0.88 13.16M-0.88 13.16L-0.63 12.8M1.25 10.16L-0.63 12.8M1.25 10.16L2.37 8.5M3.29 7.16L2.37 8.5M3.29 7.16L5.08 4.16M5.08 4.16L5.37 3.59M6.51 1.16L5.37 3.59M6.51 1.16L7.88 -1.84M7.88 -1.84L8.37 -2.95M9.22 -4.84L8.37 -2.95M9.22 -4.84L10.52 -7.84M10.52 -7.84L11.37 -10.28M11.59 -10.84L11.37 -10.28M11.59 -10.84L12.05 -13.84M12.05 -13.84L12.38 -16.84M12.38 -16.84L12.61 -19.84M12.61 -19.84L12.74 -22.84M12.74 -22.84L12.77 -25.84M12.77 -25.84L12.72 -28.84M12.72 -28.84L12.58 -31.84M12.58 -31.84L12.35 -34.84M12.35 -34.84L12.06 -37.84M12.06 -37.84L11.68 -40.84M11.37 -42.92L11.24 -43.84M11.68 -40.84L11.37 -42.92M11.24 -43.84L10.74 -46.84M10.74 -46.84L10.18 -49.84M10.18 -49.84L9.49 -52.84M9.49 -52.84L9.02 -55.84M9.02 -55.84L8.48 -58.84M8.37 -59.42L7.92 -61.84M8.48 -58.84L8.37 -59.42M7.92 -61.84L7.32 -64.84M7.32 -64.84L6.68 -67.84M6.68 -67.84L6.02 -70.84M5.37 -73.64L5.33 -73.84M6.02 -70.84L5.37 -73.64M5.33 -73.84L4.61 -76.84M4.61 -76.84L3.86 -79.84M3.86 -79.84L3.09 -82.84M2.37 -85.52L2.29 -85.84M3.09 -82.84L2.37 -85.52M2.29 -85.84L1.46 -88.84M1.46 -88.84L0.57 -91.84M-0.63 -94.23L-0.98 -94.84M0.57 -91.84L-0.63 -94.23M-0.98 -94.84L-2.66 -97.84M-3.63 -99.59L-4.34 -100.84M-2.66 -97.84L-3.63 -99.59M-4.34 -100.84L-6.01 -103.84M-6.63 -104.95L-7.69 -106.84M-6.01 -103.84L-6.63 -104.95M-7.69 -106.84L-9.36 -109.84M-9.63 -110.33L-11.03 -112.84M-9.36 -109.84L-9.63 -110.33M-12.63 -115.72L-12.7 -115.84M-11.03 -112.84L-12.63 -115.72M-12.7 -115.84L-14.37 -118.84M-15.63 -121.13L-16.03 -121.84M-14.37 -118.84L-15.63 -121.13M-16.03 -121.84L-17.69 -124.84M-21.63 -127.81L-21.68 -127.84M-18.63 -125.77L-21.63 -127.81M-17.69 -124.84L-18.63 -125.77M-24.63 -129.74L-26.41 -130.84M-21.68 -127.84L-24.63 -129.74M-30.63 -133.41L-31.38 -133.84M-27.63 -131.6L-30.63 -133.41M-26.41 -130.84L-27.63 -131.6M-36.63 -136.84L-36.64 -136.84M-33.63 -135.16L-36.63 -136.84M-31.38 -133.84L-33.63 -135.16M-39.63 -138.48L-42.24 -139.84M-36.64 -136.84L-39.63 -138.48M-45.63 -141.93L-47.05 -142.84M-42.63 -140.05L-45.63 -141.93M-42.24 -139.84L-42.63 -140.05M-51.63 -145.82L-51.67 -145.84M-48.63 -143.86L-51.63 -145.82M-47.05 -142.84L-48.63 -143.86M-54.63 -148.07L-55.43 -148.84M-51.67 -145.84L-54.63 -148.07M-57.63 -151.62L-57.81 -151.84M-55.43 -148.84L-57.63 -151.62M-57.81 -151.84L-60.24 -154.84M-60.63 -155.33L-62.71 -157.84M-60.24 -154.84L-60.63 -155.33M-63.63 -158.97L-65.23 -160.84M-62.71 -157.84L-63.63 -158.97M-66.63 -162.51L-67.79 -163.84M-65.23 -160.84L-66.63 -162.51M-69.63 -165.97L-70.42 -166.84M-67.79 -163.84L-69.63 -165.97M-72.63 -169.33L-73.1 -169.84M-70.42 -166.84L-72.63 -169.33M-75.63 -172.6L-75.87 -172.84M-73.1 -169.84L-75.63 -172.6M-78.63 -175.76L-78.72 -175.84M-75.87 -172.84L-78.63 -175.76M-81.63 -178.22L-82.52 -178.84M-78.72 -175.84L-81.63 -178.22M-84.63 -180.31L-86.83 -181.84M-82.52 -178.84L-84.63 -180.31M-90.63 -184.49L-91.14 -184.84M-87.63 -182.4L-90.63 -184.49M-86.83 -181.84L-87.63 -182.4M-93.63 -186.57L-95.45 -187.84M-91.14 -184.84L-93.63 -186.57M-99.63 -190.75L-99.76 -190.84M-96.63 -188.66L-99.63 -190.75M-95.45 -187.84L-96.63 -188.66M-102.63 -192.84L-104.07 -193.84M-99.76 -190.84L-102.63 -192.84M-105.63 -194.93L-108.38 -196.84M-104.07 -193.84L-105.63 -194.93M-111.63 -199.1L-112.69 -199.84M-108.63 -197.02L-111.63 -199.1M-108.38 -196.84L-108.63 -197.02M-112.69 -199.84L-114.63 -200.55"/>
+<path class="ct-major" d="M11.64 31.16L14.37 28.2M14.42 28.16L14.37 28.2M14.42 28.16L16.98 25.16M16.98 25.16L17.37 24.56M18.7 22.16L17.37 24.56M18.7 22.16L20.31 19.16M20.31 19.16L20.37 19.03M20.37 -81.02L19.79 -82.84M19.79 -82.84L18.81 -85.84M18.81 -85.84L17.8 -88.84M17.37 -90.06L16.76 -91.84M17.8 -88.84L17.37 -90.06M16.76 -91.84L15.71 -94.84M15.71 -94.84L14.64 -97.84M14.37 -98.55L13.44 -100.84M14.64 -97.84L14.37 -98.55M13.44 -100.84L11.91 -103.84M11.37 -104.9L10.37 -106.84M11.91 -103.84L11.37 -104.9M10.37 -106.84L8.84 -109.84M8.37 -110.78L7.32 -112.84M8.84 -109.84L8.37 -110.78M7.32 -112.84L5.8 -115.84M5.37 -116.7L4.28 -118.84M5.8 -115.84L5.37 -116.7M4.28 -118.84L2.77 -121.84M2.37 -122.65L1.27 -124.84M2.77 -121.84L2.37 -122.65M1.27 -124.84L-0.24 -127.84M-0.63 -128.64L-1.73 -130.84M-0.24 -127.84L-0.63 -128.64M-1.73 -130.84L-3.22 -133.84M-6.63 -136.71L-6.81 -136.84M-3.63 -134.3L-6.63 -136.71M-3.22 -133.84L-3.63 -134.3M-9.63 -138.99L-10.79 -139.84M-6.81 -136.84L-9.63 -138.99M-12.63 -141.21L-14.92 -142.84M-10.79 -139.84L-12.63 -141.21M-18.63 -145.44L-19.23 -145.84M-15.63 -143.35L-18.63 -145.44M-14.92 -142.84L-15.63 -143.35M-21.63 -147.47L-23.74 -148.84M-19.23 -145.84L-21.63 -147.47M-27.63 -151.32L-28.49 -151.84M-24.63 -149.43L-27.63 -151.32M-23.74 -148.84L-24.63 -149.43M-30.63 -153.16L-33.51 -154.84M-28.49 -151.84L-30.63 -153.16M-36.63 -156.62L-38.49 -157.84M-33.63 -154.92L-36.63 -156.62M-33.51 -154.84L-33.63 -154.92M-39.63 -158.89L-41.47 -160.84M-38.49 -157.84L-39.63 -158.89M-42.63 -162.06L-44.25 -163.84M-41.47 -160.84L-42.63 -162.06M-45.63 -165.33L-46.96 -166.84M-44.25 -163.84L-45.63 -165.33M-48.63 -168.7L-49.6 -169.84M-46.96 -166.84L-48.63 -168.7M-51.63 -172.17L-52.19 -172.84M-49.6 -169.84L-51.63 -172.17M-54.63 -175.73L-54.72 -175.84M-52.19 -172.84L-54.63 -175.73M-54.72 -175.84L-57.2 -178.84M-57.63 -179.36L-59.63 -181.84M-57.2 -178.84L-57.63 -179.36M-60.63 -183.07L-62.03 -184.84M-59.63 -181.84L-60.63 -183.07M-63.63 -186.64L-64.85 -187.84M-62.03 -184.84L-63.63 -186.64M-66.63 -189.35L-68.36 -190.84M-64.85 -187.84L-66.63 -189.35M-69.63 -191.93L-71.83 -193.84M-68.36 -190.84L-69.63 -191.93M-72.63 -194.53L-75.26 -196.84M-71.83 -193.84L-72.63 -194.53M-78.63 -199.81L-78.67 -199.84M-75.63 -197.16L-78.63 -199.81M-75.26 -196.84L-75.63 -197.16M-81.63 -201.9L-82.98 -202.84M-78.67 -199.84L-81.63 -201.9M-84.63 -203.99L-87.29 -205.84M-82.98 -202.84L-84.63 -203.99M-90.63 -208.17L-91.6 -208.84M-87.63 -206.08L-90.63 -208.17M-87.29 -205.84L-87.63 -206.08M-99.63 -211.79L-101.67 -211.84M-96.63 -211.63L-99.63 -211.79M-93.63 -210.26L-96.63 -211.63M-91.6 -208.84L-93.63 -210.26M-111.63 -212.11L-114.63 -212.18M-108.63 -212.03L-111.63 -212.11M-105.63 -211.95L-108.63 -212.03M-102.63 -211.87L-105.63 -211.95M-101.67 -211.84L-102.63 -211.87"/>
+<path class="ct" d="M20.37 -119.16L18.95 -121.84M17.37 -124.8L17.35 -124.84M18.95 -121.84L17.37 -124.8M17.35 -124.84L15.75 -127.84M14.37 -130.42L14.15 -130.84M15.75 -127.84L14.37 -130.42M14.15 -130.84L12.54 -133.84M11.37 -136.03L10.94 -136.84M12.54 -133.84L11.37 -136.03M10.94 -136.84L9.33 -139.84M8.37 -141.19L6.94 -142.84M9.33 -139.84L8.37 -141.19M5.37 -144.33L3.78 -145.84M6.94 -142.84L5.37 -144.33M2.37 -147.19L0.63 -148.84M3.78 -145.84L2.37 -147.19M-0.63 -150.04L-2.53 -151.84M0.63 -148.84L-0.63 -150.04M-3.63 -152.89L-5.68 -154.84M-2.53 -151.84L-3.63 -152.89M-6.63 -155.75L-8.83 -157.84M-5.68 -154.84L-6.63 -155.75M-9.63 -158.6L-11.99 -160.84M-8.83 -157.84L-9.63 -158.6M-12.63 -161.46L-15.14 -163.84M-11.99 -160.84L-12.63 -161.46M-15.63 -164.31L-18.29 -166.84M-15.14 -163.84L-15.63 -164.31M-21.63 -169.62L-21.93 -169.84M-18.63 -167.16L-21.63 -169.62M-18.29 -166.84L-18.63 -167.16M-24.63 -171.82L-25.96 -172.84M-21.93 -169.84L-24.63 -171.82M-27.63 -174.12L-29.76 -175.84M-25.96 -172.84L-27.63 -174.12M-30.63 -176.54L-33.37 -178.84M-29.76 -175.84L-30.63 -176.54M-36.63 -181.67L-36.82 -181.84M-33.63 -179.05L-36.63 -181.67M-33.37 -178.84L-33.63 -179.05M-39.63 -184.38L-40.13 -184.84M-36.82 -181.84L-39.63 -184.38M-42.63 -187.18L-43.31 -187.84M-40.13 -184.84L-42.63 -187.18M-45.63 -190.07L-46.4 -190.84M-43.31 -187.84L-45.63 -190.07M-48.63 -193.05L-49.4 -193.84M-46.4 -190.84L-48.63 -193.05M-51.63 -195.79L-52.95 -196.84M-49.4 -193.84L-51.63 -195.79M-54.63 -198.19L-56.68 -199.84M-52.95 -196.84L-54.63 -198.19M-57.63 -200.61L-60.37 -202.84M-56.68 -199.84L-57.63 -200.61M-63.63 -205.53L-64 -205.84M-60.63 -203.06L-63.63 -205.53M-60.37 -202.84L-60.63 -203.06M-66.63 -208.04L-67.58 -208.84M-64 -205.84L-66.63 -208.04M-69.63 -210.57L-71.13 -211.84M-67.58 -208.84L-69.63 -210.57M-72.63 -213.12L-74.63 -214.84M-71.13 -211.84L-72.63 -213.12M-75.63 -215.7L-78.09 -217.84M-74.63 -214.84L-75.63 -215.7M-81.63 -220.49L-82.61 -220.84M-78.63 -218.31L-81.63 -220.49M-78.09 -217.84L-78.63 -218.31M-111.63 -223.55L-114.63 -223.63M-108.63 -223.47L-111.63 -223.55M-105.63 -223.4L-108.63 -223.47M-102.63 -223.32L-105.63 -223.4M-99.63 -223.24L-102.63 -223.32M-96.63 -223.16L-99.63 -223.24M-93.63 -223.08L-96.63 -223.16M-90.63 -222.67L-93.63 -223.08M-87.63 -222.03L-90.63 -222.67M-84.63 -221.34L-87.63 -222.03M-82.61 -220.84L-84.63 -221.34"/>
+<path class="ct" d="M20.37 -146.94L18.96 -148.84M17.37 -150.36L15.81 -151.84M18.96 -148.84L17.37 -150.36M14.37 -153.21L12.65 -154.84M15.81 -151.84L14.37 -153.21M11.37 -156.07L9.5 -157.84M12.65 -154.84L11.37 -156.07M8.37 -158.92L6.35 -160.84M9.5 -157.84L8.37 -158.92M5.37 -161.77L3.19 -163.84M6.35 -160.84L5.37 -161.77M2.37 -164.63L0.04 -166.84M3.19 -163.84L2.37 -164.63M-0.63 -167.48L-3.11 -169.84M0.04 -166.84L-0.63 -167.48M-3.63 -170.33L-6.27 -172.84M-3.11 -169.84L-3.63 -170.33M-6.63 -173.19L-9.36 -175.84M-6.27 -172.84L-6.63 -173.19M-9.63 -176.12L-12.25 -178.84M-9.36 -175.84L-9.63 -176.12M-12.63 -179.24L-15.17 -181.84M-12.25 -178.84L-12.63 -179.24M-15.63 -182.31L-18.14 -184.84M-15.17 -181.84L-15.63 -182.31M-18.63 -185.34L-21.16 -187.84M-18.14 -184.84L-18.63 -185.34M-21.63 -188.31L-24.24 -190.84M-21.16 -187.84L-21.63 -188.31M-24.63 -191.23L-27.37 -193.84M-24.24 -190.84L-24.63 -191.23M-27.63 -194.1L-30.56 -196.84M-27.37 -193.84L-27.63 -194.1M-33.63 -199.67L-33.82 -199.84M-30.63 -196.91L-33.63 -199.67M-30.56 -196.84L-30.63 -196.91M-36.63 -202.38L-37.19 -202.84M-33.82 -199.84L-36.63 -202.38M-39.63 -204.63L-41.23 -205.84M-37.19 -202.84L-39.63 -204.63M-42.63 -206.89L-45.18 -208.84M-41.23 -205.84L-42.63 -206.89M-48.63 -211.49L-49.08 -211.84M-45.63 -209.19L-48.63 -211.49M-45.18 -208.84L-45.63 -209.19M-51.63 -213.83L-52.92 -214.84M-49.08 -211.84L-51.63 -213.83M-54.63 -216.19L-56.71 -217.84M-52.92 -214.84L-54.63 -216.19M-57.63 -218.57L-60.45 -220.84M-56.71 -217.84L-57.63 -218.57M-63.63 -223.43L-64.14 -223.84M-60.63 -220.99L-63.63 -223.43M-60.45 -220.84L-60.63 -220.99M-66.63 -225.89L-67.78 -226.84M-64.14 -223.84L-66.63 -225.89M-75.63 -229.72L-76.09 -229.84M-72.63 -228.89L-75.63 -229.72M-69.63 -227.88L-72.63 -228.89M-67.78 -226.84L-69.63 -227.88M-87.63 -232.59L-88.94 -232.84M-84.63 -231.94L-87.63 -232.59M-81.63 -231.25L-84.63 -231.94M-78.63 -230.51L-81.63 -231.25M-76.09 -229.84L-78.63 -230.51M-111.63 -235L-114.63 -235.08M-108.63 -234.92L-111.63 -235M-105.63 -234.84L-108.63 -234.92M-102.63 -234.77L-105.63 -234.84M-99.63 -234.64L-102.63 -234.77M-96.63 -234.24L-99.63 -234.64M-93.63 -233.73L-96.63 -234.24M-90.63 -233.18L-93.63 -233.73M-88.94 -232.84L-90.63 -233.18"/>
+<path class="ct" d="M20.37 -164.94L18.37 -166.84M17.37 -167.8L15.22 -169.84M18.37 -166.84L17.37 -167.8M14.37 -170.65L12.07 -172.84M15.22 -169.84L14.37 -170.65M11.37 -173.51L8.91 -175.84M12.07 -172.84L11.37 -173.51M8.37 -176.36L5.76 -178.84M8.91 -175.84L8.37 -176.36M5.37 -179.21L2.61 -181.84M5.76 -178.84L5.37 -179.21M2.37 -182.1L-0.02 -184.84M2.61 -181.84L2.37 -182.1M-0.63 -185.56L-2.63 -187.84M-0.02 -184.84L-0.63 -185.56M-3.63 -188.99L-5.28 -190.84M-2.63 -187.84L-3.63 -188.99M-6.63 -192.37L-7.96 -193.84M-5.28 -190.84L-6.63 -192.37M-9.63 -195.71L-10.67 -196.84M-7.96 -193.84L-9.63 -195.71M-12.63 -198.99L-13.42 -199.84M-10.67 -196.84L-12.63 -198.99M-15.63 -202.23L-16.21 -202.84M-13.42 -199.84L-15.63 -202.23M-18.63 -205.41L-19.04 -205.84M-16.21 -202.84L-18.63 -205.41M-21.63 -208.55L-21.92 -208.84M-19.04 -205.84L-21.63 -208.55M-24.63 -211.2L-25.53 -211.84M-21.92 -208.84L-24.63 -211.2M-27.63 -213.21L-30.06 -214.84M-25.53 -211.84L-27.63 -213.21M-33.63 -217.29L-34.42 -217.84M-30.63 -215.23L-33.63 -217.29M-30.06 -214.84L-30.63 -215.23M-36.63 -219.4L-38.63 -220.84M-34.42 -217.84L-36.63 -219.4M-42.63 -223.77L-42.72 -223.84M-39.63 -221.56L-42.63 -223.77M-38.63 -220.84L-39.63 -221.56M-45.63 -226.03L-46.68 -226.84M-42.72 -223.84L-45.63 -226.03M-48.63 -228.34L-50.54 -229.84M-46.68 -226.84L-48.63 -228.34M-51.63 -230.7L-54.3 -232.84M-50.54 -229.84L-51.63 -230.7M-57.63 -235.14L-59.09 -235.84M-54.63 -233.11L-57.63 -235.14M-54.3 -232.84L-54.63 -233.11M-66.63 -238.45L-67.96 -238.84M-63.63 -237.49L-66.63 -238.45M-60.63 -236.46L-63.63 -237.49M-59.09 -235.84L-60.63 -236.46M-78.63 -241.73L-79.12 -241.84M-75.63 -240.99L-78.63 -241.73M-72.63 -240.2L-75.63 -240.99M-69.63 -239.35L-72.63 -240.2M-67.96 -238.84L-69.63 -239.35M-93.63 -244.71L-94.55 -244.84M-90.63 -244.21L-93.63 -244.71M-87.63 -243.67L-90.63 -244.21M-84.63 -243.07L-87.63 -243.67M-81.63 -242.43L-84.63 -243.07M-79.12 -241.84L-81.63 -242.43M-111.63 -246.5L-114.63 -246.69M-108.63 -246.37L-111.63 -246.5M-105.63 -246.23L-108.63 -246.37M-102.63 -245.92L-105.63 -246.23M-99.63 -245.56L-102.63 -245.92M-96.63 -245.16L-99.63 -245.56M-94.55 -244.84L-96.63 -245.16"/>
+<path class="ct" d="M20.37 -180.18L18.82 -181.84M17.37 -183.4L16.02 -184.84M18.82 -181.84L17.37 -183.4M14.37 -186.61L13.23 -187.84M16.02 -184.84L14.37 -186.61M11.37 -190.16L10.85 -190.84M13.23 -187.84L11.37 -190.16M10.85 -190.84L8.55 -193.84M8.37 -194.08L6.26 -196.84M8.55 -193.84L8.37 -194.08M5.37 -198.01L3.97 -199.84M6.26 -196.84L5.37 -198.01M2.37 -201.93L1.67 -202.84M3.97 -199.84L2.37 -201.93M1.67 -202.84L-0.62 -205.84M-0.63 -205.85L-2.91 -208.84M-0.62 -205.84L-0.63 -205.85M-3.63 -209.78L-5.26 -211.84M-2.91 -208.84L-3.63 -209.78M-6.63 -213.65L-7.67 -214.84M-5.26 -211.84L-6.63 -213.65M-9.63 -217.57L-9.89 -217.84M-7.67 -214.84L-9.63 -217.57M-12.63 -219.89L-14.27 -220.84M-9.89 -217.84L-12.63 -219.89M-18.63 -223.42L-19.32 -223.84M-15.63 -221.63L-18.63 -223.42M-14.27 -220.84L-15.63 -221.63M-21.63 -225.26L-24.14 -226.84M-19.32 -223.84L-21.63 -225.26M-27.63 -229.08L-28.78 -229.84M-24.63 -227.15L-27.63 -229.08M-24.14 -226.84L-24.63 -227.15M-30.63 -231.06L-33.25 -232.84M-28.78 -229.84L-30.63 -231.06M-36.63 -235.17L-37.57 -235.84M-33.63 -233.1L-36.63 -235.17M-33.25 -232.84L-33.63 -233.1M-39.63 -237.3L-41.76 -238.84M-37.57 -235.84L-39.63 -237.3M-45.63 -241.66L-45.97 -241.84M-42.63 -239.47L-45.63 -241.66M-41.76 -238.84L-42.63 -239.47M-51.63 -244.11L-53.47 -244.84M-48.63 -242.91L-51.63 -244.11M-45.97 -241.84L-48.63 -242.91M-60.63 -247.71L-60.97 -247.84M-57.63 -246.51L-60.63 -247.71M-54.63 -245.31L-57.63 -246.51M-53.47 -244.84L-54.63 -245.31M-66.63 -250.11L-68.49 -250.84M-63.63 -248.91L-66.63 -250.11M-60.97 -247.84L-63.63 -248.91M-78.63 -253.58L-79.86 -253.84M-75.63 -252.89L-78.63 -253.58M-72.63 -252.14L-75.63 -252.89M-69.63 -251.29L-72.63 -252.14M-68.49 -250.84L-69.63 -251.29M-99.63 -256.82L-99.86 -256.84M-96.63 -256.56L-99.63 -256.82M-93.63 -256.27L-96.63 -256.56M-90.63 -255.84L-93.63 -256.27M-87.63 -255.35L-90.63 -255.84M-84.63 -254.81L-87.63 -255.35M-81.63 -254.22L-84.63 -254.81M-79.86 -253.84L-81.63 -254.22"/>
+<path class="ct-major" d="M20.37 -195.81L19.58 -196.84M17.37 -199.74L17.29 -199.84M19.58 -196.84L17.37 -199.74M17.29 -199.84L15 -202.84M14.37 -203.66L12.7 -205.84M15 -202.84L14.37 -203.66M11.37 -207.59L10.41 -208.84M12.7 -205.84L11.37 -207.59M8.37 -211.51L8.12 -211.84M10.41 -208.84L8.37 -211.51M8.12 -211.84L5.82 -214.84M5.37 -215.43L3.53 -217.84M5.82 -214.84L5.37 -215.43M2.37 -219.36L1.24 -220.84M3.53 -217.84L2.37 -219.36M-0.63 -223.28L-1.12 -223.84M1.24 -220.84L-0.63 -223.28M-3.63 -225.78L-5.1 -226.84M-1.12 -223.84L-3.63 -225.78M-6.63 -227.95L-9.18 -229.84M-5.1 -226.84L-6.63 -227.95M-12.63 -232.46L-13.12 -232.84M-9.63 -230.18L-12.63 -232.46M-9.18 -229.84L-9.63 -230.18M-15.63 -234.79L-16.95 -235.84M-13.12 -232.84L-15.63 -234.79M-18.63 -237.17L-20.68 -238.84M-16.95 -235.84L-18.63 -237.17M-21.63 -239.61L-24.43 -241.84M-20.68 -238.84L-21.63 -239.61M-27.63 -243.96L-28.98 -244.84M-24.63 -242.01L-27.63 -243.96M-24.43 -241.84L-24.63 -242.01M-30.63 -245.92L-33.5 -247.84M-28.98 -244.84L-30.63 -245.92M-39.63 -250.56L-40.35 -250.84M-36.63 -249.36L-39.63 -250.56M-33.63 -247.92L-36.63 -249.36M-33.5 -247.84L-33.63 -247.92M-45.63 -252.96L-47.85 -253.84M-42.63 -251.76L-45.63 -252.96M-40.35 -250.84L-42.63 -251.76M-54.63 -256.55L-55.35 -256.84M-51.63 -255.36L-54.63 -256.55M-48.63 -254.16L-51.63 -255.36M-47.85 -253.84L-48.63 -254.16"/>
+<text class="ctl" x="13.91" y="-98.9" text-anchor="middle" font-size="2.1" >900 m</text>
+<text class="ctl" x="13.51" y="-153.23" text-anchor="middle" font-size="2.1" >910 m</text>
+<text class="ctl" x="13.8" y="-186.43" text-anchor="middle" font-size="2.1" >920 m</text>
+</g>
+<g clip-path="url(#a3-lots)">
+<polyline class="appband" points="30,-42 0,-43 -10.74,-44.66 -27.29,-43.68 -37.43,-37.13 -46.7,-41.97 -72.79,-40.46 -91.13,-46.26 -123.22,-40.54 -160.38,-50.13 -185.04,-51.7 -220.04,-50.7" stroke="url(#a3-hatch)"/>
+<polyline class="appband" points="-5.06,-203.29 -8.13,-172.8 -6.62,-142.31 -3.12,-111.81 -3.31,-81.32 -7.12,-50.82 -8,-40" stroke="url(#a3-hatch)"/>
+</g>
+<polyline class="stream" points="30,-42 0,-43 -10.74,-44.66 -27.29,-43.68 -37.43,-37.13 -46.7,-41.97 -72.79,-40.46 -91.13,-46.26 -123.22,-40.54 -160.38,-50.13 -185.04,-51.7 -220.04,-50.7" />
+<polyline class="stream" points="-5.06,-203.29 -8.13,-172.8 -6.62,-142.31 -3.12,-111.81 -3.31,-81.32 -7.12,-50.82 -8,-40" />
+<polyline class="road" points="40,5 0,5 -4.63,-0.54 -10.74,-1.66 -15.63,-0.6 -27.29,4.32 -32.54,4.84 -37.43,5.87 -42.46,6.16 -46.7,6.03 -56.95,4.63 -72.79,2.54 -82.91,1.56 -91.13,1.74 -100.37,2.03 -113.54,2.38 -115.89,2.46 -123.22,2.46 -129.92,2.13 -137.5,1.39 -155.74,-1.13 -160.38,-2.13 -167.94,-4.43 -185.04,-8.7 -230.04,-8.7" />
+<text class="lbl-road" x="-40" y="5.7" text-anchor="middle" font-size="2.1" >estrada de saibro</text>
+<polygon class="lot-other" points="-91.13,-3.26 -100.37,-2.97 -113.54,-2.62 -115.89,-2.54 -123.22,-2.54 -129.92,-2.87 -137.5,-3.61 -155.74,-6.13 -160.38,-7.13 -167.94,-9.43 -185.04,-13.7 -162.78,-263.86 -152.41,-255.5 -92.63,-235.15" />
+<polygon class="lot" points="0,0 -4.63,-5.54 -10.74,-6.66 -15.63,-5.6 -27.29,-0.68 -32.54,-0.16 -37.43,0.87 -42.46,1.16 -46.7,1.03 -56.95,-0.37 -72.79,-2.46 -82.91,-3.44 -91.13,-3.26 -92.63,-235.15 0.94,-203.29" />
+<polyline class="access" points="-63.57,-1.63 -65.57,-43.63 -39.57,-86.63 -87,-156.45 -69.49,-185.59 -56.36,-188.92" />
+<circle class="culvert" cx="-65.57" cy="-43.63" r="2.2"/>
+<text class="lbl-small" x="-62.07" y="-42.83" text-anchor="start" font-size="1.9" >travessia</text>
+<text class="lbl-path" x="-80.75" y="-171.02" text-anchor="end" font-size="1.8" >caminho do carro</text>
+<circle class="tree tc" cx="-63.69" cy="-133.11" r="1.5"/>
+<circle class="tree tc" cx="-58.55" cy="-130.02" r="1.5"/>
+<circle class="tree tc" cx="-53.41" cy="-126.93" r="1.5"/>
+<circle class="tree tc" cx="-89.41" cy="-148.56" r="1.5"/>
+<circle class="tree tt" cx="-48.27" cy="-123.84" r="1.5"/>
+<circle class="tree tt" cx="-56.5" cy="-121.79" r="1.5"/>
+<circle class="tree tt" cx="-51.36" cy="-118.7" r="1.5"/>
+<circle class="tree tt" cx="-83.25" cy="-123.86" r="1.5"/>
+<circle class="tree tt" cx="-88.39" cy="-126.95" r="1.5"/>
+<circle class="tree tt" cx="-67.82" cy="-114.59" r="1.5"/>
+<circle class="tree tn" cx="-62.68" cy="-111.5" r="1.5"/>
+<circle class="tree tn" cx="-81.2" cy="-115.63" r="1.5"/>
+<circle class="tree tn" cx="-86.34" cy="-118.72" r="1.5"/>
+<text class="lbl-small" x="-68.53" y="-107.5" text-anchor="middle" font-size="1.9" >pomar · 13 pés</text>
+<polygon class="garden" points="-50.13,-157.62 -44.13,-154.02 -40.53,-160.02 -46.53,-163.62" />
+<text class="lbl-small" x="-45.33" y="-158.22" text-anchor="middle" font-size="1.9" >horta</text>
+<polygon class="coop-run" points="-87.88,-133.64 -80.16,-129 -76.04,-135.86 -83.76,-140.5" />
+<polygon class="coop" points="-84.87,-137.67 -82.3,-136.12 -81.01,-138.26 -83.58,-139.81" />
+<text class="lbl-coop" x="-84.53" y="-128.86" text-anchor="middle" font-size="2" >galinheiro · 20 aves</text>
+<polygon class="wet" points="-78.28,-124.37 -71.42,-120.25 -68.33,-125.39 -75.19,-129.51" />
+<text class="lbl-small" x="-73.3" y="-124.28" text-anchor="middle" font-size="1.6" >zona de raízes</text>
+<polygon class="shed" points="-44.45,-200.16 -55.6,-193.46 -51.99,-187.46 -40.85,-194.16" />
+<line class="pvrow" x1="-43.73" y1="-198.96" x2="-54.87" y2="-192.26"/>
+<line class="pvrow" x1="-43.01" y1="-197.76" x2="-54.15" y2="-191.06"/>
+<line class="pvrow" x1="-42.29" y1="-196.56" x2="-53.43" y2="-189.86"/>
+<line class="pvrow" x1="-41.57" y1="-195.36" x2="-52.71" y2="-188.66"/>
+<polygon class="pv" points="-44.45,-200.16 -55.6,-193.46 -51.99,-187.46 -40.85,-194.16" />
+<text class="lbl-small" x="-48.22" y="-199.41" text-anchor="middle" font-size="1.7" >garagem 2 carros + galpão</text>
+<text class="lbl-sol" x="-48.22" y="-197.41" text-anchor="middle" font-size="1.7" >telhado solar → norte, 30°</text>
+<polygon class="deck-site" points="-59,-76.77 -54.71,-74.2 -56,-72.05 -60.28,-74.63" fill="url(#a3-deck)"/>
+<polygon class="aframe" points="-59,-76.77 -54.71,-74.2 -52.14,-78.48 -56.42,-81.06" />
+<line class="ridge" x1="-56.85" y1="-75.49" x2="-54.28" y2="-79.77"/>
+<line class="spur" x1="-47.84" y1="-72.95" x2="-55.57" y2="-77.63"/>
+<text class="lbl-air" x="-53.25" y="-82.69" text-anchor="middle" font-size="1.8" >cabana 1 · Airbnb</text>
+<polygon class="deck-site" points="-83,-104.77 -78.71,-102.2 -80,-100.05 -84.28,-102.63" fill="url(#a3-deck)"/>
+<polygon class="aframe" points="-83,-104.77 -78.71,-102.2 -76.14,-106.48 -80.42,-109.06" />
+<line class="ridge" x1="-80.85" y1="-103.49" x2="-78.28" y2="-107.77"/>
+<line class="spur" x1="-61.03" y1="-118.22" x2="-79.57" y2="-105.63"/>
+<text class="lbl-air" x="-77.25" y="-110.69" text-anchor="middle" font-size="1.8" >cabana 2 · Airbnb</text>
+<polygon class="deck-site" points="-47,-112.77 -42.71,-110.2 -44,-108.05 -48.28,-110.63" fill="url(#a3-deck)"/>
+<polygon class="aframe" points="-47,-112.77 -42.71,-110.2 -40.14,-114.48 -44.42,-117.06" />
+<line class="ridge" x1="-44.85" y1="-111.49" x2="-42.28" y2="-115.77"/>
+<line class="spur" x1="-53.38" y1="-106.96" x2="-43.57" y2="-113.63"/>
+<text class="lbl-air" x="-41.25" y="-118.69" text-anchor="middle" font-size="1.8" >cabana 3 · Airbnb</text>
+<polygon class="deck-site" points="-68.4,-151.69 -58.88,-145.97 -56.57,-149.83 -66.08,-155.54" fill="url(#a3-deck)"/>
+<polygon class="deck-site" points="-59.4,-145.11 -50.4,-139.7 -48.34,-143.13 -57.34,-148.54" fill="url(#a3-deck)"/>
+<polygon class="deck-site" points="-50.4,-139.7 -45.26,-136.61 -41.65,-142.61 -46.79,-145.7" fill="url(#a3-deck)"/>
+<polygon class="gourmet-site" points="-46.79,-145.7 -41.65,-142.61 -38.56,-147.76 -43.7,-150.85" />
+<polygon class="vol" points="-71.57,-158.84 -59.57,-151.63 -55.45,-158.49 -67.45,-165.7" />
+<polygon class="vol" points="-59.57,-151.63 -56.57,-149.83 -52.45,-156.68 -55.45,-158.49" />
+<polygon class="vol" points="-57.34,-148.54 -48.34,-143.13 -43.7,-150.85 -52.7,-156.25" />
+<polygon class="spa" points="-49.35,-139.89 -47.12,-138.55 -45.79,-140.78 -48.01,-142.12" />
+<circle class="fire" cx="-58.89" cy="-137.22" r="1.6"/>
+<line class="pipe" x1="-11.06" y1="-229.29" x2="-57.51" y2="-155.06"/>
+<rect class="tank" x="-13.06" y="-231.29" width="4" height="4"/>
+<text class="lbl-small" x="-14.06" y="-231.79" text-anchor="end" font-size="1.8" >captação + caixa (gravidade)</text>
+<circle class="spring" cx="-6.06" cy="-209.29" r="1.8"/>
+<text class="lbl-water" x="-9.06" y="-211.09" text-anchor="end" font-size="1.9" >nascente?</text>
+<text class="lbl-house" x="-57.76" y="-153.83" text-anchor="middle" font-size="2.4" >CASA</text>
+<line class="sunrise" x1="-57.51" y1="-155.06" x2="-76.02" y2="-126.54"/>
+<text class="lbl-sun" x="-77.11" y="-124.26" text-anchor="end" font-size="1.8" >nascer · jun</text>
+<line class="sunrise" x1="-57.51" y1="-155.06" x2="-91.38" y2="-152.09"/>
+<text class="lbl-sun" x="-93.37" y="-151.32" text-anchor="end" font-size="1.8" >nascer · dez</text>
+<line class="sunset" x1="-57.51" y1="-155.06" x2="-23.64" y2="-158.02"/>
+<text class="lbl-sun" x="-21.64" y="-157.59" text-anchor="start" font-size="1.8" >pôr · jun (atrás da serra)</text>
+<line class="sunset" x1="-57.51" y1="-155.06" x2="-38.99" y2="-183.57"/>
+<text class="lbl-sun" x="-37.9" y="-184.65" text-anchor="start" font-size="1.8" >pôr · dez (atrás da serra)</text>
+<line class="north" x1="-108.72" y1="12.01" x2="-102.54" y2="22.3" marker-end="url(#a3-arr)"/>
+<text class="lbl-n" x="-100.99" y="25.67" text-anchor="middle" font-size="2.6" >N</text>
+<line class="scale" x1="-110.63" y1="27.16" x2="-60.63" y2="27.16"/>
+<line class="scale" x1="-110.63" y1="28.16" x2="-110.63" y2="26.16"/>
+<text class="lbl-small" x="-110.63" y="25.56" text-anchor="middle" font-size="1.7" >0 m</text>
+<line class="scale" x1="-85.63" y1="28.16" x2="-85.63" y2="26.16"/>
+<text class="lbl-small" x="-85.63" y="25.56" text-anchor="middle" font-size="1.7" >25 m</text>
+<line class="scale" x1="-60.63" y1="28.16" x2="-60.63" y2="26.16"/>
+<text class="lbl-small" x="-60.63" y="25.56" text-anchor="middle" font-size="1.7" >50 m</text>
+</svg>
+      <figcaption><b>Implantação do A3.</b> Vista de quem está na estrada: a estrada embaixo e o morro para cima. O contorno é
+      o KML do lote; as curvas de nível vêm do relevo de satélite, de 5 em 5 m. A faixa verde hachurada é a APP estimada do
+      córrego. A posição exata do córrego ainda precisa de levantamento em campo. ⚠️ A mata que o corretor chama de APP
+      ainda não está no desenho: falta o KML da área útil (o amarelo). Até lá, parte do pomar pode estar desenhada sobre mata.</figcaption>
+      <div class="legend"><span><i style="background:var(--wood)"></i>casa</span><span><i style="background:var(--app);opacity:.6"></i>APP (30 m)</span>
+      <span><i style="background:var(--water)"></i>córrego</span><span><i style="background:#E0B43A"></i>galinheiro</span><span><i style="background:#6B4A8A;opacity:.7"></i>cabanas Airbnb (futuro)</span><span><i style="background:#D9A21B"></i>nascer do sol</span>
+      <span><i style="background:var(--warn)"></i>pôr do sol (escondido)</span>
+      <span><i style="background:#1F3A5A;opacity:.7"></i>telhado solar</span><span><i style="background:#C46A3A"></i>frutas de clima frio</span>
+      <span><i style="background:#D9A21B"></i>subtropicais (cítricas, abacate)</span><span><i style="background:var(--moss)"></i>nativas</span></div>
+    </figure>
+    <div>
+      <figure><svg viewBox="-2 -10.5 38 18.5" role="img" class="floor" aria-label="Planta baixa da Casa da Nascente: suítes à esquerda, social à direita, deck e spa na frente da vista">
+<defs><marker id="a3p-ea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+<defs><pattern id="a3p-deck" width="0.5" height="0.5" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0.5" y2="0" class="deckline"/></pattern></defs>
+<polygon class="deck" points="6.4,4.5 17.5,4.5 17.5,0 6.4,0" fill="url(#a3p-deck)"/>
+<polygon class="deck" points="17.5,5.5 28,5.5 28,1.5 17.5,1.5" fill="url(#a3p-deck)"/>
+<polygon class="deck" points="28,5.5 34,5.5 34,-1.5 28,-1.5" fill="url(#a3p-deck)"/>
+<polygon class="gourmet" points="28,-1.5 34,-1.5 34,-7.5 28,-7.5" />
+<text class="rn" x="31" y="-4.7" text-anchor="middle" >Varanda gourmet</text>
+<text class="ra" x="31" y="-3.9" text-anchor="middle" >36 m² · churrasqueira + forno</text>
+<polygon class="room" points="0,0 6.4,0 6.4,-4.4 0,-4.4" />
+<polygon class="room" points="0,-4.4 3.2,-4.4 3.2,-8 0,-8" />
+<polygon class="room" points="3.2,-4.4 6.4,-4.4 6.4,-8 3.2,-8" />
+<polygon class="room" points="6.4,0 10.2,0 10.2,-4.4 6.4,-4.4" />
+<polygon class="room" points="6.4,-4.4 10.2,-4.4 10.2,-6.8 6.4,-6.8" />
+<polygon class="room" points="10.2,0 14,0 14,-4.4 10.2,-4.4" />
+<polygon class="room" points="10.2,-4.4 14,-4.4 14,-6.8 10.2,-6.8" />
+<polygon class="room" points="6.4,-6.8 14,-6.8 14,-8 6.4,-8" />
+<polygon class="room" points="14,0 17.5,0 17.5,-8 14,-8" />
+<polygon class="room" points="17.5,1.5 23.5,1.5 23.5,-4.5 17.5,-4.5" />
+<polygon class="room" points="23.5,1.5 28,1.5 28,-3 23.5,-3" />
+<polygon class="room" points="23.5,-3 28,-3 28,-7.5 23.5,-7.5" />
+<polygon class="room" points="17.5,-4.5 21,-4.5 21,-7.5 17.5,-7.5" />
+<polygon class="room" points="21,-4.5 23.5,-4.5 23.5,-7.5 21,-7.5" />
+<polygon class="wall" points="0,0 14,0 14,-8 0,-8" />
+<polygon class="wall" points="14,0 17.5,0 17.5,-8 14,-8" />
+<polygon class="wall" points="17.5,1.5 28,1.5 28,-7.5 17.5,-7.5" />
+<line class="glassline" x1="0.3" y1="0" x2="14" y2="0"/>
+<line class="glassline" x1="14" y1="0" x2="17.5" y2="0"/>
+<line class="glassline" x1="14" y1="-8" x2="17.5" y2="-8"/>
+<line class="glassline" x1="17.5" y1="1.5" x2="28" y2="1.5"/>
+<line class="glassline" x1="28" y1="1.5" x2="28" y2="-1.5"/>
+<polygon class="furn" points="2.3,-2.2 4.1,-2.2 4.1,-4.3 2.3,-4.3" />
+<polygon class="furn2" points="2.3,-3.85 4.1,-3.85 4.1,-4.3 2.3,-4.3" />
+<polygon class="furn" points="7.5,-2.3 9.1,-2.3 9.1,-4.3 7.5,-4.3" />
+<polygon class="furn2" points="7.5,-3.85 9.1,-3.85 9.1,-4.3 7.5,-4.3" />
+<polygon class="furn" points="11.3,-2.3 12.9,-2.3 12.9,-4.3 11.3,-4.3" />
+<polygon class="furn2" points="11.3,-3.85 12.9,-3.85 12.9,-4.3 11.3,-4.3" />
+<rect class="tubin" x="0.5" y="-1.2" width="1.6" height="0.8" rx="0.4"/>
+<polygon class="furn" points="18.7,-1 22.3,-1 22.3,-1.9 18.7,-1.9" />
+<polygon class="furn" points="24.4,-4.4 27.2,-4.4 27.2,-5.2 24.4,-5.2" />
+<polygon class="furn" points="23.5,-6.9 28,-6.9 28,-7.5 23.5,-7.5" />
+<polygon class="furn2" points="19.8,0.4 21.2,0.4 21.2,-0.3 19.8,-0.3" />
+<rect class="furn" x="24.4" y="-0.4" width="2.8" height="1.2" rx="0.5"/>
+<polygon class="firein" points="17.9,-2.6 18.9,-2.6 18.9,-3.6 17.9,-3.6" />
+<text class="rn" x="3.2" y="-0.8" text-anchor="middle" >Suíte master</text>
+<text class="ra" x="3.2" y="-0.1" text-anchor="middle" >28.2 m²</text>
+<text class="rn-s" x="1.6" y="-6.45" text-anchor="middle" >Banho</text>
+<text class="ra" x="1.6" y="-5.75" text-anchor="middle" >11.5 m²</text>
+<text class="rn-s" x="4.8" y="-6.45" text-anchor="middle" >Closet</text>
+<text class="ra" x="4.8" y="-5.75" text-anchor="middle" >11.5 m²</text>
+<text class="rn" x="8.3" y="-0.8" text-anchor="middle" >Suíte 2</text>
+<text class="ra" x="8.3" y="-0.1" text-anchor="middle" >16.7 m²</text>
+<text class="rn-s" x="8.3" y="-5.85" text-anchor="middle" >Banho</text>
+<text class="ra" x="8.3" y="-5.15" text-anchor="middle" >9.1 m²</text>
+<text class="rn" x="12.1" y="-0.8" text-anchor="middle" >Suíte 3</text>
+<text class="ra" x="12.1" y="-0.1" text-anchor="middle" >16.7 m²</text>
+<text class="rn-s" x="12.1" y="-5.85" text-anchor="middle" >Banho</text>
+<text class="ra" x="12.1" y="-5.15" text-anchor="middle" >9.1 m²</text>
+<text class="ra" x="10.2" y="-7.25" text-anchor="middle" >Circulação</text>
+<text class="rn" x="15.75" y="-4.25" text-anchor="middle" >Hall · galeria de vidro</text>
+<text class="ra" x="15.75" y="-3.55" text-anchor="middle" >28 m²</text>
+<text class="rn" x="20.5" y="0.7" text-anchor="middle" >Estar · lareira</text>
+<text class="ra" x="20.5" y="1.4" text-anchor="middle" >36 m²</text>
+<text class="rn" x="25.75" y="0.7" text-anchor="middle" >Jantar</text>
+<text class="ra" x="25.75" y="1.4" text-anchor="middle" >20.2 m²</text>
+<text class="rn" x="25.75" y="-5.5" text-anchor="middle" >Cozinha · ilha</text>
+<text class="ra" x="25.75" y="-4.8" text-anchor="middle" >20.2 m²</text>
+<text class="rn-s" x="19.25" y="-6.25" text-anchor="middle" >Estúdio</text>
+<text class="ra" x="19.25" y="-5.55" text-anchor="middle" >10.5 m²</text>
+<text class="rn-s" x="22.25" y="-6.25" text-anchor="middle" >Lavabo · lavand.</text>
+<text class="ra" x="22.25" y="-5.55" text-anchor="middle" >7.5 m²</text>
+<rect class="spa" x="28.8" y="2.2" width="2.6" height="2.6" rx="0.6"/>
+<text class="rn-s" x="30.1" y="3.65" text-anchor="middle" >hidro</text>
+<polygon class="sauna" points="31.8,1.6 34,1.6 34,-1.5 31.8,-1.5" />
+<text class="rn-s" x="32.9" y="0.2" text-anchor="middle" >sauna</text>
+<line class="entry" x1="15.75" y1="-10" x2="15.75" y2="-8.2" marker-end="url(#a3p-ea)"/>
+<text class="ra" x="16.15" y="-9.6" text-anchor="start" >entrada</text>
+<text class="view" x="17" y="7.3" text-anchor="middle" >▼  VISTA DO VALE · NASCER DO SOL  ▼</text>
+<text class="ra" x="17" y="-9.2" text-anchor="middle" >morro acima · mata</text>
+<line class="scale" x1="-1" y1="-9.5" x2="4" y2="-9.5"/>
+<text class="ra" x="1.5" y="-9.9" text-anchor="middle" >5 m</text>
+</svg><figcaption><b>Planta baixa.</b> Suítes à esquerda, hall de vidro no meio, social à direita.
+      O azul marca o vidro do piso ao teto, e o vale fica embaixo.</figcaption></figure>
+      <figure><svg viewBox="-3 -13 41 14.2" role="img" class="elev" aria-label="Fachada da vista da Casa da Nascente">
+<rect class="sky" x="-3" y="-13" width="41" height="13"/>
+<line class="trunk" x1="-1" y1="0" x2="-1" y2="-10.5"/><path class="crown" d="M-5.41 -5.78 Q-1 -7.04 3.41 -5.78 Q-1 -6.3 -5.41 -5.78Z"/><path class="crown" d="M-4.57 -7.14 Q-1 -8.4 2.57 -7.14 Q-1 -7.67 -4.57 -7.14Z"/><path class="crown" d="M-3.73 -8.51 Q-1 -9.77 1.73 -8.51 Q-1 -9.03 -3.73 -8.51Z"/><path class="crown" d="M-2.89 -9.87 Q-1 -11.13 0.89 -9.87 Q-1 -10.4 -2.89 -9.87Z"/>
+<line class="trunk" x1="2" y1="0" x2="2" y2="-8"/><path class="crown" d="M-1.36 -4.4 Q2 -5.36 5.36 -4.4 Q2 -4.8 -1.36 -4.4Z"/><path class="crown" d="M-0.72 -5.44 Q2 -6.4 4.72 -5.44 Q2 -5.84 -0.72 -5.44Z"/><path class="crown" d="M-0.08 -6.48 Q2 -7.44 4.08 -6.48 Q2 -6.88 -0.08 -6.48Z"/><path class="crown" d="M0.56 -7.52 Q2 -8.48 3.44 -7.52 Q2 -7.92 0.56 -7.52Z"/>
+<line class="trunk" x1="35" y1="0" x2="35" y2="-11"/><path class="crown" d="M30.38 -6.05 Q35 -7.37 39.62 -6.05 Q35 -6.6 30.38 -6.05Z"/><path class="crown" d="M31.26 -7.48 Q35 -8.8 38.74 -7.48 Q35 -8.03 31.26 -7.48Z"/><path class="crown" d="M32.14 -8.91 Q35 -10.23 37.86 -8.91 Q35 -9.46 32.14 -8.91Z"/><path class="crown" d="M33.02 -10.34 Q35 -11.66 36.98 -10.34 Q35 -10.89 33.02 -10.34Z"/>
+<line class="trunk" x1="31.5" y1="0" x2="31.5" y2="-9"/><path class="crown" d="M27.72 -4.95 Q31.5 -6.03 35.28 -4.95 Q31.5 -5.4 27.72 -4.95Z"/><path class="crown" d="M28.44 -6.12 Q31.5 -7.2 34.56 -6.12 Q31.5 -6.57 28.44 -6.12Z"/><path class="crown" d="M29.16 -7.29 Q31.5 -8.37 33.84 -7.29 Q31.5 -7.74 29.16 -7.29Z"/><path class="crown" d="M29.88 -8.46 Q31.5 -9.54 33.12 -8.46 Q31.5 -8.91 29.88 -8.46Z"/>
+<rect class="earth" x="-3" y="0" width="41" height="1.2"/>
+<rect class="pilot" x="6.7" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="9.1" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="11.5" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="13.9" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="16.3" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="18.7" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="21.1" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="23.5" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="25.9" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="28.3" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="30.7" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="33.1" y="-1.2" width="0.22" height="1.2"/>
+<rect class="deckedge" x="6.4" y="-1.45" width="27.6" height="0.25"/>
+<line class="cable" x1="6.4" y1="-1.67" x2="34" y2="-1.67"/>
+<line class="cable" x1="6.4" y1="-1.89" x2="34" y2="-1.89"/>
+<line class="cable" x1="6.4" y1="-2.11" x2="34" y2="-2.11"/>
+<line class="cable" x1="6.4" y1="-2.33" x2="34" y2="-2.33"/>
+<line class="post" x1="6.4" y1="-1.45" x2="6.4" y2="-2.4"/>
+<line class="post" x1="8.2" y1="-1.45" x2="8.2" y2="-2.4"/>
+<line class="post" x1="10" y1="-1.45" x2="10" y2="-2.4"/>
+<line class="post" x1="11.8" y1="-1.45" x2="11.8" y2="-2.4"/>
+<line class="post" x1="13.6" y1="-1.45" x2="13.6" y2="-2.4"/>
+<line class="post" x1="15.4" y1="-1.45" x2="15.4" y2="-2.4"/>
+<line class="post" x1="17.2" y1="-1.45" x2="17.2" y2="-2.4"/>
+<line class="post" x1="19" y1="-1.45" x2="19" y2="-2.4"/>
+<line class="post" x1="20.8" y1="-1.45" x2="20.8" y2="-2.4"/>
+<line class="post" x1="22.6" y1="-1.45" x2="22.6" y2="-2.4"/>
+<line class="post" x1="24.4" y1="-1.45" x2="24.4" y2="-2.4"/>
+<line class="post" x1="26.2" y1="-1.45" x2="26.2" y2="-2.4"/>
+<line class="post" x1="28" y1="-1.45" x2="28" y2="-2.4"/>
+<line class="post" x1="29.8" y1="-1.45" x2="29.8" y2="-2.4"/>
+<line class="post" x1="31.6" y1="-1.45" x2="31.6" y2="-2.4"/>
+<line class="post" x1="33.4" y1="-1.45" x2="33.4" y2="-2.4"/>
+<rect class="clad" x="0" y="-4.1" width="14" height="2.9"/>
+<rect class="glz" x="0.3" y="-3.85" width="5.8" height="2.65"/>
+<line class="mull" x1="2.23" y1="-1.2" x2="2.23" y2="-3.85"/>
+<line class="mull" x1="4.17" y1="-1.2" x2="4.17" y2="-3.85"/>
+<rect class="glz" x="6.7" y="-3.85" width="3.2" height="2.65"/>
+<line class="mull" x1="7.77" y1="-1.2" x2="7.77" y2="-3.85"/>
+<line class="mull" x1="8.83" y1="-1.2" x2="8.83" y2="-3.85"/>
+<rect class="glz" x="10.5" y="-3.85" width="3.2" height="2.65"/>
+<line class="mull" x1="11.57" y1="-1.2" x2="11.57" y2="-3.85"/>
+<line class="mull" x1="12.63" y1="-1.2" x2="12.63" y2="-3.85"/>
+<polygon class="roof" points="-0.6,-4.1 14.6,-4.1 14,-6.1 0,-6.1"/>
+<rect class="glz" x="14" y="-4.2" width="3.5" height="3"/>
+<line class="mull" x1="15.17" y1="-1.2" x2="15.17" y2="-4.2"/>
+<line class="mull" x1="16.33" y1="-1.2" x2="16.33" y2="-4.2"/>
+<rect class="roofflat" x="13.8" y="-4.45" width="3.9" height="0.25"/>
+<polygon class="glz" points="17.5,-1.2 28,-1.2 28,-4.4 22.75,-9.65 17.5,-4.4"/>
+<line class="mull" x1="19.25" y1="-1.2" x2="19.25" y2="-6.15"/>
+<line class="mull" x1="21" y1="-1.2" x2="21" y2="-7.9"/>
+<line class="mull" x1="22.75" y1="-1.2" x2="22.75" y2="-9.65"/>
+<line class="mull" x1="24.5" y1="-1.2" x2="24.5" y2="-7.9"/>
+<line class="mull" x1="26.25" y1="-1.2" x2="26.25" y2="-6.15"/>
+<line class="mull" x1="17.5" y1="-3.8" x2="28" y2="-3.8"/>
+<polyline class="roofedge" points="16.8,-3.7 22.75,-9.65 28.7,-3.7"/>
+<rect class="chim" x="18.6" y="-10.25" width="0.5" height="5.45"/>
+<rect class="sauna-e" x="31.8" y="-3.7" width="2.2" height="2.5"/>
+<line class="slat" x1="32.04" y1="-1.2" x2="32.04" y2="-3.7"/>
+<line class="slat" x1="32.29" y1="-1.2" x2="32.29" y2="-3.7"/>
+<line class="slat" x1="32.53" y1="-1.2" x2="32.53" y2="-3.7"/>
+<line class="slat" x1="32.78" y1="-1.2" x2="32.78" y2="-3.7"/>
+<line class="slat" x1="33.02" y1="-1.2" x2="33.02" y2="-3.7"/>
+<line class="slat" x1="33.27" y1="-1.2" x2="33.27" y2="-3.7"/>
+<line class="slat" x1="33.51" y1="-1.2" x2="33.51" y2="-3.7"/>
+<line class="slat" x1="33.76" y1="-1.2" x2="33.76" y2="-3.7"/>
+<rect class="spa-e" x="28.8" y="-2.1" width="2.6" height="0.9" rx="0.15"/>
+<rect class="pergola" x="28" y="-3.9" width="3.6" height="0.15"/>
+<text class="ea" x="3.2" y="0.85" text-anchor="middle" >suítes · telhado em duas águas</text>
+<text class="ea" x="15.75" y="0.85" text-anchor="middle" >vidro</text>
+<text class="ea" x="22.75" y="0.85" text-anchor="middle" >empena de vidro</text>
+<text class="ea" x="31.5" y="0.85" text-anchor="middle" >spa · sauna</text>
+<line class="groundline" x1="-3" y1="0" x2="38" y2="0"/>
+</svg><figcaption><b>Fachada da vista</b>, como se vê do gramado abaixo do deck.</figcaption></figure>
+    </div>
+  </div>
+  <h3>O sítio no A3</h3>
+  <ul class="ticks">
+    <li><b>Acesso:</b> entra pela estrada, atravessa o córrego por um bueiro (intervenção de baixo impacto, com autorização do IAT) e sobe em curva pela encosta</li>
+    <li><b>Água:</b> captação acima da cota da casa, perto da nascente, com caixa de 20 m³ e filtro. Chega por gravidade e não depende de energia</li>
+    <li><b>Horta de ~50 m² colada na cozinha</b>, atrás da casa, fora da APP da lateral. <b>Pomar de 13 pés</b> logo abaixo do deck, à vista de quem está na casa</li>
+    <li><b>Caminho do carro:</b> sobe a encosta, contorna a casa pela ponta da suíte master e chega à garagem pelo lado do morro. O carro nunca passa pela frente da casa, e o lado da vista fica só para o deck, o gramado e o pomar</li>
+    <li><b>Três cabanas A-frame de ~25 m² para Airbnb (futuro):</b> na parte de baixo do lote, junto ao caminho do carro. Cabem, mas <b>apertado</b>: ficam a ~37 m uma da outra e a cabana 3 fica a ~43 m da casa, perto do pomar. Com duas, sobra privacidade para todos</li>
+    <li><b>Garagem solar</b> a ~25 m da casa, no lado do morro, girada para o norte verdadeiro e longe da sombra da casa. Da garagem até a porta de entrada é um caminho curto a pé, pelo lado de trás</li>
+    <li><b>Galinheiro para 20 aves</b> morro abaixo, a ~33 m da casa, encostado no pomar. <b>Zona de raízes</b> para o esgoto, também morro abaixo e fora da APP</li>
+    <li><b>Ponto de atenção:</b> o terreno é mais íngreme (~30% no alto) e o pasto é picotado. Sobra menos espaço para crescer depois</li>
+  </ul>
+  <h3>Quanto custa</h3>
+  <div class="tw"><table class="cost"><thead><tr><th></th><th class="num">Padrão bom</th><th class="num">Padrão alto</th></tr></thead><tbody><tr><td>Casa-celeiro em madeira e vidro<span class="sub">234,5 m² × R$ 3,8 mil (bom) a 5,5 mil/m² (alto) · sobre pilares, vidro duplo nas empenas</span></td><td class="num">R$ 891 mil</td><td class="num">R$ 1.290 mil</td></tr><tr><td>Deck elevado em madeira de lei<span class="sub">134 m² × R$ 450–750/m², com estrutura na encosta</span></td><td class="num">R$ 60 mil</td><td class="num">R$ 100 mil</td></tr><tr><td>Hidromassagem externa + sauna a lenha<span class="sub">spa de 6 lugares embutido no deck, aquecimento por bomba de calor</span></td><td class="num">R$ 40 mil</td><td class="num">R$ 80 mil</td></tr><tr><td>Varanda gourmet coberta<span class="sub">36 m², churrasqueira + forno a lenha</span></td><td class="num">R$ 54 mil</td><td class="num">R$ 90 mil</td></tr><tr><td>Garagem 2 carros + galpão (13 × 7 m)<span class="sub">estrutura de madeira, telhado metálico que recebe as placas</span></td><td class="num">R$ 85 mil</td><td class="num">R$ 130 mil</td></tr><tr><td>Energia solar capaz de operar off-grid<span class="sub">14 kWp + 40 kWh de baterias + inversor híbrido 15 kW, instalado</span></td><td class="num">R$ 120 mil</td><td class="num">R$ 175 mil</td></tr><tr><td>Acesso: travessia do córrego + caminho<span class="sub">bueiro + ~200 m de cascalho compactado, rampa concretada no trecho íngreme</span></td><td class="num">R$ 50 mil</td><td class="num">R$ 100 mil</td></tr><tr><td>Água<span class="sub">captação na nascente por gravidade + filtro/UV + caixa de 20 m³</span></td><td class="num">R$ 15 mil</td><td class="num">R$ 35 mil</td></tr><tr><td>Esgoto: fossa + filtro + zona de raízes<span class="sub">fora da APP, morro abaixo da casa</span></td><td class="num">R$ 15 mil</td><td class="num">R$ 35 mil</td></tr><tr><td>Cerca<span class="sub">629 m de arame (R$ 30–50/m) + ~180 m de tela no núcleo</span></td><td class="num">R$ 30 mil</td><td class="num">R$ 50 mil</td></tr><tr><td>Horta, pomar de 13 pés e galinheiro<span class="sub">mudas, canteiros, galinheiro telado p/ 20 aves</span></td><td class="num">R$ 25 mil</td><td class="num">R$ 50 mil</td></tr><tr><td>Projeto, complementares, aprovação e licenças<span class="sub">≈ 5–8% da obra</span></td><td class="num">R$ 69 mil</td><td class="num">R$ 171 mil</td></tr></tbody><tfoot><tr><th>Construção e infraestrutura</th><th class="num">1,45 mi</th><th class="num">2,31 mi</th></tr><tr><td>Terreno + ITBI/escritura/registro (~3,5%)</td><td class="num">0,57 mi</td><td class="num">0,57 mi</td></tr><tr class="total"><th>Total</th><th class="num">2,02 mi</th><th class="num">2,87 mi</th></tr></tfoot></table></div>
+</div></section>
+
+<section id="a4"><div class="wrap">
+  <div class="proj-head">
+    <div>
+      <div class="code">Lote 03-A-04 · A4 · matrícula 64.816</div>
+      <h2>Casa Longa do Alto</h2>
+      <p class="lede">Uma linha de 27 m deitada na curva de nível, no alto do campo aberto.</p>
+      <p>O pasto do A4 é contínuo do córrego até o fundo. Isso permite a forma mais clássica de casa de campo: um volume
+      comprido com todos os cômodos virados para o vale, protegido por um beiral de 2,5 m que funciona como varanda. Sobre a sala,
+      uma empena de vidro cruza o telhado e marca a cabana. O hall de entrada é estreito e envidraçado nas duas pontas,
+      e o vale aparece assim que se abre a porta.</p>
+      <p>A encosta aqui olha para nordeste: é a melhor orientação dos dois lotes, com sol de inverno vindo do norte e o
+      nascer do sol de frente. O declive é menor, e a fundação sai mais barata. Sobra campo para o sítio inteiro e para uma
+      segunda construção no futuro.</p>
+    </div>
+    <div class="facts">
+      <div><div class="k">Área fechada</div><div class="v">243 m²</div></div>
+      <div><div class="k">Deck + spa</div><div class="v">~188 m²</div></div>
+      <div><div class="k">Cota da casa</div><div class="v">~889 m</div></div>
+      <div><div class="k">Declive no ponto</div><div class="v">~25%</div></div>
+      <div><div class="k">Fachada principal</div><div class="v">Nordeste</div></div>
+      <div><div class="k">Água</div><div class="v">Poço artesiano</div></div>
+      <div><div class="k">Lote</div><div class="v">20.114 m²</div></div>
+      <div><div class="k">Preço (tabela out/25)</div><div class="v">R$ 549 mil</div></div>
+    </div>
+  </div>
+  <div class="split">
+    <figure>
+      <svg viewBox="-207.04 -285.86 137.91 313.32" role="img" class="plan" aria-label="Implantação do A4: lote, curvas de nível, córrego com APP e a casa no alto">
+<defs><clipPath id="a4-lots"><polygon class="" points="0,0 -4.63,-5.54 -10.74,-6.66 -15.63,-5.6 -27.29,-0.68 -32.54,-0.16 -37.43,0.87 -42.46,1.16 -46.7,1.03 -56.95,-0.37 -72.79,-2.46 -82.91,-3.44 -91.13,-3.26 -92.63,-235.15 0.94,-203.29" /><polygon class="" points="-91.13,-3.26 -100.37,-2.97 -113.54,-2.62 -115.89,-2.54 -123.22,-2.54 -129.92,-2.87 -137.5,-3.61 -155.74,-6.13 -160.38,-7.13 -167.94,-9.43 -185.04,-13.7 -162.78,-263.86 -152.41,-255.5 -92.63,-235.15" /></clipPath><clipPath id="a4-win"><rect x="-207.04" y="-285.86" width="137.91" height="313.32"/></clipPath><pattern id="a4-hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" class="hatch"/></pattern><pattern id="a4-deck" width="0.6" height="0.6" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0.6" y2="0" class="deckline"/></pattern></defs>
+<defs><marker id="a4-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+<rect x="-207.04" y="-285.86" width="137.91" height="313.32" class="ground"/>
+<g clip-path="url(#a4-win)">
+<path class="ct" d="M-153.75 27.46L-153.04 25.57M-152.63 24.46L-153.04 25.57M-152.63 24.46L-151.41 21.46M-151.41 21.46L-150.06 18.46M-150.06 18.46L-150.04 18.43M-148.47 15.46L-150.04 18.43M-148.47 15.46L-147.04 13.52M-146.1 12.46L-147.04 13.52M-146.1 12.46L-144.04 10.23M-143.34 9.46L-144.04 10.23M-143.34 9.46L-141.04 7.03M-140.51 6.46L-141.04 7.03M-140.51 6.46L-138.04 3.91M-137.62 3.46L-138.04 3.91M-137.62 3.46L-135.04 0.85M-134.66 0.46L-135.04 0.85M-134.66 0.46L-132.04 -2.14M-131.65 -2.54L-132.04 -2.14M-131.65 -2.54L-129.04 -5.08M-128.58 -5.54L-129.04 -5.08M-128.58 -5.54L-126.04 -7.96M-125.44 -8.54L-126.04 -7.96M-125.44 -8.54L-123.04 -11.29M-122.89 -11.54L-123.04 -11.29M-122.89 -11.54L-121.11 -14.54M-121.11 -14.54L-120.04 -16.41M-119.39 -17.54L-120.04 -16.41M-119.39 -17.54L-117.88 -20.54M-117.88 -20.54L-117.77 -23.54M-117.77 -23.54L-118.53 -26.54M-118.53 -26.54L-119.3 -29.54M-120.04 -32.44L-120.07 -32.54M-119.3 -29.54L-120.04 -32.44M-204.44 -35.54L-207.04 -33.97M-120.07 -32.54L-120.84 -35.54M-204.44 -35.54L-204.04 -35.77M-201.04 -37.58L-204.04 -35.77M-199.44 -38.54L-201.04 -37.58M-120.84 -35.54L-121.6 -38.54M-199.44 -38.54L-198.04 -39.38M-195.04 -41.18L-198.04 -39.38M-194.45 -41.54L-195.04 -41.18M-121.6 -38.54L-122.37 -41.54M-194.45 -41.54L-192.04 -42.98M-189.46 -44.54L-192.04 -42.98M-123.04 -44.16L-123.14 -44.54M-122.37 -41.54L-123.04 -44.16M-189.46 -44.54L-189.04 -44.79M-186.04 -46.59L-189.04 -44.79M-184.46 -47.54L-186.04 -46.59M-123.14 -44.54L-123.91 -47.54M-184.46 -47.54L-183.04 -48.39M-180.04 -50.19L-183.04 -48.39M-179.47 -50.54L-180.04 -50.19M-123.91 -47.54L-124.67 -50.54M-179.47 -50.54L-177.04 -52M-174.48 -53.54L-177.04 -52M-124.67 -50.54L-125.44 -53.54M-174.48 -53.54L-174.04 -53.8M-171.04 -55.6L-174.04 -53.8M-169.49 -56.54L-171.04 -55.6M-126.04 -55.89L-126.21 -56.54M-125.44 -53.54L-126.04 -55.89M-169.49 -56.54L-168.04 -57.4M-165.04 -59.21L-168.04 -57.4M-164.49 -59.54L-165.04 -59.21M-126.21 -56.54L-127.26 -59.54M-164.49 -59.54L-162.04 -61.01M-159.5 -62.54L-162.04 -61.01M-132.04 -62.18L-133.08 -62.54M-129.04 -60.89L-132.04 -62.18M-127.26 -59.54L-129.04 -60.89M-159.5 -62.54L-159.04 -62.81M-156.04 -64.38L-159.04 -62.81M-153.04 -64.86L-156.04 -64.38M-150.04 -65.06L-153.04 -64.86M-147.04 -65.1L-150.04 -65.06M-144.04 -64.95L-147.04 -65.1M-141.04 -64.61L-144.04 -64.95M-138.04 -64.04L-141.04 -64.61M-135.04 -63.24L-138.04 -64.04M-133.08 -62.54L-135.04 -63.24"/>
+<path class="ct-major" d="M-115.44 27.46L-114.04 25.58M-113.22 24.46L-114.04 25.58M-113.22 24.46L-111.04 21.61M-110.93 21.46L-111.04 21.61M-110.93 21.46L-108.59 18.46M-108.59 18.46L-108.04 17.77M-106.2 15.46L-108.04 17.77M-106.2 15.46L-105.04 13.97M-103.86 12.46L-105.04 13.97M-103.86 12.46L-102.04 10.06M-101.58 9.46L-102.04 10.06M-101.58 9.46L-99.36 6.46M-99.36 6.46L-99.04 6.02M-97.19 3.46L-99.04 6.02M-97.19 3.46L-96.04 1.82M-95.09 0.46L-96.04 1.82M-95.09 0.46L-93.05 -2.54M-93.05 -2.54L-93.04 -2.54M-91.06 -5.54L-93.04 -2.54M-91.06 -5.54L-90.04 -7.12M-89.13 -8.54L-90.04 -7.12M-89.13 -8.54L-87.27 -11.54M-87.27 -11.54L-87.04 -11.91M-85.85 -14.54L-87.04 -11.91M-85.85 -14.54L-85.03 -17.54M-85.03 -17.54L-84.33 -20.54M-84.33 -20.54L-84.04 -21.82M-83.66 -23.54L-84.04 -21.82M-83.66 -23.54L-83.04 -26.54M-83.04 -26.54L-82.45 -29.54M-82.45 -29.54L-81.91 -32.54M-81.91 -32.54L-81.41 -35.54M-81.41 -35.54L-81.04 -37.88M-80.94 -38.54L-81.04 -37.88M-80.94 -38.54L-80.51 -41.54M-80.51 -41.54L-80.49 -44.54M-81.04 -46.8L-81.24 -47.54M-80.49 -44.54L-81.04 -46.8M-81.24 -47.54L-81.99 -50.54M-81.99 -50.54L-82.72 -53.54M-82.72 -53.54L-83.41 -56.54M-84.04 -59.41L-84.07 -59.54M-83.41 -56.54L-84.04 -59.41M-84.07 -59.54L-84.71 -62.54M-84.71 -62.54L-85.31 -65.54M-85.31 -65.54L-85.87 -68.54M-85.87 -68.54L-86.4 -71.54M-86.4 -71.54L-86.89 -74.54M-87.04 -75.54L-87.35 -77.54M-86.89 -74.54L-87.04 -75.54M-87.35 -77.54L-87.77 -80.54M-87.77 -80.54L-88.95 -83.54M-90.04 -84.62L-92.68 -86.54M-88.95 -83.54L-90.04 -84.62M-96.04 -89.04L-96.68 -89.54M-93.04 -86.8L-96.04 -89.04M-92.68 -86.54L-93.04 -86.8M-99.04 -91.36L-100.52 -92.54M-96.68 -89.54L-99.04 -91.36M-102.04 -93.74L-104.24 -95.54M-100.52 -92.54L-102.04 -93.74M-105.04 -96.19L-107.83 -98.54M-104.24 -95.54L-105.04 -96.19M-111.04 -101.3L-111.31 -101.54M-108.04 -98.72L-111.04 -101.3M-107.83 -98.54L-108.04 -98.72M-198.04 -104.33L-199.17 -104.54M-195.04 -104.2L-198.04 -104.33M-192.04 -104.19L-195.04 -104.2M-189.04 -104.31L-192.04 -104.19M-186.04 -104.53L-189.04 -104.31M-185.97 -104.54L-186.04 -104.53M-114.04 -103.95L-114.68 -104.54M-111.31 -101.54L-114.04 -103.95M-201.04 -105.29L-202.95 -107.54M-199.17 -104.54L-201.04 -105.29M-185.97 -104.54L-183.04 -104.85M-180.04 -105.26L-183.04 -104.85M-177.04 -105.76L-180.04 -105.26M-174.04 -106.34L-177.04 -105.76M-171.04 -107.01L-174.04 -106.34M-168.9 -107.54L-171.04 -107.01M-117.04 -106.67L-117.98 -107.54M-114.68 -104.54L-117.04 -106.67M-204.04 -108.74L-205.42 -110.54M-202.95 -107.54L-204.04 -108.74M-168.9 -107.54L-168.04 -107.74M-165.04 -108.53L-168.04 -107.74M-162.04 -109.38L-165.04 -108.53M-159.04 -110.3L-162.04 -109.38M-158.33 -110.54L-159.04 -110.3M-126.04 -110.5L-126.2 -110.54M-123.04 -109.77L-126.04 -110.5M-120.04 -108.77L-123.04 -109.77M-117.98 -107.54L-120.04 -108.77M-205.42 -110.54L-207.04 -112.53M-158.33 -110.54L-156.04 -111.26M-153.04 -112.27L-156.04 -111.26M-150.04 -113.33L-153.04 -112.27M-149.49 -113.54L-150.04 -113.33M-138.04 -113.07L-140.57 -113.54M-135.04 -112.49L-138.04 -113.07M-132.04 -111.86L-135.04 -112.49M-129.04 -111.2L-132.04 -111.86M-126.2 -110.54L-129.04 -111.2M-149.49 -113.54L-147.04 -114.3M-144.04 -114.14L-147.04 -114.3M-141.04 -113.63L-144.04 -114.14M-140.57 -113.54L-141.04 -113.63"/>
+<path class="ct" d="M-84.66 27.46L-84.04 26.34M-83.02 24.46L-84.04 26.34M-83.02 24.46L-81.21 21.46M-81.21 21.46L-81.04 21.21M-79.27 18.46L-81.04 21.21M-79.27 18.46L-78.04 16.71M-77.18 15.46L-78.04 16.71M-77.18 15.46L-75.04 12.62M-74.93 12.46L-75.04 12.62M-74.93 12.46L-72.56 9.46M-72.56 9.46L-72.04 8.83M-75.04 -104.04L-75.82 -104.54M-72.04 -102.23L-75.04 -104.04M-78.04 -105.96L-80.34 -107.54M-75.82 -104.54L-78.04 -105.96M-84.04 -110.18L-84.51 -110.54M-81.04 -108.01L-84.04 -110.18M-80.34 -107.54L-81.04 -108.01M-87.04 -112.45L-88.39 -113.54M-84.51 -110.54L-87.04 -112.45M-90.04 -114.85L-92.05 -116.54M-88.39 -113.54L-90.04 -114.85M-93.04 -117.36L-95.53 -119.54M-92.05 -116.54L-93.04 -117.36M-99.04 -122.42L-99.2 -122.54M-96.04 -119.98L-99.04 -122.42M-95.53 -119.54L-96.04 -119.98M-102.04 -124.44L-103.73 -125.54M-99.2 -122.54L-102.04 -124.44M-108.04 -128.34L-108.36 -128.54M-105.04 -126.4L-108.04 -128.34M-103.73 -125.54L-105.04 -126.4M-111.04 -130.24L-113.13 -131.54M-108.36 -128.54L-111.04 -130.24M-117.04 -133.95L-118.37 -134.54M-114.04 -132.11L-117.04 -133.95M-113.13 -131.54L-114.04 -132.11M-129.04 -137.47L-129.39 -137.54M-126.04 -136.87L-129.04 -137.47M-123.04 -136.22L-126.04 -136.87M-120.04 -135.42L-123.04 -136.22M-118.37 -134.54L-120.04 -135.42M-147.04 -140.24L-149.01 -140.54M-144.04 -139.85L-147.04 -140.24M-141.04 -139.49L-144.04 -139.85M-138.04 -139.06L-141.04 -139.49M-135.04 -138.57L-138.04 -139.06M-132.04 -138.04L-135.04 -138.57M-129.39 -137.54L-132.04 -138.04M-162.04 -143.26L-163.38 -143.54M-159.04 -142.49L-162.04 -143.26M-156.04 -141.81L-159.04 -142.49M-153.04 -141.22L-156.04 -141.81M-150.04 -140.69L-153.04 -141.22M-149.01 -140.54L-150.04 -140.69M-177.04 -146.06L-178.62 -146.54M-174.04 -145.32L-177.04 -146.06M-171.04 -144.72L-174.04 -145.32M-168.04 -144.26L-171.04 -144.72M-165.04 -143.91L-168.04 -144.26M-163.38 -143.54L-165.04 -143.91M-186.04 -149.19L-186.81 -149.54M-183.04 -147.99L-186.04 -149.19M-180.04 -146.95L-183.04 -147.99M-178.62 -146.54L-180.04 -146.95M-192.04 -152.05L-192.76 -152.54M-189.04 -150.54L-192.04 -152.05M-186.81 -149.54L-189.04 -150.54M-192.76 -152.54L-194.68 -155.54M-195.04 -156.32L-196 -158.54M-194.68 -155.54L-195.04 -156.32M-196 -158.54L-197.37 -161.54M-198.04 -162.92L-198.78 -164.54M-197.37 -161.54L-198.04 -162.92M-198.78 -164.54L-200.21 -167.54M-201.04 -169.2L-201.67 -170.54M-200.21 -167.54L-201.04 -169.2M-201.67 -170.54L-203.16 -173.54M-204.04 -175.25L-204.67 -176.54M-203.16 -173.54L-204.04 -175.25M-204.67 -176.54L-206.2 -179.54M-206.2 -179.54L-207.04 -181.13"/>
+<path class="ct" d="M-72.04 -125.03L-72.83 -125.54M-75.04 -127.1L-77.29 -128.54M-72.83 -125.54L-75.04 -127.1M-81.04 -130.99L-81.82 -131.54M-78.04 -129.03L-81.04 -130.99M-77.29 -128.54L-78.04 -129.03M-84.04 -133.18L-85.91 -134.54M-81.82 -131.54L-84.04 -133.18M-90.04 -137.53L-90.05 -137.54M-87.04 -135.37L-90.04 -137.53M-85.91 -134.54L-87.04 -135.37M-93.04 -139.66L-94.3 -140.54M-90.05 -137.54L-93.04 -139.66M-96.04 -141.75L-98.64 -143.54M-94.3 -140.54L-96.04 -141.75M-102.04 -145.84L-103.1 -146.54M-99.04 -143.81L-102.04 -145.84M-98.64 -143.54L-99.04 -143.81M-105.04 -147.83L-107.66 -149.54M-103.1 -146.54L-105.04 -147.83M-111.04 -151.71L-112.36 -152.54M-108.04 -149.79L-111.04 -151.71M-107.66 -149.54L-108.04 -149.79M-117.04 -155.33L-117.46 -155.54M-114.04 -153.6L-117.04 -155.33M-112.36 -152.54L-114.04 -153.6M-123.04 -158L-124.42 -158.54M-120.04 -156.72L-123.04 -158M-117.46 -155.54L-120.04 -156.72M-132.04 -161.28L-132.9 -161.54M-129.04 -160.28L-132.04 -161.28M-126.04 -159.18L-129.04 -160.28M-124.42 -158.54L-126.04 -159.18M-147.04 -164.14L-148.96 -164.54M-144.04 -163.58L-147.04 -164.14M-141.04 -163.09L-144.04 -163.58M-138.04 -162.66L-141.04 -163.09M-135.04 -162.2L-138.04 -162.66M-132.9 -161.54L-135.04 -162.2M-159.04 -167.01L-160.83 -167.54M-156.04 -166.19L-159.04 -167.01M-153.04 -165.44L-156.04 -166.19M-150.04 -164.76L-153.04 -165.44M-148.96 -164.54L-150.04 -164.76M-168.04 -170.45L-168.17 -170.54M-165.04 -168.9L-168.04 -170.45M-162.04 -167.89L-165.04 -168.9M-160.83 -167.54L-162.04 -167.89M-171.04 -172.68L-172.02 -173.54M-168.17 -170.54L-171.04 -172.68M-174.04 -175.24L-175.38 -176.54M-172.02 -173.54L-174.04 -175.24M-177.04 -178.09L-178.42 -179.54M-175.38 -176.54L-177.04 -178.09M-180.04 -181.19L-181.23 -182.54M-178.42 -179.54L-180.04 -181.19M-183.04 -184.52L-183.89 -185.54M-181.23 -182.54L-183.04 -184.52M-186.04 -188.06L-186.42 -188.54M-183.89 -185.54L-186.04 -188.06M-186.42 -188.54L-188.86 -191.54M-189.04 -191.76L-191.2 -194.54M-188.86 -191.54L-189.04 -191.76M-192.04 -195.6L-193.36 -197.54M-191.2 -194.54L-192.04 -195.6M-193.36 -197.54L-194.78 -200.54M-195.04 -201.1L-196.14 -203.54M-194.78 -200.54L-195.04 -201.1M-196.14 -203.54L-197.53 -206.54M-198.04 -207.64L-198.92 -209.54M-197.53 -206.54L-198.04 -207.64M-198.92 -209.54L-200.33 -212.54M-201.04 -214.03L-201.75 -215.54M-200.33 -212.54L-201.04 -214.03M-201.75 -215.54L-203.18 -218.54M-204.04 -220.31L-204.63 -221.54M-203.18 -218.54L-204.04 -220.31M-204.63 -221.54L-206.09 -224.54M-206.09 -224.54L-207.04 -226.48"/>
+<path class="ct" d="M-72.04 -144L-74.67 -146.54M-75.04 -146.9L-77.85 -149.54M-74.67 -146.54L-75.04 -146.9M-81.04 -152.44L-81.16 -152.54M-78.04 -149.72L-81.04 -152.44M-77.85 -149.54L-78.04 -149.72M-84.04 -155.07L-84.6 -155.54M-81.16 -152.54L-84.04 -155.07M-87.04 -157.6L-88.21 -158.54M-84.6 -155.54L-87.04 -157.6M-90.04 -160.03L-92.01 -161.54M-88.21 -158.54L-90.04 -160.03M-93.04 -162.35L-96.03 -164.54M-92.01 -161.54L-93.04 -162.35M-99.04 -166.66L-100.36 -167.54M-96.04 -164.55L-99.04 -166.66M-96.03 -164.54L-96.04 -164.55M-102.04 -168.66L-105.04 -170.54M-100.36 -167.54L-102.04 -168.66M-108.04 -172.32L-110.26 -173.54M-105.04 -170.54L-108.04 -172.32M-105.04 -170.54L-105.04 -170.54M-114.04 -175.53L-116.17 -176.54M-111.04 -173.98L-114.04 -175.53M-110.26 -173.54L-111.04 -173.98M-123.04 -179.48L-123.19 -179.54M-120.04 -178.28L-123.04 -179.48M-117.04 -176.96L-120.04 -178.28M-116.17 -176.54L-117.04 -176.96M-132.04 -182.46L-132.35 -182.54M-129.04 -181.58L-132.04 -182.46M-126.04 -180.59L-129.04 -181.58M-123.19 -179.54L-126.04 -180.59M-150.04 -185.22L-151.2 -185.54M-147.04 -184.77L-150.04 -185.22M-144.04 -184.54L-147.04 -184.77M-141.04 -184.31L-144.04 -184.54M-138.04 -183.93L-141.04 -184.31M-135.04 -183.25L-138.04 -183.93M-132.35 -182.54L-135.04 -183.25M-159.04 -188.25L-159.65 -188.54M-156.04 -187.03L-159.04 -188.25M-153.04 -186.03L-156.04 -187.03M-151.2 -185.54L-153.04 -186.03M-165.04 -191.25L-165.51 -191.54M-162.04 -189.64L-165.04 -191.25M-159.65 -188.54L-162.04 -189.64M-168.04 -193.05L-170.26 -194.54M-165.51 -191.54L-168.04 -193.05M-174.04 -197.26L-174.39 -197.54M-171.04 -195.06L-174.04 -197.26M-170.26 -194.54L-171.04 -195.06M-177.04 -199.63L-178.09 -200.54M-174.39 -197.54L-177.04 -199.63M-180.04 -202.2L-181.49 -203.54M-178.09 -200.54L-180.04 -202.2M-183.04 -205.79L-183.45 -206.54M-181.49 -203.54L-183.04 -205.79M-183.45 -206.54L-185.08 -209.54M-186.04 -211.26L-186.73 -212.54M-185.08 -209.54L-186.04 -211.26M-186.73 -212.54L-188.39 -215.54M-189.04 -216.7L-190.05 -218.54M-188.39 -215.54L-189.04 -216.7M-190.05 -218.54L-191.72 -221.54M-192.04 -222.12L-193.38 -224.54M-191.72 -221.54L-192.04 -222.12M-195.04 -227.5L-195.06 -227.54M-193.38 -224.54L-195.04 -227.5M-195.06 -227.54L-196.73 -230.54M-198.04 -232.85L-198.42 -233.54M-196.73 -230.54L-198.04 -232.85M-198.42 -233.54L-200.11 -236.54M-201.04 -237.87L-202.36 -239.54M-200.11 -236.54L-201.04 -237.87M-204.04 -241.61L-204.82 -242.54M-202.36 -239.54L-204.04 -241.61M-204.82 -242.54L-207.04 -245.23"/>
+<path class="ct" d="M-72.04 -168.69L-73.74 -170.54M-75.04 -171.98L-76.53 -173.54M-73.74 -170.54L-75.04 -171.98M-78.04 -175.16L-79.44 -176.54M-76.53 -173.54L-78.04 -175.16M-81.04 -177.81L-83.52 -179.54M-79.44 -176.54L-81.04 -177.81M-87.04 -181.99L-87.83 -182.54M-84.04 -179.9L-87.04 -181.99M-83.52 -179.54L-84.04 -179.9M-90.04 -184.08L-92.14 -185.54M-87.83 -182.54L-90.04 -184.08M-96.04 -188.26L-96.45 -188.54M-93.04 -186.17L-96.04 -188.26M-92.14 -185.54L-93.04 -186.17M-99.04 -190.34L-100.76 -191.54M-96.45 -188.54L-99.04 -190.34M-105.04 -194.52L-105.07 -194.54M-102.04 -192.43L-105.04 -194.52M-100.76 -191.54L-102.04 -192.43M-108.04 -196.61L-109.38 -197.54M-105.07 -194.54L-108.04 -196.61M-141.04 -200.33L-142.72 -200.54M-138.04 -200.08L-141.04 -200.33M-135.04 -199.93L-138.04 -200.08M-132.04 -199.9L-135.04 -199.93M-129.04 -199.96L-132.04 -199.9M-126.04 -200.13L-129.04 -199.96M-123.04 -200.38L-126.04 -200.13M-121.64 -200.54L-123.04 -200.38M-111.04 -198.7L-113.69 -200.54M-109.38 -197.54L-111.04 -198.7M-156.04 -203.43L-156.34 -203.54M-153.04 -202.54L-156.04 -203.43M-150.04 -201.79L-153.04 -202.54M-147.04 -201.18L-150.04 -201.79M-144.04 -200.7L-147.04 -201.18M-142.72 -200.54L-144.04 -200.7M-121.64 -200.54L-120.04 -200.71M-117.04 -200.8L-120.04 -200.71M-114.04 -200.66L-117.04 -200.8M-113.69 -200.54L-114.04 -200.66M-162.04 -205.67L-163.66 -206.54M-159.04 -204.45L-162.04 -205.67M-156.34 -203.54L-159.04 -204.45M-168.04 -209.02L-168.84 -209.54M-165.04 -207.26L-168.04 -209.02M-163.66 -206.54L-165.04 -207.26M-171.04 -211.39L-171.98 -212.54M-168.84 -209.54L-171.04 -211.39M-171.98 -212.54L-173.93 -215.54M-174.04 -215.7L-175.87 -218.54M-173.93 -215.54L-174.04 -215.7M-177.04 -220.33L-177.81 -221.54M-175.87 -218.54L-177.04 -220.33M-177.81 -221.54L-179.75 -224.54M-180.04 -224.99L-181.67 -227.54M-179.75 -224.54L-180.04 -224.99M-183.04 -229.66L-183.6 -230.54M-181.67 -227.54L-183.04 -229.66M-183.6 -230.54L-185.52 -233.54M-186.04 -234.35L-187.43 -236.54M-185.52 -233.54L-186.04 -234.35M-189.04 -239.06L-189.34 -239.54M-187.43 -236.54L-189.04 -239.06M-189.34 -239.54L-191.25 -242.54M-192.04 -243.67L-193.42 -245.54M-191.25 -242.54L-192.04 -243.67M-195.04 -247.77L-195.62 -248.54M-193.42 -245.54L-195.04 -247.77M-195.62 -248.54L-197.83 -251.54M-198.04 -251.83L-200.07 -254.54M-197.83 -251.54L-198.04 -251.83M-201.04 -255.85L-202.33 -257.54M-200.07 -254.54L-201.04 -255.85M-204.04 -259.82L-204.6 -260.54M-202.33 -257.54L-204.04 -259.82M-204.6 -260.54L-206.89 -263.54M-206.89 -263.54L-207.04 -263.74"/>
+<path class="ct-major" d="M-72.04 -194.02L-72.63 -194.54M-75.04 -196.65L-76.16 -197.54M-72.63 -194.54L-75.04 -196.65M-78.04 -199.18L-79.9 -200.54M-76.16 -197.54L-78.04 -199.18M-81.04 -201.5L-83.98 -203.54M-79.9 -200.54L-81.04 -201.5M-87.04 -205.67L-88.29 -206.54M-84.04 -203.58L-87.04 -205.67M-83.98 -203.54L-84.04 -203.58M-90.04 -207.76L-92.6 -209.54M-88.29 -206.54L-90.04 -207.76M-129.04 -212.53L-129.22 -212.54M-126.04 -212.48L-129.04 -212.53M-123.04 -212.4L-126.04 -212.48M-120.04 -212.32L-123.04 -212.4M-117.04 -212.25L-120.04 -212.32M-114.04 -212.17L-117.04 -212.25M-111.04 -212.09L-114.04 -212.17M-108.04 -212.01L-111.04 -212.09M-105.04 -211.93L-108.04 -212.01M-102.04 -211.85L-105.04 -211.93M-99.04 -211.76L-102.04 -211.85M-96.04 -211.28L-99.04 -211.76M-93.04 -209.85L-96.04 -211.28M-92.6 -209.54L-93.04 -209.85M-147.04 -214.84L-149.8 -215.54M-144.04 -214.19L-147.04 -214.84M-141.04 -213.65L-144.04 -214.19M-138.04 -213.22L-141.04 -213.65M-135.04 -212.9L-138.04 -213.22M-132.04 -212.67L-135.04 -212.9M-129.22 -212.54L-132.04 -212.67M-156.04 -217.45L-158.49 -218.54M-153.04 -216.46L-156.04 -217.45M-150.04 -215.6L-153.04 -216.46M-149.8 -215.54L-150.04 -215.6M-159.04 -218.91L-161.66 -221.54M-158.49 -218.54L-159.04 -218.91M-162.04 -221.91L-164.48 -224.54M-161.66 -221.54L-162.04 -221.91M-165.04 -225.12L-167.15 -227.54M-164.48 -224.54L-165.04 -225.12M-168.04 -228.53L-169.69 -230.54M-167.15 -227.54L-168.04 -228.53M-171.04 -232.13L-172.15 -233.54M-169.69 -230.54L-171.04 -232.13M-174.04 -235.88L-174.54 -236.54M-172.15 -233.54L-174.04 -235.88M-174.54 -236.54L-176.86 -239.54M-177.04 -239.77L-179.11 -242.54M-176.86 -239.54L-177.04 -239.77M-180.04 -243.76L-181.32 -245.54M-179.11 -242.54L-180.04 -243.76M-183.04 -247.9L-183.48 -248.54M-181.32 -245.54L-183.04 -247.9M-183.48 -248.54L-185.47 -251.54M-186.04 -252.41L-187.46 -254.54M-185.47 -251.54L-186.04 -252.41M-189.04 -256.93L-189.45 -257.54M-187.46 -254.54L-189.04 -256.93M-189.45 -257.54L-191.44 -260.54M-192.04 -261.45L-193.43 -263.54M-191.44 -260.54L-192.04 -261.45M-195.04 -265.97L-195.42 -266.54M-193.43 -263.54L-195.04 -265.97M-195.42 -266.54L-197.41 -269.54M-198.04 -270.49L-199.4 -272.54M-197.41 -269.54L-198.04 -270.49M-201.04 -275.01L-201.41 -275.54M-199.4 -272.54L-201.04 -275.01M-201.41 -275.54L-203.39 -278.54M-204.04 -279.25L-206.91 -281.54M-203.39 -278.54L-204.04 -279.25M-206.91 -281.54L-207.04 -281.63"/>
+<path class="ct" d="M-75.04 -215.2L-75.43 -215.54M-72.04 -212.62L-75.04 -215.2M-78.04 -217.8L-78.88 -218.54M-75.43 -215.54L-78.04 -217.8M-84.04 -221.19L-85.51 -221.54M-81.04 -220.05L-84.04 -221.19M-78.88 -218.54L-81.04 -220.05M-135.04 -224.37L-136.1 -224.54M-132.04 -224.09L-135.04 -224.37M-129.04 -224.01L-132.04 -224.09M-126.04 -223.93L-129.04 -224.01M-123.04 -223.85L-126.04 -223.93M-120.04 -223.77L-123.04 -223.85M-117.04 -223.69L-120.04 -223.77M-114.04 -223.62L-117.04 -223.69M-111.04 -223.54L-114.04 -223.62M-108.04 -223.46L-111.04 -223.54M-105.04 -223.38L-108.04 -223.46M-102.04 -223.3L-105.04 -223.38M-99.04 -223.22L-102.04 -223.3M-96.04 -223.15L-99.04 -223.22M-93.04 -223.03L-96.04 -223.15M-90.04 -222.55L-93.04 -223.03M-87.04 -221.89L-90.04 -222.55M-85.51 -221.54L-87.04 -221.89M-147.04 -227.34L-147.39 -227.54M-144.04 -226.1L-147.04 -227.34M-141.04 -225.38L-144.04 -226.1M-138.04 -224.83L-141.04 -225.38M-136.1 -224.54L-138.04 -224.83M-150.04 -229.11L-152.16 -230.54M-147.39 -227.54L-150.04 -229.11M-156.04 -233.33L-156.3 -233.54M-153.04 -231.12L-156.04 -233.33M-152.16 -230.54L-153.04 -231.12M-159.04 -235.72L-159.97 -236.54M-156.3 -233.54L-159.04 -235.72M-162.04 -238.31L-163.36 -239.54M-159.97 -236.54L-162.04 -238.31M-165.04 -241.08L-166.52 -242.54M-163.36 -239.54L-165.04 -241.08M-168.04 -244.02L-169.5 -245.54M-166.52 -242.54L-168.04 -244.02M-171.04 -247.11L-172.35 -248.54M-169.5 -245.54L-171.04 -247.11M-174.04 -250.35L-175.07 -251.54M-172.35 -248.54L-174.04 -250.35M-177.04 -254.24L-177.24 -254.54M-175.07 -251.54L-177.04 -254.24M-177.24 -254.54L-179.23 -257.54M-180.04 -258.76L-181.22 -260.54M-179.23 -257.54L-180.04 -258.76M-183.04 -263.28L-183.22 -263.54M-181.22 -260.54L-183.04 -263.28M-183.22 -263.54L-185.21 -266.54M-186.04 -267.8L-187.2 -269.54M-185.21 -266.54L-186.04 -267.8M-189.04 -272.32L-189.19 -272.54M-187.2 -269.54L-189.04 -272.32M-189.19 -272.54L-191.18 -275.54M-192.04 -276.84L-193.17 -278.54M-191.18 -275.54L-192.04 -276.84M-195.04 -281.36L-195.16 -281.54M-193.17 -278.54L-195.04 -281.36M-195.16 -281.54L-197.58 -284.54"/>
+<path class="ct" d="M-78.04 -230.36L-78.75 -230.54M-75.04 -229.57L-78.04 -230.36M-72.04 -228.72L-75.04 -229.57M-90.04 -233.07L-92.56 -233.54M-87.04 -232.47L-90.04 -233.07M-84.04 -231.81L-87.04 -232.47M-81.04 -231.11L-84.04 -231.81M-78.75 -230.54L-81.04 -231.11M-135.04 -236.35L-135.98 -236.54M-132.04 -235.85L-135.04 -236.35M-129.04 -235.52L-132.04 -235.85M-126.04 -235.38L-129.04 -235.52M-123.04 -235.3L-126.04 -235.38M-120.04 -235.22L-123.04 -235.3M-117.04 -235.14L-120.04 -235.22M-114.04 -235.06L-117.04 -235.14M-111.04 -234.99L-114.04 -235.06M-108.04 -234.91L-111.04 -234.99M-105.04 -234.83L-108.04 -234.91M-102.04 -234.75L-105.04 -234.83M-99.04 -234.6L-102.04 -234.75M-96.04 -234.14L-99.04 -234.6M-93.04 -233.63L-96.04 -234.14M-92.56 -233.54L-93.04 -233.63M-144.04 -238.99L-145.06 -239.54M-141.04 -237.69L-144.04 -238.99M-138.04 -236.94L-141.04 -237.69M-135.98 -236.54L-138.04 -236.94M-150.04 -242.34L-150.35 -242.54M-147.04 -240.57L-150.04 -242.34M-145.06 -239.54L-147.04 -240.57M-153.04 -244.25L-154.87 -245.54M-150.35 -242.54L-153.04 -244.25M-156.04 -246.34L-158.95 -248.54M-154.87 -245.54L-156.04 -246.34M-162.04 -251.01L-162.66 -251.54M-159.04 -248.61L-162.04 -251.01M-158.95 -248.54L-159.04 -248.61M-165.04 -253.56L-166.11 -254.54M-162.66 -251.54L-165.04 -253.56M-168.04 -256.39L-169.02 -257.54M-166.11 -254.54L-168.04 -256.39M-169.02 -257.54L-171.01 -260.54M-171.04 -260.59L-173 -263.54M-171.01 -260.54L-171.04 -260.59M-174.04 -265.11L-174.99 -266.54M-173 -263.54L-174.04 -265.11M-174.99 -266.54L-176.98 -269.54M-177.04 -269.63L-178.97 -272.54M-176.98 -269.54L-177.04 -269.63M-180.04 -274.15L-180.96 -275.54M-178.97 -272.54L-180.04 -274.15M-180.96 -275.54L-182.95 -278.54M-183.04 -278.67L-184.94 -281.54M-182.95 -278.54L-183.04 -278.67M-186.04 -283.19L-186.94 -284.54M-184.94 -281.54L-186.04 -283.19"/>
+<path class="ct" d="M-81.04 -242.3L-82.16 -242.54M-78.04 -241.6L-81.04 -242.3M-75.04 -240.84L-78.04 -241.6M-72.04 -240.03L-75.04 -240.84M-99.04 -245.48L-99.48 -245.54M-96.04 -245.07L-99.04 -245.48M-93.04 -244.62L-96.04 -245.07M-90.04 -244.11L-93.04 -244.62M-87.04 -243.56L-90.04 -244.11M-84.04 -242.95L-87.04 -243.56M-82.16 -242.54L-84.04 -242.95M-126.04 -248.1L-128.69 -248.54M-123.04 -247.65L-126.04 -248.1M-120.04 -247.26L-123.04 -247.65M-117.04 -246.93L-120.04 -247.26M-114.04 -246.64L-117.04 -246.93M-111.04 -246.47L-114.04 -246.64M-108.04 -246.36L-111.04 -246.47M-105.04 -246.18L-108.04 -246.36M-102.04 -245.85L-105.04 -246.18M-99.48 -245.54L-102.04 -245.85M-141.04 -251.13L-142.63 -251.54M-138.04 -250.4L-141.04 -251.13M-135.04 -249.74L-138.04 -250.4M-132.04 -249.14L-135.04 -249.74M-129.04 -248.6L-132.04 -249.14M-128.69 -248.54L-129.04 -248.6M-150.04 -253.7L-151.52 -254.54M-147.04 -252.73L-150.04 -253.7M-144.04 -251.9L-147.04 -252.73M-142.63 -251.54L-144.04 -251.9M-156.04 -257.28L-156.39 -257.54M-153.04 -255.26L-156.04 -257.28M-151.52 -254.54L-153.04 -255.26M-159.04 -259.44L-160.45 -260.54M-156.39 -257.54L-159.04 -259.44M-162.04 -262.42L-162.78 -263.54M-160.45 -260.54L-162.04 -262.42M-162.78 -263.54L-164.77 -266.54M-165.04 -266.94L-166.77 -269.54M-164.77 -266.54L-165.04 -266.94M-168.04 -271.46L-168.76 -272.54M-166.77 -269.54L-168.04 -271.46M-168.76 -272.54L-170.75 -275.54M-171.04 -275.98L-172.74 -278.54M-170.75 -275.54L-171.04 -275.98M-174.04 -280.51L-174.73 -281.54M-172.74 -278.54L-174.04 -280.51M-174.73 -281.54L-176.72 -284.54"/>
+<path class="ct" d="M-81.04 -254.1L-83.23 -254.54M-78.04 -253.45L-81.04 -254.1M-75.04 -252.75L-78.04 -253.45M-72.04 -251.99L-75.04 -252.75M-105.04 -257.39L-106.18 -257.54M-102.04 -257.06L-105.04 -257.39M-99.04 -256.76L-102.04 -257.06M-96.04 -256.49L-99.04 -256.76M-93.04 -256.19L-96.04 -256.49M-90.04 -255.75L-93.04 -256.19M-87.04 -255.25L-90.04 -255.75M-84.04 -254.7L-87.04 -255.25M-83.23 -254.54L-84.04 -254.7M-126.04 -260.42L-126.7 -260.54M-123.04 -259.9L-126.04 -260.42M-120.04 -259.44L-123.04 -259.9M-117.04 -259.03L-120.04 -259.44M-114.04 -258.64L-117.04 -259.03M-111.04 -258.2L-114.04 -258.64M-108.04 -257.77L-111.04 -258.2M-106.18 -257.54L-108.04 -257.77M-138.04 -262.97L-140.23 -263.54M-135.04 -262.25L-138.04 -262.97M-132.04 -261.59L-135.04 -262.25M-129.04 -260.97L-132.04 -261.59M-126.7 -260.54L-129.04 -260.97M-150.04 -266.4L-150.37 -266.54M-147.04 -265.45L-150.04 -266.4M-144.04 -264.57L-147.04 -265.45M-141.04 -263.75L-144.04 -264.57M-140.23 -263.54L-141.04 -263.75M-153.04 -268.54L-153.9 -269.54M-150.37 -266.54L-153.04 -268.54M-156.04 -271.93L-156.53 -272.54M-153.9 -269.54L-156.04 -271.93M-156.53 -272.54L-159.04 -275.54M-159.04 -275.54L-161.42 -278.54M-159.04 -275.54L-159.04 -275.54M-162.04 -279.3L-163.72 -281.54M-161.42 -278.54L-162.04 -279.3M-165.04 -283.24L-165.97 -284.54M-163.72 -281.54L-165.04 -283.24"/>
+<path class="ct-major" d="M-72.04 -263.52L-72.09 -263.54M-87.04 -266.5L-87.63 -266.54M-84.04 -266.36L-87.04 -266.5M-81.04 -266.22L-84.04 -266.36M-78.04 -265.88L-81.04 -266.22M-75.04 -264.72L-78.04 -265.88M-72.09 -263.54L-75.04 -264.72M-111.04 -269.15L-113.25 -269.54M-108.04 -268.66L-111.04 -269.15M-105.04 -268.22L-108.04 -268.66M-102.04 -267.83L-105.04 -268.22M-99.04 -267.48L-102.04 -267.83M-96.04 -267.17L-99.04 -267.48M-93.04 -266.91L-96.04 -267.17M-90.04 -266.69L-93.04 -266.91M-87.63 -266.54L-90.04 -266.69M-126.04 -272.03L-128.51 -272.54M-123.04 -271.46L-126.04 -272.03M-120.04 -270.87L-123.04 -271.46M-117.04 -270.25L-120.04 -270.87M-114.04 -269.68L-117.04 -270.25M-113.25 -269.54L-114.04 -269.68M-138.04 -274.92L-139.4 -275.54M-135.04 -274.03L-138.04 -274.92M-132.04 -273.31L-135.04 -274.03M-129.04 -272.65L-132.04 -273.31M-128.51 -272.54L-129.04 -272.65M-144.04 -278.42L-144.21 -278.54M-141.04 -276.46L-144.04 -278.42M-139.4 -275.54L-141.04 -276.46M-147.04 -280.57L-148.23 -281.54M-144.21 -278.54L-147.04 -280.57M-150.04 -282.97L-151.83 -284.54M-148.23 -281.54L-150.04 -282.97"/>
+<text class="ctl" x="-77.61" y="16.89" text-anchor="middle" font-size="2.1" >880 m</text>
+<text class="ctl" x="-77.95" y="-148.83" text-anchor="middle" font-size="2.1" >890 m</text>
+<text class="ctl" x="-78.97" y="-199.06" text-anchor="middle" font-size="2.1" >900 m</text>
+<text class="ctl" x="-78.4" y="-229.65" text-anchor="middle" font-size="2.1" >910 m</text>
+<text class="ctl" x="-79.54" y="-252.98" text-anchor="middle" font-size="2.1" >920 m</text>
+</g>
+<g clip-path="url(#a4-lots)">
+<polyline class="appband" points="30,-42 0,-43 -10.74,-44.66 -27.29,-43.68 -37.43,-37.13 -46.7,-41.97 -72.79,-40.46 -91.13,-46.26 -123.22,-40.54 -160.38,-50.13 -185.04,-51.7 -220.04,-50.7" stroke="url(#a4-hatch)"/>
+<polyline class="appband" points="-5.06,-203.29 -8.13,-172.8 -6.62,-142.31 -3.12,-111.81 -3.31,-81.32 -7.12,-50.82 -8,-40" stroke="url(#a4-hatch)"/>
+</g>
+<polyline class="stream" points="30,-42 0,-43 -10.74,-44.66 -27.29,-43.68 -37.43,-37.13 -46.7,-41.97 -72.79,-40.46 -91.13,-46.26 -123.22,-40.54 -160.38,-50.13 -185.04,-51.7 -220.04,-50.7" />
+<polyline class="stream" points="-5.06,-203.29 -8.13,-172.8 -6.62,-142.31 -3.12,-111.81 -3.31,-81.32 -7.12,-50.82 -8,-40" />
+<polyline class="road" points="40,5 0,5 -4.63,-0.54 -10.74,-1.66 -15.63,-0.6 -27.29,4.32 -32.54,4.84 -37.43,5.87 -42.46,6.16 -46.7,6.03 -56.95,4.63 -72.79,2.54 -82.91,1.56 -91.13,1.74 -100.37,2.03 -113.54,2.38 -115.89,2.46 -123.22,2.46 -129.92,2.13 -137.5,1.39 -155.74,-1.13 -160.38,-2.13 -167.94,-4.43 -185.04,-8.7 -230.04,-8.7" />
+<text class="lbl-road" x="-131.13" y="2.44" text-anchor="middle" font-size="2.1" >estrada de saibro</text>
+<polygon class="lot-other" points="0,0 -4.63,-5.54 -10.74,-6.66 -15.63,-5.6 -27.29,-0.68 -32.54,-0.16 -37.43,0.87 -42.46,1.16 -46.7,1.03 -56.95,-0.37 -72.79,-2.46 -82.91,-3.44 -91.13,-3.26 -92.63,-235.15 0.94,-203.29" />
+<polygon class="lot" points="-91.13,-3.26 -100.37,-2.97 -113.54,-2.62 -115.89,-2.54 -123.22,-2.54 -129.92,-2.87 -137.5,-3.61 -155.74,-6.13 -160.38,-7.13 -167.94,-9.43 -185.04,-13.7 -162.78,-263.86 -152.41,-255.5 -92.63,-235.15" />
+<polyline class="access" points="-124.44,-4.8 -126.44,-46.8 -110.44,-89.8 -156.2,-166.76 -150.89,-200.34 -133.5,-209.63" />
+<circle class="culvert" cx="-126.44" cy="-46.8" r="2.2"/>
+<text class="lbl-small" x="-122.94" y="-46" text-anchor="start" font-size="1.9" >travessia</text>
+<text class="lbl-path" x="-156.04" y="-183.55" text-anchor="end" font-size="1.8" >caminho do carro</text>
+<circle class="tree tc" cx="-133.08" cy="-152.97" r="1.5"/>
+<circle class="tree tc" cx="-139" cy="-153.91" r="1.5"/>
+<circle class="tree tc" cx="-127.15" cy="-152.03" r="1.5"/>
+<circle class="tree tc" cx="-121.22" cy="-151.09" r="1.5"/>
+<circle class="tree tt" cx="-134.01" cy="-147.05" r="1.5"/>
+<circle class="tree tt" cx="-128.09" cy="-146.11" r="1.5"/>
+<circle class="tree tt" cx="-122.16" cy="-145.17" r="1.5"/>
+<circle class="tree tt" cx="-156.78" cy="-156.73" r="1.5"/>
+<circle class="tree tt" cx="-151.79" cy="-149.86" r="1.5"/>
+<circle class="tree tt" cx="-134.95" cy="-141.12" r="1.5"/>
+<circle class="tree tn" cx="-129.03" cy="-140.18" r="1.5"/>
+<circle class="tree tn" cx="-123.1" cy="-139.24" r="1.5"/>
+<circle class="tree tn" cx="-157.72" cy="-150.8" r="1.5"/>
+<text class="lbl-small" x="-135.24" y="-135.24" text-anchor="middle" font-size="1.9" >pomar · 13 pés</text>
+<polygon class="garden" points="-114.56,-180.41 -107.64,-179.32 -106.55,-186.23 -113.46,-187.33" />
+<text class="lbl-small" x="-110.55" y="-182.72" text-anchor="middle" font-size="1.9" >horta</text>
+<polygon class="coop-run" points="-113.9,-139.81 -105.01,-138.4 -103.76,-146.3 -112.65,-147.71" />
+<polygon class="coop" points="-112.62,-144.67 -109.66,-144.2 -109.27,-146.67 -112.23,-147.14" />
+<text class="lbl-coop" x="-109.61" y="-136.52" text-anchor="middle" font-size="2" >galinheiro · 20 aves</text>
+<polygon class="wet" points="-147.12,-141.02 -139.22,-139.77 -138.28,-145.7 -146.18,-146.95" />
+<text class="lbl-small" x="-142.7" y="-142.76" text-anchor="middle" font-size="1.6" >zona de raízes</text>
+<polygon class="shed" points="-121.58,-220.87 -132.73,-214.17 -129.12,-208.17 -117.98,-214.87" />
+<line class="pvrow" x1="-120.86" y1="-219.67" x2="-132.01" y2="-212.97"/>
+<line class="pvrow" x1="-120.14" y1="-218.47" x2="-131.28" y2="-211.77"/>
+<line class="pvrow" x1="-119.42" y1="-217.27" x2="-130.56" y2="-210.57"/>
+<line class="pvrow" x1="-118.7" y1="-216.07" x2="-129.84" y2="-209.37"/>
+<polygon class="pv" points="-121.58,-220.87 -132.73,-214.17 -129.12,-208.17 -117.98,-214.87" />
+<text class="lbl-small" x="-125.35" y="-220.12" text-anchor="middle" font-size="1.7" >garagem 2 carros + galpão</text>
+<text class="lbl-sol" x="-125.35" y="-218.12" text-anchor="middle" font-size="1.7" >telhado solar → norte, 30°</text>
+<polygon class="vol-future" points="-169.51,-165.83 -160.62,-164.42 -159.84,-169.36 -168.73,-170.77" />
+<text class="lbl-small" x="-164.68" y="-167" text-anchor="middle" font-size="1.6" >hóspedes / estúdio (fase 2)</text>
+<polygon class="deck-site" points="-143.3,-82.73 -138.36,-81.94 -138.75,-79.47 -143.69,-80.26" fill="url(#a4-deck)"/>
+<polygon class="aframe" points="-143.3,-82.73 -138.36,-81.94 -137.58,-86.88 -142.52,-87.66" />
+<line class="ridge" x1="-140.83" y1="-82.33" x2="-140.05" y2="-87.27"/>
+<line class="spur" x1="-115.72" y1="-75.61" x2="-140.44" y2="-84.8"/>
+<text class="lbl-air" x="-139.74" y="-90.45" text-anchor="middle" font-size="1.8" >cabana 1 · Airbnb</text>
+<polygon class="deck-site" points="-107.3,-122.73 -102.36,-121.94 -102.75,-119.47 -107.69,-120.26" fill="url(#a4-deck)"/>
+<polygon class="aframe" points="-107.3,-122.73 -102.36,-121.94 -101.58,-126.88 -106.52,-127.66" />
+<line class="ridge" x1="-104.83" y1="-122.33" x2="-104.05" y2="-127.27"/>
+<line class="spur" x1="-124.25" y1="-113.02" x2="-104.44" y2="-124.8"/>
+<text class="lbl-air" x="-103.74" y="-130.45" text-anchor="middle" font-size="1.8" >cabana 2 · Airbnb</text>
+<polygon class="deck-site" points="-171.3,-126.73 -166.36,-125.94 -166.75,-123.47 -171.69,-124.26" fill="url(#a4-deck)"/>
+<polygon class="aframe" points="-171.3,-126.73 -166.36,-125.94 -165.58,-130.88 -170.52,-131.66" />
+<line class="ridge" x1="-168.83" y1="-126.33" x2="-168.05" y2="-131.27"/>
+<line class="spur" x1="-142.73" y1="-144.1" x2="-168.44" y2="-128.8"/>
+<text class="lbl-air" x="-167.74" y="-134.45" text-anchor="middle" font-size="1.8" >cabana 3 · Airbnb</text>
+<polygon class="deck-site" points="-144.48,-170.47 -111.89,-165.31 -111.18,-169.75 -143.78,-174.92" fill="url(#a4-deck)"/>
+<polygon class="deck-site" points="-150.41,-171.41 -144.48,-170.47 -143.46,-176.89 -149.39,-177.83" fill="url(#a4-deck)"/>
+<polygon class="gourmet-site" points="-117.11,-170.69 -111.18,-169.75 -110.09,-176.67 -116.01,-177.61" />
+<polygon class="vol" points="-143.78,-174.92 -117.11,-170.69 -115.7,-179.58 -142.37,-183.8" />
+<polygon class="spa" points="-149.72,-171.91 -147.15,-171.5 -146.74,-174.07 -149.31,-174.48" />
+<circle class="fire" cx="-132.97" cy="-160.04" r="1.6"/>
+<circle class="well" cx="-149.49" cy="-189.99" r="1.6"/>
+<text class="lbl-small" x="-146.89" y="-189.39" text-anchor="start" font-size="1.8" >poço</text>
+<text class="lbl-house" x="-129.89" y="-175.46" text-anchor="middle" font-size="2.4" >CASA</text>
+<line class="sunrise" x1="-129.82" y1="-176.75" x2="-148.33" y2="-148.24"/>
+<text class="lbl-sun" x="-149.42" y="-145.96" text-anchor="end" font-size="1.8" >nascer · jun</text>
+<line class="sunrise" x1="-129.82" y1="-176.75" x2="-163.69" y2="-173.79"/>
+<text class="lbl-sun" x="-165.68" y="-173.02" text-anchor="end" font-size="1.8" >nascer · dez</text>
+<line class="sunset" x1="-129.82" y1="-176.75" x2="-95.94" y2="-179.72"/>
+<text class="lbl-sun" x="-93.95" y="-179.29" text-anchor="start" font-size="1.8" >pôr · jun (atrás da serra)</text>
+<line class="sunset" x1="-129.82" y1="-176.75" x2="-111.3" y2="-205.27"/>
+<text class="lbl-sun" x="-110.21" y="-206.35" text-anchor="start" font-size="1.8" >pôr · dez (atrás da serra)</text>
+<line class="north" x1="-201.13" y1="8.32" x2="-194.95" y2="18.61" marker-end="url(#a4-arr)"/>
+<text class="lbl-n" x="-193.41" y="21.98" text-anchor="middle" font-size="2.6" >N</text>
+<line class="scale" x1="-203.04" y1="23.46" x2="-153.04" y2="23.46"/>
+<line class="scale" x1="-203.04" y1="24.46" x2="-203.04" y2="22.46"/>
+<text class="lbl-small" x="-203.04" y="21.86" text-anchor="middle" font-size="1.7" >0 m</text>
+<line class="scale" x1="-178.04" y1="24.46" x2="-178.04" y2="22.46"/>
+<text class="lbl-small" x="-178.04" y="21.86" text-anchor="middle" font-size="1.7" >25 m</text>
+<line class="scale" x1="-153.04" y1="24.46" x2="-153.04" y2="22.46"/>
+<text class="lbl-small" x="-153.04" y="21.86" text-anchor="middle" font-size="1.7" >50 m</text>
+</svg>
+      <figcaption><b>Implantação do A4.</b> Contorno real do KML (vértices DUE, 20.114 m²).
+      A lateral leste fecha uns 25 m para dentro no fundo em relação ao paralelogramo que eu tinha suposto, e nada do projeto precisou mudar de lugar. Curvas de nível de 5 em 5 m; faixa hachurada é a APP estimada do córrego. A mata fora do amarelo ainda não está no desenho.</figcaption>
+      <div class="legend"><span><i style="background:var(--wood)"></i>casa</span><span><i style="background:var(--app);opacity:.6"></i>APP (30 m)</span>
+      <span><i style="background:var(--water)"></i>córrego</span><span><i style="background:#E0B43A"></i>galinheiro</span><span><i style="background:#6B4A8A;opacity:.7"></i>cabanas Airbnb (futuro)</span><span><i style="background:#D9A21B"></i>nascer do sol</span>
+      <span><i style="background:var(--warn)"></i>pôr do sol (escondido)</span>
+      <span><i style="background:#1F3A5A;opacity:.7"></i>telhado solar</span><span><i style="background:#C46A3A"></i>frutas de clima frio</span>
+      <span><i style="background:#D9A21B"></i>subtropicais (cítricas, abacate)</span><span><i style="background:var(--moss)"></i>nativas</span></div>
+    </figure>
+    <div>
+      <figure><svg viewBox="-8 -11.5 43 18.5" role="img" class="floor" aria-label="Planta baixa da Casa Longa do Alto: suítes à esquerda, social à direita, deck e spa na frente da vista">
+<defs><marker id="a4p-ea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+<defs><pattern id="a4p-deck" width="0.5" height="0.5" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0.5" y2="0" class="deckline"/></pattern></defs>
+<polygon class="deck" points="0,4.5 33,4.5 33,0 0,0" fill="url(#a4p-deck)"/>
+<polygon class="deck" points="-6,4.5 0,4.5 0,-2 -6,-2" fill="url(#a4p-deck)"/>
+<polygon class="gourmet" points="27,0 33,0 33,-7 27,-7" />
+<text class="rn" x="30" y="-3.7" text-anchor="middle" >Varanda gourmet</text>
+<text class="ra" x="30" y="-2.9" text-anchor="middle" >42 m² · churrasqueira + forno</text>
+<line class="beiral" x1="0" y1="2.5" x2="27" y2="2.5"/>
+<text class="ra" x="0.4" y="3.1" text-anchor="start" >linha do beiral · 2,5 m</text>
+<polygon class="room" points="0,0 6.4,0 6.4,-4.6 0,-4.6" />
+<polygon class="room" points="0,-4.6 3.2,-4.6 3.2,-9 0,-9" />
+<polygon class="room" points="3.2,-4.6 6.4,-4.6 6.4,-9 3.2,-9" />
+<polygon class="room" points="6.4,0 10.2,0 10.2,-4.6 6.4,-4.6" />
+<polygon class="room" points="6.4,-4.6 10.2,-4.6 10.2,-7.6 6.4,-7.6" />
+<polygon class="room" points="10.2,0 14,0 14,-4.6 10.2,-4.6" />
+<polygon class="room" points="10.2,-4.6 14,-4.6 14,-7.6 10.2,-7.6" />
+<polygon class="room" points="6.4,-7.6 14,-7.6 14,-9 6.4,-9" />
+<polygon class="room" points="14,0 16,0 16,-9 14,-9" />
+<polygon class="room" points="16,0 22,0 22,-6 16,-6" />
+<polygon class="room" points="22,0 27,0 27,-4.5 22,-4.5" />
+<polygon class="room" points="22,-4.5 27,-4.5 27,-9 22,-9" />
+<polygon class="room" points="16,-6 19.5,-6 19.5,-9 16,-9" />
+<polygon class="room" points="19.5,-6 22,-6 22,-9 19.5,-9" />
+<polygon class="wall" points="0,0 27,0 27,-9 0,-9" />
+<line class="glassline" x1="0.3" y1="0" x2="27" y2="0"/>
+<line class="glassline" x1="14" y1="-9" x2="16" y2="-9"/>
+<line class="glassline" x1="27" y1="0" x2="27" y2="-3"/>
+<polygon class="furn" points="2.3,-2.4 4.1,-2.4 4.1,-4.5 2.3,-4.5" />
+<polygon class="furn2" points="2.3,-4.05 4.1,-4.05 4.1,-4.5 2.3,-4.5" />
+<polygon class="furn" points="7.5,-2.5 9.1,-2.5 9.1,-4.5 7.5,-4.5" />
+<polygon class="furn2" points="7.5,-4.05 9.1,-4.05 9.1,-4.5 7.5,-4.5" />
+<polygon class="furn" points="11.3,-2.5 12.9,-2.5 12.9,-4.5 11.3,-4.5" />
+<polygon class="furn2" points="11.3,-4.05 12.9,-4.05 12.9,-4.5 11.3,-4.5" />
+<rect class="tubin" x="0.5" y="-1.2" width="1.6" height="0.8" rx="0.4"/>
+<polygon class="furn" points="17.2,-2.4 20.8,-2.4 20.8,-3.3 17.2,-3.3" />
+<polygon class="furn" points="23,-5.6 26,-5.6 26,-6.4 23,-6.4" />
+<polygon class="furn" points="22,-8.4 27,-8.4 27,-9 22,-9" />
+<polygon class="furn2" points="18.3,-1 19.7,-1 19.7,-1.7 18.3,-1.7" />
+<rect class="furn" x="23.1" y="-2.1" width="2.8" height="1.2" rx="0.5"/>
+<polygon class="firein" points="16.4,-4.6 17.4,-4.6 17.4,-5.6 16.4,-5.6" />
+<text class="rn" x="3.2" y="-0.8" text-anchor="middle" >Suíte master</text>
+<text class="ra" x="3.2" y="-0.1" text-anchor="middle" >29.4 m²</text>
+<text class="rn" x="1.6" y="-7.05" text-anchor="middle" >Banho</text>
+<text class="ra" x="1.6" y="-6.35" text-anchor="middle" >14.1 m²</text>
+<text class="rn" x="4.8" y="-7.05" text-anchor="middle" >Closet</text>
+<text class="ra" x="4.8" y="-6.35" text-anchor="middle" >14.1 m²</text>
+<text class="rn" x="8.3" y="-0.8" text-anchor="middle" >Suíte 2</text>
+<text class="ra" x="8.3" y="-0.1" text-anchor="middle" >17.5 m²</text>
+<text class="rn-s" x="8.3" y="-6.35" text-anchor="middle" >Banho</text>
+<text class="ra" x="8.3" y="-5.65" text-anchor="middle" >11.4 m²</text>
+<text class="rn" x="12.1" y="-0.8" text-anchor="middle" >Suíte 3</text>
+<text class="ra" x="12.1" y="-0.1" text-anchor="middle" >17.5 m²</text>
+<text class="rn-s" x="12.1" y="-6.35" text-anchor="middle" >Banho</text>
+<text class="ra" x="12.1" y="-5.65" text-anchor="middle" >11.4 m²</text>
+<text class="ra" x="10.2" y="-8.15" text-anchor="middle" >Circulação</text>
+<text class="rn" x="15" y="-4.75" text-anchor="middle" >Hall</text>
+<text class="ra" x="15" y="-4.05" text-anchor="middle" >18 m²</text>
+<text class="rn" x="19" y="-0.8" text-anchor="middle" >Estar · lareira</text>
+<text class="ra" x="19" y="-0.1" text-anchor="middle" >36 m²</text>
+<text class="rn" x="24.5" y="-0.8" text-anchor="middle" >Jantar</text>
+<text class="ra" x="24.5" y="-0.1" text-anchor="middle" >22.5 m²</text>
+<text class="rn" x="24.5" y="-7" text-anchor="middle" >Cozinha · ilha</text>
+<text class="ra" x="24.5" y="-6.3" text-anchor="middle" >22.5 m²</text>
+<text class="rn-s" x="17.75" y="-7.75" text-anchor="middle" >Estúdio</text>
+<text class="ra" x="17.75" y="-7.05" text-anchor="middle" >10.5 m²</text>
+<text class="rn-s" x="20.75" y="-7.75" text-anchor="middle" >Lavabo · lavand.</text>
+<text class="ra" x="20.75" y="-7.05" text-anchor="middle" >7.5 m²</text>
+<rect class="spa" x="-5.4" y="1.3" width="2.6" height="2.6" rx="0.6"/>
+<text class="rn-s" x="-4.1" y="2.75" text-anchor="middle" >hidro</text>
+<polygon class="sauna" points="-6,0.4 -3.6,0.4 -3.6,-2 -6,-2" />
+<text class="rn-s" x="-4.8" y="-0.65" text-anchor="middle" >sauna</text>
+<line class="entry" x1="15" y1="-11" x2="15" y2="-9.2" marker-end="url(#a4p-ea)"/>
+<text class="ra" x="15.4" y="-10.6" text-anchor="start" >entrada</text>
+<text class="view" x="13.5" y="6.3" text-anchor="middle" >▼  VISTA DO VALE · NASCER DO SOL  ▼</text>
+<text class="ra" x="13.5" y="-10.2" text-anchor="middle" >morro acima · mata</text>
+<line class="scale" x1="-7" y1="-10.5" x2="-2" y2="-10.5"/>
+<text class="ra" x="-4.5" y="-10.9" text-anchor="middle" >5 m</text>
+</svg><figcaption><b>Planta baixa.</b> Suítes à esquerda, hall no meio, social à direita, spa na ponta da
+      suíte master e gourmet na ponta da cozinha. O tracejado marca a linha do beiral.</figcaption></figure>
+      <figure><svg viewBox="-10 -13 47 14.2" role="img" class="elev" aria-label="Fachada da vista da Casa Longa do Alto">
+<rect class="sky" x="-10" y="-13" width="47" height="13"/>
+<line class="trunk" x1="-8" y1="0" x2="-8" y2="-10.5"/><path class="crown" d="M-12.41 -5.78 Q-8 -7.04 -3.59 -5.78 Q-8 -6.3 -12.41 -5.78Z"/><path class="crown" d="M-11.57 -7.14 Q-8 -8.4 -4.43 -7.14 Q-8 -7.67 -11.57 -7.14Z"/><path class="crown" d="M-10.73 -8.51 Q-8 -9.77 -5.27 -8.51 Q-8 -9.03 -10.73 -8.51Z"/><path class="crown" d="M-9.89 -9.87 Q-8 -11.13 -6.11 -9.87 Q-8 -10.4 -9.89 -9.87Z"/>
+<line class="trunk" x1="-5" y1="0" x2="-5" y2="-8"/><path class="crown" d="M-8.36 -4.4 Q-5 -5.36 -1.64 -4.4 Q-5 -4.8 -8.36 -4.4Z"/><path class="crown" d="M-7.72 -5.44 Q-5 -6.4 -2.28 -5.44 Q-5 -5.84 -7.72 -5.44Z"/><path class="crown" d="M-7.08 -6.48 Q-5 -7.44 -2.92 -6.48 Q-5 -6.88 -7.08 -6.48Z"/><path class="crown" d="M-6.44 -7.52 Q-5 -8.48 -3.56 -7.52 Q-5 -7.92 -6.44 -7.52Z"/>
+<line class="trunk" x1="34" y1="0" x2="34" y2="-11"/><path class="crown" d="M29.38 -6.05 Q34 -7.37 38.62 -6.05 Q34 -6.6 29.38 -6.05Z"/><path class="crown" d="M30.26 -7.48 Q34 -8.8 37.74 -7.48 Q34 -8.03 30.26 -7.48Z"/><path class="crown" d="M31.14 -8.91 Q34 -10.23 36.86 -8.91 Q34 -9.46 31.14 -8.91Z"/><path class="crown" d="M32.02 -10.34 Q34 -11.66 35.98 -10.34 Q34 -10.89 32.02 -10.34Z"/>
+<line class="trunk" x1="30.5" y1="0" x2="30.5" y2="-9"/><path class="crown" d="M26.72 -4.95 Q30.5 -6.03 34.28 -4.95 Q30.5 -5.4 26.72 -4.95Z"/><path class="crown" d="M27.44 -6.12 Q30.5 -7.2 33.56 -6.12 Q30.5 -6.57 27.44 -6.12Z"/><path class="crown" d="M28.16 -7.29 Q30.5 -8.37 32.84 -7.29 Q30.5 -7.74 28.16 -7.29Z"/><path class="crown" d="M28.88 -8.46 Q30.5 -9.54 32.12 -8.46 Q30.5 -8.91 28.88 -8.46Z"/>
+<rect class="earth" x="-10" y="0" width="47" height="1.2"/>
+<rect class="pilot" x="-5.7" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="-3.3" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="-0.9" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="1.5" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="3.9" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="6.3" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="8.7" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="11.1" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="13.5" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="15.9" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="18.3" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="20.7" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="23.1" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="25.5" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="27.9" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="30.3" y="-1.2" width="0.22" height="1.2"/>
+<rect class="pilot" x="32.7" y="-1.2" width="0.22" height="1.2"/>
+<rect class="deckedge" x="-6" y="-1.45" width="39" height="0.25"/>
+<line class="cable" x1="-6" y1="-1.67" x2="33" y2="-1.67"/>
+<line class="cable" x1="-6" y1="-1.89" x2="33" y2="-1.89"/>
+<line class="cable" x1="-6" y1="-2.11" x2="33" y2="-2.11"/>
+<line class="cable" x1="-6" y1="-2.33" x2="33" y2="-2.33"/>
+<line class="post" x1="-6" y1="-1.45" x2="-6" y2="-2.4"/>
+<line class="post" x1="-4.2" y1="-1.45" x2="-4.2" y2="-2.4"/>
+<line class="post" x1="-2.4" y1="-1.45" x2="-2.4" y2="-2.4"/>
+<line class="post" x1="-0.6" y1="-1.45" x2="-0.6" y2="-2.4"/>
+<line class="post" x1="1.2" y1="-1.45" x2="1.2" y2="-2.4"/>
+<line class="post" x1="3" y1="-1.45" x2="3" y2="-2.4"/>
+<line class="post" x1="4.8" y1="-1.45" x2="4.8" y2="-2.4"/>
+<line class="post" x1="6.6" y1="-1.45" x2="6.6" y2="-2.4"/>
+<line class="post" x1="8.4" y1="-1.45" x2="8.4" y2="-2.4"/>
+<line class="post" x1="10.2" y1="-1.45" x2="10.2" y2="-2.4"/>
+<line class="post" x1="12" y1="-1.45" x2="12" y2="-2.4"/>
+<line class="post" x1="13.8" y1="-1.45" x2="13.8" y2="-2.4"/>
+<line class="post" x1="15.6" y1="-1.45" x2="15.6" y2="-2.4"/>
+<line class="post" x1="17.4" y1="-1.45" x2="17.4" y2="-2.4"/>
+<line class="post" x1="19.2" y1="-1.45" x2="19.2" y2="-2.4"/>
+<line class="post" x1="21" y1="-1.45" x2="21" y2="-2.4"/>
+<line class="post" x1="22.8" y1="-1.45" x2="22.8" y2="-2.4"/>
+<line class="post" x1="24.6" y1="-1.45" x2="24.6" y2="-2.4"/>
+<line class="post" x1="26.4" y1="-1.45" x2="26.4" y2="-2.4"/>
+<line class="post" x1="28.2" y1="-1.45" x2="28.2" y2="-2.4"/>
+<line class="post" x1="30" y1="-1.45" x2="30" y2="-2.4"/>
+<line class="post" x1="31.8" y1="-1.45" x2="31.8" y2="-2.4"/>
+<rect class="clad" x="0" y="-4.2" width="27" height="3"/>
+<rect class="glz" x="0.3" y="-3.95" width="5.8" height="2.75"/>
+<line class="mull" x1="2.23" y1="-1.2" x2="2.23" y2="-3.95"/>
+<line class="mull" x1="4.17" y1="-1.2" x2="4.17" y2="-3.95"/>
+<rect class="glz" x="6.7" y="-3.95" width="3.2" height="2.75"/>
+<line class="mull" x1="7.77" y1="-1.2" x2="7.77" y2="-3.95"/>
+<line class="mull" x1="8.83" y1="-1.2" x2="8.83" y2="-3.95"/>
+<rect class="glz" x="10.5" y="-3.95" width="3.2" height="2.75"/>
+<line class="mull" x1="11.57" y1="-1.2" x2="11.57" y2="-3.95"/>
+<line class="mull" x1="12.63" y1="-1.2" x2="12.63" y2="-3.95"/>
+<rect class="glz" x="14.1" y="-3.95" width="1.8" height="2.75"/>
+<line class="mull" x1="14.7" y1="-1.2" x2="14.7" y2="-3.95"/>
+<line class="mull" x1="15.3" y1="-1.2" x2="15.3" y2="-3.95"/>
+<polygon class="roof" points="-0.8,-4.2 27.8,-4.2 27,-6.4 0,-6.4"/>
+<rect class="fascia" x="-0.8" y="-4.5" width="28.6" height="0.3"/>
+<polygon class="glz" points="16,-1.2 27,-1.2 27,-4.5 21.5,-10 16,-4.5"/>
+<line class="mull" x1="17.83" y1="-1.2" x2="17.83" y2="-6.33"/>
+<line class="mull" x1="19.67" y1="-1.2" x2="19.67" y2="-8.17"/>
+<line class="mull" x1="21.5" y1="-1.2" x2="21.5" y2="-10"/>
+<line class="mull" x1="23.33" y1="-1.2" x2="23.33" y2="-8.17"/>
+<line class="mull" x1="25.17" y1="-1.2" x2="25.17" y2="-6.33"/>
+<line class="mull" x1="16" y1="-3.8" x2="27" y2="-3.8"/>
+<polyline class="roofedge" points="15.3,-3.8 21.5,-10 27.7,-3.8"/>
+<rect class="chim" x="16.9" y="-10.6" width="0.5" height="5.6"/>
+<rect class="sauna-e" x="-6" y="-3.7" width="2.4" height="2.5"/>
+<line class="slat" x1="-5.73" y1="-1.2" x2="-5.73" y2="-3.7"/>
+<line class="slat" x1="-5.47" y1="-1.2" x2="-5.47" y2="-3.7"/>
+<line class="slat" x1="-5.2" y1="-1.2" x2="-5.2" y2="-3.7"/>
+<line class="slat" x1="-4.93" y1="-1.2" x2="-4.93" y2="-3.7"/>
+<line class="slat" x1="-4.67" y1="-1.2" x2="-4.67" y2="-3.7"/>
+<line class="slat" x1="-4.4" y1="-1.2" x2="-4.4" y2="-3.7"/>
+<line class="slat" x1="-4.13" y1="-1.2" x2="-4.13" y2="-3.7"/>
+<line class="slat" x1="-3.87" y1="-1.2" x2="-3.87" y2="-3.7"/>
+<rect class="spa-e" x="-3.2" y="-2.1" width="2.6" height="0.9" rx="0.15"/>
+<rect class="pilot" x="27.2" y="-4.1" width="0.12" height="2.9"/>
+<rect class="pilot" x="28.15" y="-4.1" width="0.12" height="2.9"/>
+<rect class="pilot" x="29.1" y="-4.1" width="0.12" height="2.9"/>
+<rect class="pilot" x="30.05" y="-4.1" width="0.12" height="2.9"/>
+<rect class="pilot" x="31" y="-4.1" width="0.12" height="2.9"/>
+<rect class="pilot" x="31.95" y="-4.1" width="0.12" height="2.9"/>
+<rect class="pilot" x="32.9" y="-4.1" width="0.12" height="2.9"/>
+<rect class="pergola" x="27" y="-4.2" width="6.2" height="0.18"/>
+<text class="ea" x="7" y="0.85" text-anchor="middle" >suítes sob beiral de 2,5 m</text>
+<text class="ea" x="21.5" y="0.85" text-anchor="middle" >empena de vidro</text>
+<text class="ea" x="30" y="0.85" text-anchor="middle" >gourmet</text>
+<text class="ea" x="-3.6" y="0.85" text-anchor="middle" >spa · sauna</text>
+<line class="groundline" x1="-10" y1="0" x2="37" y2="0"/>
+</svg><figcaption><b>Fachada da vista</b>, como se vê do gramado abaixo do deck.</figcaption></figure>
+    </div>
+  </div>
+  <h3>O sítio no A4</h3>
+  <ul class="ticks">
+    <li><b>Acesso:</b> atravessa o córrego e sobe por uma rampa mais suave que a do A3</li>
+    <li><b>Água:</b> poço artesiano perto da garagem. Vale perguntar aos vizinhos a profundidade e a vazão dos poços deles antes de orçar</li>
+    <li><b>Horta de ~50 m²</b> colada na cozinha e na varanda gourmet. <b>Pomar de 13 pés</b> logo abaixo do deck, à vista de quem está na casa</li>
+    <li><b>Lugar reservado para a casa de hóspedes ou estúdio (fase 2)</b>, ao lado da suíte master. Uma segunda construção, sem mexer na casa</li>
+    <li><b>Caminho do carro:</b> sobe a encosta, contorna a casa pela ponta da suíte master (entre o spa e a casa de hóspedes) e chega à garagem pelo lado do morro. A frente da casa fica livre de carro</li>
+    <li><b>Três cabanas A-frame de ~25 m² para Airbnb (futuro):</b> espalhadas pela parte baixa do campo, a 55–90 m da casa e a mais de 50 m umas das outras. Cabem com folga, e o hóspede não passa pela frente da casa</li>
+    <li><b>Garagem solar</b> a ~28 m da casa, atrás dela, girada para o norte verdadeiro e fora da sombra da casa</li>
+    <li><b>Galinheiro para 20 aves</b> a ~39 m da casa, na ponta oposta à suíte master, encostado no pomar. <b>Zona de raízes</b> morro abaixo e fora da APP</li>
+  </ul>
+  <h3>Quanto custa</h3>
+  <div class="tw"><table class="cost"><thead><tr><th></th><th class="num">Padrão bom</th><th class="num">Padrão alto</th></tr></thead><tbody><tr><td>Casa-celeiro em madeira e vidro<span class="sub">243 m² × R$ 3,8 mil (bom) a 5,5 mil/m² (alto) · sobre pilares, vidro duplo nas empenas</span></td><td class="num">R$ 923 mil</td><td class="num">R$ 1.336 mil</td></tr><tr><td>Deck elevado em madeira de lei<span class="sub">188 m² × R$ 450–750/m², com estrutura na encosta</span></td><td class="num">R$ 84 mil</td><td class="num">R$ 141 mil</td></tr><tr><td>Hidromassagem externa + sauna a lenha<span class="sub">spa de 6 lugares embutido no deck, aquecimento por bomba de calor</span></td><td class="num">R$ 40 mil</td><td class="num">R$ 80 mil</td></tr><tr><td>Varanda gourmet coberta<span class="sub">42 m², churrasqueira + forno a lenha</span></td><td class="num">R$ 63 mil</td><td class="num">R$ 105 mil</td></tr><tr><td>Garagem 2 carros + galpão (13 × 7 m)<span class="sub">estrutura de madeira, telhado metálico que recebe as placas</span></td><td class="num">R$ 85 mil</td><td class="num">R$ 130 mil</td></tr><tr><td>Energia solar capaz de operar off-grid<span class="sub">14 kWp + 40 kWh de baterias + inversor híbrido 15 kW, instalado</span></td><td class="num">R$ 120 mil</td><td class="num">R$ 175 mil</td></tr><tr><td>Acesso: travessia do córrego + caminho<span class="sub">bueiro + ~210 m de cascalho compactado, rampa mais suave</span></td><td class="num">R$ 40 mil</td><td class="num">R$ 80 mil</td></tr><tr><td>Água<span class="sub">poço artesiano + bomba + tratamento + caixa (depende da profundidade)</span></td><td class="num">R$ 30 mil</td><td class="num">R$ 80 mil</td></tr><tr><td>Esgoto: fossa + filtro + zona de raízes<span class="sub">fora da APP, morro abaixo da casa</span></td><td class="num">R$ 15 mil</td><td class="num">R$ 35 mil</td></tr><tr><td>Cerca<span class="sub">637 m de arame (R$ 30–50/m) + ~250 m de tela no núcleo</span></td><td class="num">R$ 35 mil</td><td class="num">R$ 57 mil</td></tr><tr><td>Horta, pomar de 13 pés e galinheiro<span class="sub">mudas, canteiros, galinheiro telado p/ 20 aves</span></td><td class="num">R$ 25 mil</td><td class="num">R$ 50 mil</td></tr><tr><td>Projeto, complementares, aprovação e licenças<span class="sub">≈ 5–8% da obra</span></td><td class="num">R$ 73 mil</td><td class="num">R$ 182 mil</td></tr></tbody><tfoot><tr><th>Construção e infraestrutura</th><th class="num">1,53 mi</th><th class="num">2,45 mi</th></tr><tr><td>Terreno + ITBI/escritura/registro (~3,5%)</td><td class="num">0,57 mi</td><td class="num">0,57 mi</td></tr><tr class="total"><th>Total</th><th class="num">2,10 mi</th><th class="num">3,02 mi</th></tr></tfoot></table></div>
+</div></section>
+
+
+<section id="energia"><div class="wrap">
+  <div class="eyebrow">04 · Energia</div>
+  <h2>Solar que segura a casa sozinha</h2>
+  <p>O sistema é <b>híbrido</b>: fica ligado à Copel no dia a dia, manda o excedente do verão para a rede como crédito
+  e, se a rede cair ou se vocês quiserem, <b>opera off-grid</b> com as baterias. Ele foi dimensionado pelo pior mês do ano,
+  junho, que tem o sol mais baixo, mais nuvem e o maior consumo de aquecimento.</p>
+  <div class="grid4">
+    <div class="card wood"><div class="k">Placas</div><div class="v">14 kWp</div><p>~24 placas de 590 W, ~62 m² de painel</p></div>
+    <div class="card water"><div class="k">Baterias</div><div class="v">40 kWh</div><p>Lítio (LiFePO4), no galpão, fora da casa</p></div>
+    <div class="card good"><div class="k">Inversor</div><div class="v">Híbrido 15 kW</div><p>Rede, baterias e gerador no mesmo equipamento</p></div>
+    <div class="card"><div class="k">Produção em junho</div><div class="v">~35 kWh/dia</div><p>~55 kWh/dia no verão; o excedente vira crédito na Copel</p></div>
+  </div>
+  <div class="split">
+    <div>
+      <h3>Onde e como as placas ficam</h3>
+      <ul class="ticks">
+        <li><b>No telhado da garagem, não no da casa.</b> As casas estão giradas para o vale (leste e nordeste), e o melhor para placa no hemisfério sul é o <b>norte verdadeiro</b>. A garagem é girada só para isso: um telhado de uma água, inteiro para o norte</li>
+        <li><b>Inclinação de 30°.</b> A inclinação que maximiza o ano em Purunã fica perto da latitude (~25°). Inclinar um pouco mais favorece o inverno, que é o mês que decide o off-grid</li>
+        <li><b>Longe da sombra da casa.</b> O bloco fica ~25 m atrás da casa, no lado do morro. No inverno o sol vem do norte, então a casa, mais abaixo, nunca fica entre o sol e as placas</li>
+        <li><b>A serra corta o fim da tarde.</b> As placas perdem ~1h30 de sol no fim do dia, uns 10% da produção. Por isso o sistema tem ~15% de folga</li>
+        <li><b>Baterias no galpão</b>, ventiladas e a poucos metros das placas: cabo curto, menos perda, e nenhum banco de baterias dentro de casa</li>
+      </ul>
+    </div>
+    <figure>
+      <svg viewBox="0 0 520 300" role="img" class="flow" aria-label="Placas alimentam o inversor híbrido, que abastece a casa, carrega as baterias e troca energia com a Copel">
+        <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+        <rect x="20" y="20" width="150" height="60" rx="6" class="hot"/><text x="95" y="46" text-anchor="middle" class="t">Placas · 14 kWp</text><text x="95" y="66" text-anchor="middle" class="s">telhado da garagem, N 30°</text>
+        <rect x="185" y="120" width="150" height="60" rx="6"/><text x="260" y="146" text-anchor="middle" class="t">Inversor híbrido</text><text x="260" y="166" text-anchor="middle" class="s">15 kW</text>
+        <rect x="350" y="20" width="150" height="60" rx="6"/><text x="425" y="46" text-anchor="middle" class="t">Casa</text><text x="425" y="66" text-anchor="middle" class="s">26–33 kWh/dia no inverno</text>
+        <rect x="20" y="220" width="150" height="60" rx="6" class="hot"/><text x="95" y="246" text-anchor="middle" class="t">Baterias · 40 kWh</text><text x="95" y="266" text-anchor="middle" class="s">no galpão</text>
+        <rect x="350" y="220" width="150" height="60" rx="6"/><text x="425" y="246" text-anchor="middle" class="t">Copel</text><text x="425" y="266" text-anchor="middle" class="s">reserva + crédito</text>
+        <path d="M120 80 L215 120" marker-end="url(#fa)"/><text x="140" y="112" class="s">gera</text>
+        <path d="M305 120 L400 80" marker-end="url(#fa)"/><text x="360" y="112" class="s">abastece</text>
+        <path d="M215 180 L120 220" marker-start="url(#fa)" marker-end="url(#fa)"/><text x="105" y="202" class="s">carrega / descarrega</text>
+        <path d="M305 180 L400 220" class="dash" marker-start="url(#fa)" marker-end="url(#fa)"/><text x="365" y="202" class="s">pode desligar</text>
+      </svg>
+      <figcaption><b>Como a energia anda.</b> A linha tracejada é a Copel: ela pode ser desligada, e a casa segue com placas e baterias.</figcaption>
+    </figure>
+  </div>
+  <h3>Consumo de um dia de inverno</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Carga</th><th class="num">kWh/dia</th><th>No modo off-grid</th></tr></thead>
+    <tbody>
+      <tr><td>Geladeira, freezer, luz, internet, bombas d'água, eletrodomésticos</td><td class="num">9–11</td><td>sempre ligado</td></tr>
+      <tr><td>Cozinha por indução</td><td class="num">3–4</td><td>sempre ligado</td></tr>
+      <tr><td>Água quente dos banhos (bomba de calor)</td><td class="num">4–5</td><td>sempre ligado</td></tr>
+      <tr><td>Estúdio e escritório</td><td class="num">2–3</td><td>sempre ligado</td></tr>
+      <tr><td>Piso aquecido dos banhos</td><td class="num">2–3</td><td>desliga primeiro em dias nublados</td></tr>
+      <tr><td>Hidromassagem aquecida (bomba de calor + filtro)</td><td class="num">6–9</td><td>desliga primeiro em dias nublados</td></tr>
+    </tbody>
+    <tfoot><tr><th>Total</th><th class="num">26–35</th><th>Essencial: ~18–23 kWh/dia</th></tr></tfoot>
+  </table></div>
+  <p>Com o sistema cheio, as baterias seguram <b>cerca de dois dias nublados</b> só com o essencial, com spa e piso aquecido
+  desligados. Para uma semana inteira de chuva sem a Copel, a peça que falta é um <b>gerador a diesel ou gás de ~8 kVA</b>
+  ligado ao inversor, que entra sozinho quando a bateria baixa. Ele custa pouco perto do resto e fica como opção.
+  Os números de sol são estimativas para a região. O projetista confirma com o histórico de irradiação do local.</p>
+</div></section>
+
+<section id="pomar"><div class="wrap">
+  <div class="eyebrow">05 · O sítio que dá comida</div>
+  <h2>Pomar e galinheiro</h2>
+  <div class="split">
+    <div>
+      <h3>Galinheiro para 15–20 galinhas</h3>
+      <ul class="ticks">
+        <li><b>Abrigo de 3 × 2,5 m</b>, com piso elevado, ~5 m de poleiro, 5 ninhos e porta que fecha à noite</li>
+        <li><b>Piquete de ~70 m²</b> (≈ 4 m² por ave), com tela enterrada 30 cm contra gambá e cachorro-do-mato e tela por cima contra gavião</li>
+        <li><b>Encostado no pomar.</b> As galinhas comem bicho e fruta caída e adubam o chão. Dá para abrir um portão e soltá-las entre as árvores</li>
+        <li><b>Sem galo:</b> galinha põe ovo do mesmo jeito, e ninguém acorda às 4h. 20 galinhas dão 12 a 16 ovos por dia</li>
+        <li><b>Morro abaixo e longe das suítes</b>, para que cheiro e barulho não cheguem à casa</li>
+      </ul>
+    </div>
+    <div>
+      <h3>O pomar</h3>
+      <p>Um pomar de família: <b>13 pés, um ou dois de cada fruta</b>, logo abaixo do deck, onde dá para ver as crianças
+      de casa. Ocupa uns 400 m², com as árvores a 6 m umas das outras. Um caquizeiro ou uma laranjeira adultos sozinhos já
+      dão mais fruta do que uma família come na safra.</p>
+      <p>Três grupos, com as cores das implantações: <b>frutas de clima frio</b>, que gostam do inverno de Purunã;
+      <b>subtropicais</b> (laranja, bergamota, limão e abacate), que têm medo de geada forte; e <b>nativas</b>, rústicas e quase sem manutenção.</p>
+      <p><b>As subtropicais ficam no alto, perto da casa.</b> Em noite de geada o ar frio desce a encosta e se acumula
+      embaixo, perto do córrego. Alguns metros acima, a temperatura pode ser 2 a 3 °C maior, e é isso que salva um abacateiro.</p>
+      <div class="note"><p><b>Plantar no dia da compra do terreno.</b> As árvores levam de 2 a 5 anos para produzir.
+      Plantadas antes da obra, estão dando fruta quando a casa fica pronta.</p></div>
+      <h3>A horta</h3>
+      <p><b>~50 m² colada na cozinha:</b> 6 canteiros de 1,2 × 5 m, mais ervas e temperos num canteiro elevado junto da porta.
+      Bem cuidada, dá folhas, legumes e tempero para a família boa parte do ano, e cabe em uma ou duas horas de trabalho por semana.
+      Se ficar pequena, cresce depois: espaço sobra. Uma <b>parreira</b> no pergolado da varanda gourmet completa o quadro.</p>
+    </div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Fruta</th><th>Grupo</th><th class="num">Pés</th><th>Começa a produzir</th><th>Observação</th></tr></thead>
+    <tbody><tr><td>Abacate (Bacon ou Fuerte)</td><td>subtropical</td><td class="num">1</td><td>3–4 (enxertado) anos</td><td>as variedades que mais aguentam frio; teme geada forte</td></tr><tr><td>Laranja</td><td>subtropical</td><td class="num">1</td><td>4 anos</td><td>tolera geada leve</td></tr><tr><td>Bergamota / ponkan</td><td>subtropical</td><td class="num">1</td><td>3–4 anos</td><td>a preferida das crianças: descasca com a mão</td></tr><tr><td>Limão</td><td>subtropical</td><td class="num">1</td><td>3 anos</td><td>o mais sensível ao frio: bem perto da casa</td></tr><tr><td>Maçã (Eva + Princesa)</td><td>temperada</td><td class="num">2</td><td>3 anos</td><td>duas variedades, uma poliniza a outra</td></tr><tr><td>Amora (amoreira)</td><td>temperada</td><td class="num">1</td><td>1–2 anos</td><td>a primeira a dar fruta; criança adora</td></tr><tr><td>Caqui</td><td>temperada</td><td class="num">1</td><td>3–4 anos</td><td>aguenta geada; um pé adulto dá fruta para a família toda</td></tr><tr><td>Pêssego</td><td>temperada</td><td class="num">1</td><td>2–3 anos</td><td>precisa de frio no inverno, e lá tem</td></tr><tr><td>Figo</td><td>temperada</td><td class="num">1</td><td>2 anos</td><td>perde a folha no inverno</td></tr><tr><td>Jabuticaba</td><td>nativa</td><td class="num">1</td><td>2–3 (enxertada) anos</td><td>dá para subir e comer no pé</td></tr><tr><td>Pitanga</td><td>nativa</td><td class="num">1</td><td>2–3 anos</td><td>rústica, atrai passarinho</td></tr><tr><td>Goiaba-serrana (feijoa)</td><td>nativa</td><td class="num">1</td><td>3 anos</td><td>nativa do planalto, adora frio</td></tr></tbody>
+    <tfoot><tr><th>Total</th><th></th><th class="num">13</th><th></th><th></th></tr></tfoot>
+  </table></div>
+</div></section>
+
+<section id="airbnb"><div class="wrap">
+  <div class="eyebrow">06 · Renda extra</div>
+  <h2>As cabanas de Airbnb, em números</h2>
+  <p class="lede">Uma A-frame de 25 m² para casal, com deck e hidromassagem, pronta para receber hóspede, custa por volta de
+  <b>R$ 165 mil</b> e fatura em média <b>R$ 7,7 mil por mês</b>. Sobram uns <b>R$ 5,5 mil</b> antes do imposto.</p>
+  <div class="grid4">
+    <div class="card wood"><div class="k">Custo por cabana</div><div class="v">R$ 130–220 mil</div><p>Típico ~R$ 165 mil. A 2ª e a 3ª saem ~10% mais baratas: dividem caminho, água e luz</p></div>
+    <div class="card good"><div class="k">Faturamento médio</div><div class="v">R$ 7,7 mil/mês</div><p>~11 noites vendidas por mês (36% de ocupação), diária média ~R$ 703</p></div>
+    <div class="card water"><div class="k">Sobra antes do IR</div><div class="v">R$ 5,5 mil/mês</div><p>Tirados limpeza, energia, insumos, manutenção e a taxa do Airbnb (~27% do faturamento)</p></div>
+    <div class="card alert"><div class="k">Retorno</div><div class="v">2,5–3,4 anos</div><p>Antes e depois do imposto de renda. No cenário pessimista, passa de 4,5 anos</p></div>
+  </div>
+  <div class="split">
+    <div>
+      <h3>O que entra no custo</h3>
+      <div class="tw"><table class="cost">
+        <thead><tr><th></th><th class="num">R$ mil</th></tr></thead>
+        <tbody>
+          <tr><td>Fundação (sapatas ou estacas na encosta)</td><td class="num">6–12</td></tr>
+          <tr><td>Estrutura, fechamento, telhado e fachada de vidro</td><td class="num">60–95</td></tr>
+          <tr><td>Elétrica, hidráulica e banheiro</td><td class="num">10–18</td></tr>
+          <tr><td>Caminho, água, luz e fossa com filtro</td><td class="num">12–25</td></tr>
+          <tr><td>Deck com hidromassagem aquecida</td><td class="num">15–30</td></tr>
+          <tr><td>Mobília, enxoval, eletros, ar-condicionado e aquecedor</td><td class="num">20–35</td></tr>
+          <tr><td>Projeto, licenças, ART e fotos do anúncio</td><td class="num">4–8</td></tr>
+        </tbody>
+        <tfoot><tr class="total"><th>Total por cabana</th><th class="num">130–220</th></tr></tfoot>
+      </table></div>
+      <p>Bate com o que o mercado vende pronto: Ecomorada, chalé de 30,8 m² por R$ 103,5 mil só a cabana;
+      Sua Casa Pronta, 27 m² mobiliada por R$ 245 mil; Fábrica de Cabanas Catarina, ~R$ 195 mil com obra.
+      Kits de estrutura a partir de R$ 13 mil parecem baratos, mas são só o esqueleto.</p>
+    </div>
+    <div>
+      <h3>As temporadas de Purunã</h3>
+      <p>O hóspede vem de Curitiba, a 50 minutos, e vem no <b>fim de semana</b>. O <b>inverno é a alta</b>: frio, lareira, fondue.
+      No verão o curitibano desce para a praia. As diárias usadas ficam um pouco abaixo das cabanas de casal com
+      hidromassagem que já funcionam na região (Cabana Araucária Purunã a partir de R$ 870, Cabanas Purunã ~R$ 800,
+      Recanto Purunã R$ 906+), porque uma cabana nova começa sem avaliações.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Temporada</th><th>Meses</th><th>Fim de semana</th><th>Dias úteis</th><th class="num">Bruto/mês</th></tr></thead>
+        <tbody><tr><td><b>Alta</b></td><td>jun · jul · ago</td><td>90% · R$ 900</td><td>35% · R$ 600</td><td class="num">R$ 11,6 mil</td></tr><tr><td><b>Média</b></td><td>abr · mai · set · out · dez</td><td>75% · R$ 800</td><td>20% · R$ 550</td><td class="num">R$ 7,6 mil</td></tr><tr><td><b>Baixa</b></td><td>jan · fev · mar · nov</td><td>60% · R$ 700</td><td>12% · R$ 500</td><td class="num">R$ 5,0 mil</td></tr></tbody>
+        <tfoot><tr><th>Média do ano</th><th></th><th></th><th></th><th class="num">R$ 7,7 mil</th></tr></tfoot>
+      </table></div>
+      <p>A ocupação do modelo (~36%) fica perto da medida pelo BnBCalc para Curitiba (40%).
+      Cenários: pessimista ~R$ 4,9 mil, otimista ~R$ 9,7 mil de faturamento por mês.</p>
+    </div>
+  </div>
+  <h3>Com uma, duas ou três cabanas</h3>
+  <div class="tw"><table class="cmp">
+    <thead><tr><th>Cabanas</th><th class="num">Investimento</th><th class="num">Faturamento/mês</th><th class="num">Sobra antes do IR</th><th class="num">Depois do IR (27,5%)</th><th class="num">Retorno</th></tr></thead>
+    <tbody><tr><td><b>1</b></td><td class="num">R$ 165,0 mil</td><td class="num">R$ 7,7 mil</td><td class="num">R$ 5,5 mil</td><td class="num">R$ 4,0 mil</td><td class="num">2,5–3,4 anos</td></tr><tr><td><b>2</b></td><td class="num">R$ 313,5 mil</td><td class="num">R$ 14,7 mil</td><td class="num">R$ 10,5 mil</td><td class="num">R$ 7,6 mil</td><td class="num">2,5–3,4 anos</td></tr><tr><td><b>3</b></td><td class="num">R$ 462,0 mil</td><td class="num">R$ 20,9 mil</td><td class="num">R$ 14,9 mil</td><td class="num">R$ 10,8 mil</td><td class="num">2,6–3,6 anos</td></tr></tbody>
+  </table></div>
+  <p>Com mais de uma cabana, elas disputam os mesmos fins de semana: contei 5% a menos de ocupação em cada uma com duas e 10% com três.</p>
+  <h3>O que muda a conta</h3>
+  <ul class="ticks">
+    <li><b>Imposto:</b> recebendo como pessoa física, o aluguel soma ao salário no carnê-leão e pode pagar até 27,5%. A reforma tributária alcança hospedagem a partir de 2027. Contador antes da 2ª cabana</li>
+    <li><b>Quem opera:</b> com os dois trabalhando, alguém da região cuida de limpeza, check-in e manutenção. Um co-anfitrião cobra 15–20% do faturamento</li>
+    <li><b>Começo lento:</b> nos primeiros 6 meses, sem avaliações, a ocupação fica abaixo do modelo. Melhor abrir antes do inverno</li>
+    <li><b>O pôr do sol fica atrás da escarpa</b> nos dois lotes. Muitos anúncios de Purunã vendem o pôr do sol; estas cabanas vendem o <b>nascer do sol</b>, a mata e a privacidade</li>
+    <li><b>Lote:</b> a receita é a mesma no A3 e no A4. O A4 acomoda três com folga; no A3, três ficam apertadas</li>
+  </ul>
+  <div class="note"><p>Estimativa feita com preços publicados por fabricantes e diárias de anúncios, sem orçamento.
+  Antes de decidir, confirmar com a prefeitura e a APA se pode haver mais de uma construção e hospedagem paga no lote.</p></div>
+</div></section>
+
+<section id="comparativo"><div class="wrap">
+  <div class="eyebrow">07 · Lado a lado</div>
+  <h2>A3 ou A4</h2>
+  <div class="tw"><table class="cmp">
+    <thead><tr><th></th><th>A3 · Casa da Nascente</th><th>A4 · Casa Longa do Alto</th></tr></thead>
+    <tbody>
+      <tr><td>Preço</td><td>R$ 549 mil</td><td>R$ 549 mil</td></tr>
+      <tr><td>Área útil informada</td><td>10.404 m²</td><td class="win">15.114 m²</td></tr>
+      <tr><td>Preço por m² útil</td><td>R$ 52,80</td><td class="win">R$ 36,30</td></tr>
+      <tr><td>Orientação da encosta</td><td>Leste-nordeste (~75°)</td><td class="win">Nordeste (~44°): mais sol de inverno</td></tr>
+      <tr><td>Declive onde fica a casa</td><td>~29%</td><td class="win">~25%</td></tr>
+      <tr><td>Forma que o terreno pede</td><td>Dois volumes que se encaixam entre os capões</td><td>Uma linha contínua no campo</td></tr>
+      <tr><td>Água</td><td class="win">Nascente por gravidade</td><td>Poço artesiano</td></tr>
+      <tr><td>Privacidade</td><td class="win">Ponta da rua, um vizinho só</td><td>Vizinhos dos dois lados</td></tr>
+      <tr><td>Espaço para o sítio e uma 2ª construção</td><td>Apertado</td><td class="win">Folgado</td></tr>
+      <tr><td>Pôr do sol</td><td>Atrás da serra</td><td>Atrás da serra</td></tr>
+      <tr><td>Construção + infraestrutura</td><td>1,45 mi – 2,31 mi</td><td>1,53 mi – 2,45 mi</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><p><b>A leitura do arquiteto:</b> para quem vai viver a maior parte do tempo fora, com horta, pomar e
+  bicho, o A4 é o terreno mais generoso. Pelo mesmo preço, tem mais campo, mais sol de inverno, obra mais simples e lugar
+  para crescer. O A3 é a escolha de quem prioriza refúgio: mais mata, mais silêncio e água própria.
+  A casa do A3 é um pouco mais barata por ser menor, e o terreno dela custa a mesma coisa.</p></div>
+  <p>Cada 10 m² a menos de casa economiza de R$ 38 a 55 mil. Uma versão de ~170 m², com duas suítes e o estúdio
+  na casa de hóspedes futura, tira R$ 250 a 380 mil da conta sem perder a empena, o deck e o spa.</p>
+  <h3>De onde vêm os números</h3>
+  <p>A primeira versão deste estudo usava R$ 7 a 9,5 mil/m², valor de casa de alto luxo em alvenaria, e estava alta demais para uma casa
+  de madeira. Os valores atuais partem de referências públicas de 2026:</p>
+  <ul class="ticks">
+    <li><b>CUB-PR (Sinduscon-PR):</b> ~R$ 2,7 mil/m² no padrão normal. É o piso, sem fundação especial, projetos, lucro da construtora nem acabamento alto</li>
+    <li><b>Casas de madeira:</b> R$ 2,5 a 5,5 mil/m² conforme madeira e padrão. A <b>KBANA</b>, que constrói em Purunã, cobra R$ 5,3 a 5,8 mil/m² pronto em cabanas pequenas, onde o m² sai mais caro</li>
+    <li><b>Por isso, R$ 3,8 a 5,5 mil/m²:</b> acima do CUB pelo vidro duplo, pela fundação em pilares na encosta e pelo pé-direito alto, e abaixo da KBANA por ganho de escala numa casa de ~240 m²</li>
+    <li><b>Energia:</b> ~R$ 2,5 a 3,5 mil por kWp instalado e baterias de lítio a ~R$ 1,5 mil/kWh (preço de jul/2026, em alta)</li>
+    <li><b>Deck:</b> madeira nobre a R$ 280–450/m² no chão. Em deck elevado na encosta a estrutura pesa mais, por isso R$ 450–750/m²</li>
+    <li><b>Cerca:</b> 4 fios de arame farpado com mourão de madeira, de R$ 28 a 51/m nas tabelas oficiais de 2026 (SICRO e GOINFRA)</li>
+    <li><b>Poço:</b> R$ 25 a 80 mil no total, e o que decide é a profundidade. Por isso vale perguntar aos vizinhos</li>
+  </ul>
+  <p>Continua sendo estimativa: o número real vem de 2 ou 3 orçamentos com o projeto na mão. Mas agora a ordem de grandeza tem chão.</p>
+</div></section>
+
+<section id="confirmar"><div class="wrap">
+  <div class="eyebrow">08 · Antes de virar projeto de verdade</div>
+  <h2>O que precisa ser confirmado</h2>
+  <ul class="ticks">
+    <li><b>KML das áreas úteis (os polígonos amarelos)</b> do A3 e do A4, para tirar casa, pomar e galinheiro de cima da mata</li>
+    <li><b>Onde corre o córrego de fato</b> e <b>onde fica a nascente</b>: definem a APP, o acesso e a água do A3</li>
+    <li><b>Energia:</b> a rede da Copel chega aos lotes? Quem paga a extensão? (O sistema off-grid funciona sem ela, mas a rede é a reserva e o crédito do verão)</li>
+    <li><b>Certidão de inteiro teor</b> das matrículas 64.815 e 64.816</li>
+    <li><b>Recuos e regras da prefeitura de Balsa Nova e da APA da Escarpa Devoniana</b> para construir e para a travessia do córrego</li>
+    <li><b>Sondagem do solo</b> no ponto da casa, antes de escolher pilares ou sapatas</li>
+    <li><b>Se a prefeitura e a APA permitem mais de uma casa por lote</b> e hospedagem paga, antes de contar com as cabanas de Airbnb. Cada cabana pronta custa algo como R$ 130 a 220 mil, fora desta conta (ver seção 06)</li>
+    <li><b>Tabela de preços atual</b> e condições de pagamento (a enviada é de outubro de 2025)</li>
+    <li><b>Visita às 16h30</b> num dia de sol, no ponto da casa, para ver a serra e a luz do fim da tarde com os próprios olhos</li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>O que este estudo é:</b> um estudo preliminar de implantação e volumetria, feito para conversar e decidir.
+  Não é projeto arquitetônico nem executivo, e não substitui arquiteto, engenheiro e topógrafo. Os custos são ordem de
+  grandeza para a região de Curitiba em 2026 e precisam de orçamento real.</p>
+  <p><b>Fontes:</b> KML georreferenciado do lote 03-A-03 (vértices DUE) · tabela de preços Fase 2 "Baixo", revisão de 01/10/2025 ·
+  relevo SRTM de 30 m (OpenTopography) · imagens e vídeos de drone enviados pelo corretor · Código Florestal (Lei 12.651/2012), art. 4º, para a faixa de APP · cabanas Airbnb: preços de Ecomorada, Sua Casa Pronta, Fábrica de Cabanas Catarina e Naframe; diárias de Cabana Araucária Purunã (Holmy), Cabanas Purunã e Recanto Purunã; ocupação de Curitiba pelo BnBCalc (consultas de nov/2026).</p>
+</div></footer>
+</body>
+</html>

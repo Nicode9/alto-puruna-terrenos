@@ -1,0 +1,10 @@
+# gerado (sempre dá para gerar de novo)
+dist/
+terrenos/*/.cache/
+__pycache__/
+*.pyc
+.DS_Store
+# material bruto do corretor que não deve ir para um repositório público
+terrenos/*/privado/
+*.mp4
+*.mov

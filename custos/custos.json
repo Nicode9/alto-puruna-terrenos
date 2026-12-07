@@ -1,0 +1,73 @@
+{
+  "_leia": "Tabela de custos médios usada em TODAS as maquetes. Valores em R$ mil, faixa [padrão bom, padrão alto]. Edite aqui e gere as maquetes de novo para atualizar. Cada região tem seu preço: ver 'regiao_base' e 'ajuste_regional'.",
+  "data_base": "nov/2026",
+  "regiao_base": "Região metropolitana de Curitiba / Campos Gerais (PR)",
+  "ajuste_regional": {
+    "_leia": "Multiplicador aplicado a construção e infraestrutura (não ao terreno). 1.0 = região base. A ficha do terreno pode trocar com 'ajuste_custo'.",
+    "padrao": 1.0
+  },
+  "fontes": [
+    "CUB-PR R8-N ~R$ 2,7 mil/m² (Sinduscon-PR, 2026)",
+    "Casa de madeira/wood frame R$ 2,5–5,5 mil/m²; construtoras de cabana pronta R$ 5,3–5,8 mil/m² (catálogos 2026)",
+    "Energia solar: kWp instalado R$ 2,5–3,5 mil; bateria LiFePO4 ~R$ 1,5 mil/kWh (Canal Solar, jul/2026)",
+    "Cerca de 4 fios R$ 28–51/m (SICRO/GOINFRA 2026)",
+    "Cabana A-frame 25–30 m² pronta: R$ 103–245 mil (Ecomorada, Sua Casa Pronta, Fábrica Cabanas Catarina, 2026)"
+  ],
+  "casa_m2": {
+    "_leia": "R$ mil por m² de área fechada, por estilo",
+    "celeiro": [3.8, 5.5],
+    "contemporanea": [3.8, 5.5],
+    "moderna": [4.0, 6.0],
+    "chale": [3.6, 5.2],
+    "cabana": [4.2, 5.8]
+  },
+  "deck_m2": [0.45, 0.75],
+  "gourmet_m2": [1.5, 2.5],
+  "spa": [25, 50],
+  "sauna": [15, 30],
+  "garagem_solar": [85, 130],
+  "energia": {
+    "solar_offgrid": ["Energia solar capaz de operar sem a rede (14 kWp + 40 kWh de bateria + inversor híbrido)", 120, 175],
+    "solar_rede": ["Energia solar ligada à rede (8 kWp, sem bateria)", 30, 45],
+    "rede": ["Ligação na rede elétrica rural (padrão + ramal)", 8, 30]
+  },
+  "agua": {
+    "poco": ["Poço artesiano + bomba + tratamento + caixa (depende da profundidade)", 30, 80],
+    "captacao": ["Captação em nascente por gravidade + filtro/UV + caixa de 20 m³", 15, 35],
+    "rede": ["Ligação na rede de água", 3, 8]
+  },
+  "acesso_m": {
+    "_leia": "caminho interno de cascalho compactado, R$ mil por metro (inclui drenagem)",
+    "faixa": [0.2, 0.4],
+    "minimo": [15, 30]
+  },
+  "esgoto": [15, 35],
+  "cerca_m": [0.03, 0.05],
+  "sitio": {
+    "_leia": "horta, pomar e galinheiro",
+    "faixa": [25, 50]
+  },
+  "projeto_pct": [0.05, 0.08],
+  "compra_pct": {
+    "_leia": "ITBI + escritura + registro sobre o preço do terreno. Confirmar a alíquota do ITBI no município.",
+    "valor": 0.035
+  },
+  "cabana_airbnb": {
+    "_leia": "cabana A-frame ~25 m² pronta, com deck e hidro. A 2ª em diante sai ~10% mais barata (divide infraestrutura).",
+    "custo": [130, 220],
+    "desconto_seguintes": 0.10,
+    "receita": {
+      "_leia": "Modelo sazonal por cabana. Diárias de referência de cabanas de casal com hidro na região base (nov/2026). TROCAR pelas diárias da região do terreno na ficha ('airbnb_diaria_media').",
+      "noites_fds_mes": 8.7,
+      "noites_semana_mes": 21.7,
+      "temporadas": [
+        {"nome": "Alta", "meses": 3, "ocup_fds": 0.90, "diaria_fds": 900, "ocup_sem": 0.35, "diaria_sem": 600},
+        {"nome": "Média", "meses": 5, "ocup_fds": 0.75, "diaria_fds": 800, "ocup_sem": 0.20, "diaria_sem": 550},
+        {"nome": "Baixa", "meses": 4, "ocup_fds": 0.60, "diaria_fds": 700, "ocup_sem": 0.12, "diaria_sem": 500}
+      ],
+      "custo_variavel_pct": 0.27,
+      "custo_fixo_mes": 100,
+      "ir_fator": 0.725
+    }
+  }
+}
