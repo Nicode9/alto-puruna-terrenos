@@ -442,6 +442,7 @@ const M = {
   gravel: new THREE.MeshStandardMaterial({ map: gravC, normalMap: gravN, color: 0xe9d2ad, roughness: 1 }),
   water: new THREE.MeshPhysicalMaterial({ color: 0x2e7f8f, roughness: .04, metalness: 0, opacity: .9, transparent: true, emissive: 0x0a5a6a, emissiveIntensity: .1, clearcoat: 1 }),
   stream: new THREE.MeshPhysicalMaterial({ color: 0x1f2c2a, roughness: .05, metalness: .1, clearcoat: 1 }),
+  wetLine: new THREE.MeshStandardMaterial({ color: 0x2b3020, roughness: .55, envMapIntensity: .35, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }),
   pv: new THREE.MeshStandardMaterial({ map: pvTex, roughness: .18, metalness: .7, envMapIntensity: 1.6 }),
   wire: new THREE.MeshStandardMaterial({ map: meshTex, transparent: true, alphaTest: .3, side: THREE.DoubleSide, roughness: .6, metalness: .5 }),
   soil: new THREE.MeshStandardMaterial({ map: forC, color: 0x6b4c34, roughness: 1 }),
@@ -494,6 +495,7 @@ function addWind(mat, amp = .12, freq = 1.3, heightScale = .08) {
 {
   const nx = G.nx, ny = G.ny, pos = new Float32Array(nx * ny * 3), col = new Float32Array(nx * ny * 3), uv = new Float32Array(nx * ny * 2), spl = new Float32Array(nx * ny);
   const c = new THREE.Color(), cLawn = new THREE.Color(1.08, 1.12, .95), cPast = new THREE.Color(1.0, .97, .78), cDry = new THREE.Color(1.15, 1.0, .7), cApp = new THREE.Color(1.05, .98, .72);
+  const cWet = new THREE.Color(.5, .66, .34);   // solo úmido: verde mais escuro e saturado
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
     const x = G.x0 + i * G.step, y = G.y0 + j * G.step, h = hAt(x, y), k = j * nx + i;
     pos.set([x, h, -y], k * 3); uv.set([x / 5, y / 5], k * 2);
@@ -502,6 +504,7 @@ function addWind(mat, amp = .12, freq = 1.3, heightScale = .08) {
     let lawn = 0; for (const kk of houseKeys) { const hc = Hk(kk, L[kk].uc, -4); lawn = Math.max(lawn, 1 - smooth(18, 32, Math.hypot(x - hc[0], y - hc[1]))); }
     c.lerp(cLawn, lawn);
     if (inAPPPasture(x, y)) c.lerp(cApp, .5);
+    if (G.wet && G.wet[k] > 0) c.lerp(cWet, smooth(0, 1, G.wet[k] + (fbm(x * .08, y * .08, 2) - .5) * .5) * .8);   // faixa encharcada
     const fd = forestDensity(x, y); spl[k] = smooth(.15, .7, fd);
     col.set([c.r, c.g, c.b], k * 3);
   }
@@ -585,6 +588,7 @@ function ribbon(P, width, mat, lift = .06, uvScale = 4, step = 2) {
   const m = new THREE.Mesh(g, mat); m.receiveShadow = true; scene.add(m); return m;
 }
 for (const P of D.roads) ribbon(P, 6.5, M.gravel, .1, 3).name = 'road';
+for (const S of (D.wet || [])) ribbon(S, 1.2, M.wetLine, .09, 3, 1.5).name = 'wet';   // fio de lama/água rasa no fundo da faixa encharcada
 for (const S of D.streams) ribbon(S, 1.6, M.stream, .03, 3, 1.5).name = 'stream';
 const pathMeshes = {};
 for (const k of houseKeys) pathMeshes[k] = ribbon(L[k].path, 3.6, M.gravel, .09, 3);
@@ -790,7 +794,16 @@ IMP.forEach(([tex, size], i) => {
   const put = (geo, mat, list) => { const im = new THREE.InstancedMesh(geo, mat, list.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
     list.forEach((t, i) => { q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), R() * 6.28); s.setScalar(t[2]); p.set(t[0], hAt(t[0], t[1]) - .03, -t[1]); m4.compose(p, q, s); im.setMatrixAt(i, m4); });
     im.receiveShadow = true; scene.add(im); };
-  put(blade(.32, 1), gm, short); put(blade(.85, 2), gmApp, tall);
+  // capim de brejo ao longo das faixas encharcadas
+  const wetTall = [], per = LITE ? 4 : 9;
+  for (const S of (D.wet || [])) for (let i = 0; i < S.length - 1; i++) {
+    const [ax, ay] = S[i], [bx, by] = S[i + 1], L_ = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / L_, ny = (bx - ax) / L_;
+    for (let t = 0; t < L_; t += .5) for (let k = 0; k < per; k++) {
+      const off = (R() - .5) * (R() < .7 ? 7 : 13); wetTall.push([lerp(ax, bx, t / L_) + nx * off, lerp(ay, by, t / L_) + ny * off, .8 + R() * .6]);
+    }
+  }
+  const gmWet = addWind(new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: .85, color: 0x86a243 }), .3, 1.6, 1.0);
+  put(blade(.32, 1), gm, short); put(blade(.85, 2), gmApp, tall); if (wetTall.length) put(blade(1.15, 3), gmWet, wetTall);
 }
 const fruitTreeGeo = () => treeGeo('fruit', 31);
 const fruitImp = list => impostorMesh(impM, 11.54, list.map(t => [t[0], t[1], .36 + R() * .06]), true, .1);
@@ -1388,11 +1401,16 @@ function views(k) {
   {
     const hc = l.house_center, az = l.horizonte.az * Math.PI / 180, e = l.horizonte.elev * Math.PI / 180, back = 45;
     const p0 = [hc[0] - Math.sin(az) * back, hc[1] - Math.cos(az) * back];
+    if ((D.wet || []).length) {
+      const W_ = D.wet[0], m = W_[Math.floor(W_.length * .3)], hh = Hk(k, uc, 0);
+      const dd = Math.hypot(hh[0] - m[0], hh[1] - m[1]) || 1, dx = (hh[0] - m[0]) / dd, dy = (hh[1] - m[1]) / dd, p = [m[0] + dx * 32, m[1] + dy * 32];
+      vw.vale = { pos: V(p[0], p[1], hAt(p[0], p[1]) + 42), tgt: V(m[0] - dx * 10, m[1] - dy * 10, hAt(m[0], m[1])), t: 'Faixa encharcada', s: C.vale || 'Faixa de solo úmido: sem córrego aberto, a água aparece ao pisar. Capim de brejo marca a linha.' };
+    }
     vw.horizonte = { pos: V(p0[0], p0[1], f + 22), tgt: V(hc[0] + Math.sin(az) * 900, hc[1] + Math.cos(az) * 900, f + Math.max(10, Math.tan(e) * 900)), t: 'Horizonte', s: C.horizonte };
   }
   return vw;
 }
-const VIEW_NAMES = { aerea: 'Vista aérea', gramado: 'Do gramado', chegada: 'Chegada', deck: 'Do deck', spa: 'Spa e fogueira', sitio: 'Pomar e horta', cabanas: 'Cabanas', horizonte: 'Horizonte' };
+const VIEW_NAMES = { vale: 'Faixa encharcada', aerea: 'Vista aérea', gramado: 'Do gramado', chegada: 'Chegada', deck: 'Do deck', spa: 'Spa e fogueira', sitio: 'Pomar e horta', cabanas: 'Cabanas', horizonte: 'Horizonte' };
 let tween = null;
 function goView(name, instant = false) {
   const all = views(state.lot); const v = all[name] || all.aerea; name = all[name] ? name : 'aerea';
@@ -1474,7 +1492,7 @@ document.getElementById('closeSheet').onclick = () => { sheet.classList.add('hid
 const TOUR_ALL = [
   { v: 'aerea', h: 6.0, d: 'dez', dur: 7000 }, { v: 'deck', h: 6.3, d: 'dez', dur: 7000 }, { v: 'gramado', h: 10.5, d: 'dez', dur: 7000 },
   { v: 'chegada', h: 14, d: 'dez', dur: 7000 }, { v: 'spa', h: 17.2, d: 'dez', dur: 7000 }, { v: 'sitio', h: 16, d: 'jun', dur: 7000 },
-  { v: 'cabanas', h: 18.2, d: 'dez', dur: 7000 }, { v: 'horizonte', h: 18.4, d: 'dez', dur: 7000 }, { v: 'gramado', h: 21.5, d: 'dez', dur: 9000 },
+  { v: 'vale', h: 9, d: 'dez', dur: 7000 }, { v: 'cabanas', h: 18.2, d: 'dez', dur: 7000 }, { v: 'horizonte', h: 18.4, d: 'dez', dur: 7000 }, { v: 'gramado', h: 21.5, d: 'dez', dur: 9000 },
 ];
 let tour = null;
 function stopTour() { if (tour) { clearTimeout(tour.timer); tour = null; document.getElementById('tour').textContent = '▶ Tour'; } }

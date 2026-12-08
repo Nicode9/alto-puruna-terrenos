@@ -280,11 +280,14 @@ def main(pasta):
     # ---------------------------------------------------------------- grade, anel distante, satélite distante
     print('· montando a grade do relevo…')
     gh = [round(h(X0 + i * step, Y0 + j * step) - base, 2) for j in range(ny) for i in range(nx)]
+    # faixa encharcada: pré-calculada na grade (a página fica leve) — umidade 0..1 para colorir o solo,
+    # e pouca mata em cima (pasto úmido com arbustos esparsos; o capim de brejo é desenhado pela maquete)
+    gw = []
     def mata_grade(x, y):
         m = mata(x, y)
-        if umidos and min(dist_linha((x, y), U) for U in umidos) < 3.5:
-            m = max(m, .55)      # faixa encharcada: linha de arbustos (pré-calculada aqui para a página ficar leve)
-        return round(m, 2)
+        d = min((dist_linha((x, y), U) for U in umidos), default=1e9)
+        gw.append(round(max(0.0, min(1.0, (11 - d) / 9.5)), 2))
+        return round(min(m, .25) if d < 7 else m, 2)
     gf = [mata_grade(X0 + i * step, Y0 + j * step) for j in range(ny) for i in range(nx)]
     RR = [r0 + 20, 350, 500, 700, 900, 1200, 1600, 2100, 2800, 3600]
     RR = sorted(set([RR[0]] + [r for r in RR[1:] if r > RR[0] + 40]))
@@ -304,7 +307,7 @@ def main(pasta):
                 utc=float(ficha.get('fuso_utc', -3)), obs=ficha.get('observacoes_cliente', ''), mostrarLote=len(ids) > 1,
                 credito_sat=fontes.SATELITES[sat_v]['credito'],
                 estudo=os.path.basename(ficha['estudo_html']) if ficha.get('estudo_html') else None)
-    D = dict(meta=meta, base=base, grid=dict(x0=round(X0, 2), y0=round(Y0, 2), step=step, nx=nx, ny=ny, h=gh, forest=gf),
+    D = dict(meta=meta, base=base, grid=dict(x0=round(X0, 2), y0=round(Y0, 2), step=step, nx=nx, ny=ny, h=gh, forest=gf, wet=gw if umidos else None),
              ring=dict(c=[0, 0], R=RR, AZ=10, E=E, r0=round(r0)), sat=dict(lon0=lon0, lat0=lat0, k=pj.k, far=far_meta),
              lots={i: [r2(p) for p in P] for i, P in zip(ids, lotes)}, lotIds=ids,
              streams=[[r2(p) for p in densificar(S, 6)] for S in rios], wet=[[r2(p) for p in densificar(U, 6)] for U in umidos], roads=[[r2(p) for p in S] for S in estradas],
